@@ -17,8 +17,7 @@ export default function TaxSolverLogo({ size = 28, color = "", className = "" })
         <span
             className={`text-foreground transition-colors duration-200 ${className}`}
             style={{
-                fontFamily:
-                    "'Inter', 'Manrope', 'Helvetica Neue', Arial, sans-serif",
+                fontFamily: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
                 fontWeight: 700,
                 fontSize: size,
                 lineHeight: 1,

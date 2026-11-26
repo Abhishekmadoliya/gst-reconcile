@@ -5,8 +5,8 @@ export default function CompetitorComparisonSection() {
   const features = [
     { name: "Live GSTR-2B Fetch via GSP", taxsolver: true, others: true, excel: false },
     { name: "Direct ERP Import (Tally, Zoho)", taxsolver: true, others: true, excel: false },
-    { name: "10,000+ Invoices Performance", taxsolver: true, others: false, excel: false },
-    { name: "Automated Supplier WhatsApp Follow-ups", taxsolver: true, others: false, excel: false },
+    { name: "Fuzzy Delimiter & Typo Matching", taxsolver: true, others: false, excel: false },
+    { name: "Automated Supplier Follow-up Drafts", taxsolver: true, others: false, excel: false },
     { name: "Section 50 Penalty Diagnostics", taxsolver: true, others: false, excel: false },
     { name: "Multi-Client Dashboard for CAs", taxsolver: true, others: true, excel: false },
   ];
@@ -15,7 +15,7 @@ export default function CompetitorComparisonSection() {
     {
       title: "ClearTax vs TaxSolver",
       tag: "ClearTax Alternative",
-      description: "Compare matching speed, annual subscription costs, and private in-browser offline mode.",
+      description: "Compare workflow architecture, published INR subscription plans, and stateless offline mode.",
       href: "/compare/cleartax-vs-taxsolver"
     },
     {

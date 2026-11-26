@@ -17,11 +17,13 @@ export default function CookieConsent() {
 
   const handleAccept = () => {
     localStorage.setItem("cookie-consent", "accepted");
+    window.dispatchEvent(new Event("taxsolver-consent-updated"));
     setShowBanner(false);
   };
 
   const handleDecline = () => {
     localStorage.setItem("cookie-consent", "declined");
+    window.dispatchEvent(new Event("taxsolver-consent-updated"));
     setShowBanner(false);
   };
 
@@ -43,10 +45,10 @@ export default function CookieConsent() {
             <Cookie className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <p className="font-bold text-sm text-foreground mb-1">We use cookies to improve your experience</p>
+            <p className="font-bold text-sm text-foreground mb-1">Cookie &amp; Advertising Preferences</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              We use cookies to analyze site traffic and enhance our services. By clicking "Accept", you agree to our use of cookies. 
-              You can read more about this in our <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>.
+              TaxSolver uses essential cookies plus Google Analytics and Google AdSense advertising cookies to measure usage and keep free GST guides accessible. Accepting enables personalized analytics and ads; declining restricts analytics and uses non-personalized ads. See our{" "}
+              <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>.
             </p>
           </div>
         </div>

@@ -1,0 +1,46 @@
+# TaxSolver (taxsolver.in)
+
+> Automated GSTR-2B Reconciliation Software & Free GST Compliance Utilities for Chartered Accountants, Corporate Finance Teams, and SMEs in India.
+
+## Overview
+TaxSolver matches Purchase Registers (from Tally Prime, Zoho Books, Busy Accounting, Marg ERP, SAP, or Excel/CSV) against government GSTR-2B statements via licensed GSP infrastructure (Sandbox.co.in & MasterGST) and provides fuzzy invoice-number matching, Section 16(2)(aa) vendor follow-ups, Rule 88D DRC-01C risk diagnostics, and GSTR-3B Table 4 preparation.
+
+## Core Product & Commercial Pages
+- [Home & Live Sandbox Demo](https://taxsolver.in/)
+- [GST Reconciliation Software Overview](https://taxsolver.in/gst-reconciliation-software)
+- [Pricing Plans](https://taxsolver.in/pricing):
+  - Practitioner: INR 9,999/year (INR 1,199/month), 14-day free trial, up to 5 GSTINs, 3,000 invoices/month
+  - Growth Desk: INR 24,999/year (INR 2,799/month), up to 25 GSTINs, 20,000 invoices/month, 3 seats
+  - Corporate Shield: INR 59,999/year (INR 6,499/month), up to 75 GSTINs, 75,000 invoices/month, 8 seats
+  - Enterprise GSP: INR 1,29,999/year (INR 14,999/month), unlimited GSTINs, 2,00,000+ invoices/month
+
+## Free GST Compliance Tools
+- [Free GSTR-2B Reconciliation Tool](https://taxsolver.in/free-tools/offline-reconciliation): Match Purchase Register Excel/CSV against portal GSTR-2B JSON or Excel with zero database retention.
+- [Free GST ITC Mismatch & Section 50 Interest Calculator](https://taxsolver.in/free-tools/itc-calculator): Evaluate Rule 88D DRC-01C triggers and 18% p.a. Section 50(3) interest exposure.
+- [Free GST Invoice Generator](https://taxsolver.in/invoice-generator): Create and print GST-compliant CGST/SGST/IGST/Cess PDF tax invoices online.
+- [GST Due Date Calendar FY 2026-27](https://taxsolver.in/gst-due-date-calendar): Track GSTR-1, GSTR-3B, QRMP Group A/B, CMP-08, PMT-06, GSTR-4, GSTR-7, and GSTR-9/9C deadlines with CBIC overrides.
+- [GST Late Fee & Interest Calculator](https://taxsolver.in/gst-late-fee-calculator): Estimate Section 47 late fees with turnover-based caps and Section 50 interest.
+
+## Statutory Guides & Compliance Resources
+- [What is GSTR-2B Reconciliation? Complete Guide](https://taxsolver.in/gstr-2b-reconciliation)
+- [DRC-01C Notice Guide: Rule 88D & 7-Day Reply Process](https://taxsolver.in/drc-01c-notice)
+- [GST Reconciliation & ITC Mismatch Audit Framework (2026)](https://taxsolver.in/reports/gst-reconciliation-benchmark-2026)
+- [TaxSolver Compliance Blog](https://taxsolver.in/blog)
+
+## ERP Integrations & Comparisons
+- [All ERP Integrations](https://taxsolver.in/integrations)
+- [Tally Prime GST Reconciliation](https://taxsolver.in/integrations/tally)
+- [Zoho Books GST Reconciliation](https://taxsolver.in/integrations/zoho-books)
+- [Busy Accounting GST Reconciliation](https://taxsolver.in/integrations/busy-accounting)
+- [Marg ERP GST Reconciliation](https://taxsolver.in/integrations/marg-erp)
+- [SAP GST Reconciliation](https://taxsolver.in/integrations/sap)
+- [All Software Comparisons](https://taxsolver.in/compare)
+- [ClearTax vs TaxSolver](https://taxsolver.in/compare/cleartax-vs-taxsolver)
+- [ExpressGST vs TaxSolver](https://taxsolver.in/compare/expressgst-vs-taxsolver)
+- [LEDGERS vs TaxSolver](https://taxsolver.in/compare/ledgers-vs-taxsolver)
+
+## Company & Support
+- [About TaxSolver](https://taxsolver.in/about-us)
+- [Contact Support & Sales](https://taxsolver.in/contact-us)
+- [Privacy Policy](https://taxsolver.in/privacy-policy)
+- [Terms of Service](https://taxsolver.in/terms-of-service)

@@ -19,7 +19,13 @@ import {
 } from "@/lib/gstLateFeeCalc";
 import Link from "next/link";
 
-const RETURN_TYPES: GstReturnType[] = ["GSTR-3B", "GSTR-1", "GSTR-4", "GSTR-7", "GSTR-9"];
+const RETURN_TYPES: GstReturnType[] = [
+  "GSTR-3B",
+  "GSTR-1",
+  "GSTR-4",
+  "GSTR-7",
+  "GSTR-9",
+];
 
 const NIL_ELIGIBLE: GstReturnType[] = ["GSTR-3B", "GSTR-1", "GSTR-4"];
 const TAX_ENABLED_RETURNS: GstReturnType[] = ["GSTR-3B"];
@@ -44,9 +50,10 @@ function getMonthInputFromDate(d: Date): string {
 
 function getFYOptions(): string[] {
   const now = new Date();
-  const currentFYStart = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+  const currentFYStart =
+    now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
   return Array.from({ length: 6 }, (_, i) => currentFYStart - 2 + i).map(
-    (y) => `${y}-${y + 1}`
+    (y) => `${y}-${y + 1}`,
   );
 }
 
@@ -57,18 +64,25 @@ function fyStartYearFromLabel(label: string): number {
 export default function LateFeeCalculator() {
   // --- Form state ---
   const [returnType, setReturnType] = useState<GstReturnType>("GSTR-3B");
-  const [periodMonth, setPeriodMonth] = useState<string>(getMonthInputFromDate(new Date()));
+  const [periodMonth, setPeriodMonth] = useState<string>(
+    getMonthInputFromDate(new Date()),
+  );
   const [fyLabel, setFYLabel] = useState<string>(getFYOptions()[2]);
-  const [frequency, setFrequency] = useState<"monthly" | "quarterly">("monthly");
+  const [frequency, setFrequency] = useState<"monthly" | "quarterly">(
+    "monthly",
+  );
   const [dueDateStr, setDueDateStr] = useState<string>("");
-  const [filingDateStr, setFilingDateStr] = useState<string>(formatDateInput(new Date()));
+  const [filingDateStr, setFilingDateStr] = useState<string>(
+    formatDateInput(new Date()),
+  );
   const [isNil, setIsNil] = useState(false);
   const [cgst, setCgst] = useState<string>("");
   const [sgst, setSgst] = useState<string>("");
   const [igst, setIgst] = useState<string>("");
   const [itcOffset, setItcOffset] = useState<string>("");
   const [turnover, setTurnover] = useState<string>("20000000");
-  const [interestScenario, setInterestScenario] = useState<InterestScenario>("normal");
+  const [interestScenario, setInterestScenario] =
+    useState<InterestScenario>("normal");
 
   const isAnnualReturn = returnType === "GSTR-9" || returnType === "GSTR-4";
 
@@ -126,17 +140,18 @@ export default function LateFeeCalculator() {
   return (
     <section className="py-10 border-b border-border bg-background transition-colors duration-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-
         {/* Header */}
         <div className="text-center mb-8">
           <span className="text-[11px] font-semibold text-primary/80 uppercase tracking-widest bg-secondary px-2.5 py-1 rounded">
             Compliance Calculator
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-3 tracking-tight">
-            GST Late Fee & Interest Calculator
+            GST Late Fee & Interest Calculator Estimate Section 47 Late Fee
+            &amp; Section 50 Interest
           </h2>
           <p className="text-sm text-muted-foreground mt-2 max-w-2xl mx-auto">
-            Estimate late fee (Section 47) and interest (Section 50) for delayed GST returns.
+            Estimate late fee (Section 47) and interest (Section 50) for delayed
+            GST returns.
           </p>
         </div>
 
@@ -162,7 +177,9 @@ export default function LateFeeCalculator() {
                 </label>
                 <select
                   value={returnType}
-                  onChange={(e) => setReturnType(e.target.value as GstReturnType)}
+                  onChange={(e) =>
+                    setReturnType(e.target.value as GstReturnType)
+                  }
                   className="w-full h-10 px-3 rounded-md border border-input bg-background text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                 >
                   {RETURN_TYPES.map((t) => (
@@ -208,7 +225,9 @@ export default function LateFeeCalculator() {
                     </label>
                     <select
                       value={frequency}
-                      onChange={(e) => setFrequency(e.target.value as "monthly" | "quarterly")}
+                      onChange={(e) =>
+                        setFrequency(e.target.value as "monthly" | "quarterly")
+                      }
                       className="w-full h-10 px-3 rounded-md border border-input bg-background text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                     >
                       <option value="monthly">Monthly</option>
@@ -258,7 +277,9 @@ export default function LateFeeCalculator() {
                       disabled={!NIL_ELIGIBLE.includes(returnType)}
                       className="h-4 w-4 accent-primary disabled:opacity-40"
                     />
-                    <span className="text-xs font-bold text-foreground">NIL Return</span>
+                    <span className="text-xs font-bold text-foreground">
+                      NIL Return
+                    </span>
                   </label>
                 </div>
                 <div>
@@ -337,7 +358,9 @@ export default function LateFeeCalculator() {
                       type="checkbox"
                       checked={interestScenario === "excess-itc"}
                       onChange={(e) =>
-                        setInterestScenario(e.target.checked ? "excess-itc" : "normal")
+                        setInterestScenario(
+                          e.target.checked ? "excess-itc" : "normal",
+                        )
                       }
                       className="h-4 w-4 accent-primary"
                     />
@@ -348,8 +371,9 @@ export default function LateFeeCalculator() {
 
               {!showTaxFields && !isNil && (
                 <div className="text-[10px] text-muted-foreground bg-muted/40 p-2.5 rounded-md leading-relaxed">
-                  Interest is calculated only for returns involving late tax payment. For{" "}
-                  {returnType}, this calculator shows late fee only.
+                  Interest is calculated only for returns involving late tax
+                  payment. For {returnType}, this calculator shows late fee
+                  only.
                 </div>
               )}
             </div>
@@ -382,10 +406,14 @@ export default function LateFeeCalculator() {
                   </div>
                   <div className="text-xl font-bold text-foreground mt-1 flex items-center">
                     <IndianRupee className="h-4 w-4 text-muted-foreground shrink-0" />
-                    {result.lateFee.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                    {result.lateFee.total.toLocaleString("en-IN", {
+                      maximumFractionDigits: 2,
+                    })}
                   </div>
                   {result.lateFee.wasCapped && (
-                    <div className="text-[9px] text-warn mt-1">{result.lateFee.capNote}</div>
+                    <div className="text-[9px] text-warn mt-1">
+                      {result.lateFee.capNote}
+                    </div>
                   )}
                 </div>
                 <div className="bg-card border border-border rounded-lg p-3">
@@ -400,10 +428,14 @@ export default function LateFeeCalculator() {
                   </div>
                   <div className="text-xl font-bold text-foreground mt-1 flex items-center">
                     <IndianRupee className="h-4 w-4 text-muted-foreground shrink-0" />
-                    {result.interest.amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                    {result.interest.amount.toLocaleString("en-IN", {
+                      maximumFractionDigits: 2,
+                    })}
                   </div>
                   <div className="text-[9px] text-muted-foreground mt-1">
-                    {result.interest.ratePercent > 0 ? `@ ${result.interest.ratePercent}%` : "—"}
+                    {result.interest.ratePercent > 0
+                      ? `@ ${result.interest.ratePercent}%`
+                      : "—"}
                   </div>
                 </div>
                 <div className="bg-primary text-primary-foreground rounded-lg p-3">
@@ -412,7 +444,9 @@ export default function LateFeeCalculator() {
                   </div>
                   <div className="text-2xl font-bold mt-1 flex items-center">
                     <IndianRupee className="h-5 w-5 shrink-0" />
-                    {result.grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                    {result.grandTotal.toLocaleString("en-IN", {
+                      maximumFractionDigits: 2,
+                    })}
                   </div>
                 </div>
               </div>
@@ -424,17 +458,25 @@ export default function LateFeeCalculator() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <span className="text-[10px] text-muted-foreground">CGST</span>
+                    <span className="text-[10px] text-muted-foreground">
+                      CGST
+                    </span>
                     <div className="text-base font-bold text-foreground flex items-center">
                       <IndianRupee className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                      {result.lateFee.cgst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                      {result.lateFee.cgst.toLocaleString("en-IN", {
+                        maximumFractionDigits: 2,
+                      })}
                     </div>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted-foreground">SGST</span>
+                    <span className="text-[10px] text-muted-foreground">
+                      SGST
+                    </span>
                     <div className="text-base font-bold text-foreground flex items-center">
                       <IndianRupee className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                      {result.lateFee.sgst.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                      {result.lateFee.sgst.toLocaleString("en-IN", {
+                        maximumFractionDigits: 2,
+                      })}
                     </div>
                   </div>
                 </div>
@@ -458,10 +500,14 @@ export default function LateFeeCalculator() {
                       { label: "IGST", value: result.challan.igst },
                     ].map(({ label, value }) => (
                       <div key={label}>
-                        <span className="text-[10px] text-muted-foreground">{label}</span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {label}
+                        </span>
                         <div className="text-base font-bold text-foreground flex items-center">
                           <IndianRupee className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                          {value.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                          {value.toLocaleString("en-IN", {
+                            maximumFractionDigits: 2,
+                          })}
                         </div>
                       </div>
                     ))}
@@ -471,7 +517,9 @@ export default function LateFeeCalculator() {
 
               {/* Summary */}
               <div className="mt-auto p-3 rounded-lg border border-info/20 bg-info-bg text-info">
-                <p className="text-xs font-semibold leading-relaxed">{result.summary}</p>
+                <p className="text-xs font-semibold leading-relaxed">
+                  {result.summary}
+                </p>
               </div>
             </div>
           </div>
@@ -480,14 +528,16 @@ export default function LateFeeCalculator() {
         {/* Disclaimer + References */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="text-[11px] text-muted-foreground leading-relaxed bg-muted/40 rounded-lg p-3 border border-border">
-            <strong>Disclaimer:</strong> Indicative estimate only. Verify the final amount on the
-            GST portal before payment — the portal&apos;s auto-computation is authoritative. Rules
-            last verified: <strong>26 Jul 2026</strong>.
+            <strong>Disclaimer:</strong> Indicative estimate only. Verify the
+            final amount on the GST portal before payment — the portal&apos;s
+            auto-computation is authoritative. Rules last verified:{" "}
+            <strong>26 Jul 2026</strong>.
           </div>
           <div className="text-[11px] text-muted-foreground leading-relaxed bg-muted/40 rounded-lg p-3 border border-border">
-            • Late fee is charged from the day after the due date to the filing date, inclusive.
-            <br />
-            • Interest is computed on the net cash-ledger portion after ITC offset.
+            • Late fee is charged from the day after the due date to the filing
+            date, inclusive.
+            <br />• Interest is computed on the net cash-ledger portion after
+            ITC offset.
           </div>
         </div>
 

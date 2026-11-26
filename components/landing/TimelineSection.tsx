@@ -75,7 +75,7 @@ export default function TimelineSection() {
             
             <div className="mt-8 pt-4 border-t border-border flex items-center gap-2 text-xs text-muted-foreground bg-muted/40 p-3 rounded">
               <CalendarDays className="h-4 w-4 text-alert shrink-0" />
-              <span>Result: <strong>120 billable hours lost per CA firm</strong> every single year.</span>
+              <span>Result: <strong>Repeated last-minute VLOOKUP checks</strong> every filing cycle.</span>
             </div>
           </div>
 
@@ -93,9 +93,9 @@ export default function TimelineSection() {
                   <span className="absolute -left-[29px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-success text-[9px] font-bold text-white">
                     14
                   </span>
-                  <h4 className="text-xs font-bold text-foreground">Auto-Fetch & Instantly Reconcile</h4>
+                  <h4 className="text-xs font-bold text-foreground">Auto-Fetch &amp; Normalize Records</h4>
                   <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
-                    API connects to GSP and downloads GSTR-2B. Ingests client purchase register (XLS/CSV) and processes 10,000+ rows instantly.
+                    Connect via GSP or upload GSTR-2B JSON alongside client purchase registers (XLS/CSV) for deterministic and fuzzy invoice checks.
                   </p>
                 </div>
                 {/* Step 2 */}
@@ -105,7 +105,7 @@ export default function TimelineSection() {
                   </span>
                   <h4 className="text-xs font-bold text-foreground">Automated Chaser Queue</h4>
                   <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
-                    System lists all "Missing in 2B" rows and auto-drafts WhatsApp reminders. Send reminders in bulk. Suppliers file GSTR-1 amendments same day.
+                    Group Missing-in-2B rows by supplier GSTIN and prepare discrepancy reminders early so vendors can review and amend pending invoices.
                   </p>
                 </div>
                 {/* Step 3 */}
@@ -113,9 +113,9 @@ export default function TimelineSection() {
                   <span className="absolute -left-[29px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-success text-[9px] font-bold text-white">
                     16
                   </span>
-                  <h4 className="text-xs font-bold text-foreground">1-Click GSTR-3B Generation</h4>
+                  <h4 className="text-xs font-bold text-foreground">Structured GSTR-3B Drafts</h4>
                   <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
-                    Review and finalize reconciliation metrics. Download a perfectly reconciled GSTR-3B Table 4 with fully compliant figures.
+                    Review matched credits, Section 17(5) blocked items, and export reconciled GSTR-3B Table 4 summary sheets.
                   </p>
                 </div>
                 {/* Step 4 */}
@@ -123,9 +123,9 @@ export default function TimelineSection() {
                   <span className="absolute -left-[29px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-success text-[9px] font-bold text-white">
                     17
                   </span>
-                  <h4 className="text-xs font-bold text-foreground">Stress-Free Filing Completed</h4>
+                  <h4 className="text-xs font-bold text-foreground">Verified Filing Before the 20th</h4>
                   <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">
-                    File tax returns days before the deadline. Zero DRC-01C risks, 100% maximized cash flow, and satisfied clients.
+                    Finalize return submissions ahead of deadline with clearer audit trails and lower exposure to Rule 88D mismatch notices.
                   </p>
                 </div>
               </div>
@@ -133,7 +133,7 @@ export default function TimelineSection() {
             
             <div className="mt-8 pt-4 border-t border-border flex items-center gap-2 text-xs text-muted-foreground bg-success-bg/30 p-3 rounded border border-success/10">
               <CheckCircle className="h-4 w-4 text-success shrink-0" />
-              <span>Result: <strong>Recon completed in minutes.</strong> Complete compliance and audit logs.</span>
+              <span>Result: <strong>Structured workpapers ready early</strong> with audit logs.</span>
             </div>
           </div>
 

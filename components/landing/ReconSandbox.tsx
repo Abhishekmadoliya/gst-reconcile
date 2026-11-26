@@ -145,8 +145,11 @@ export default function ReconSandbox() {
         <div>
           <h3 className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-2">
             <Layers className="h-4 w-4 text-primary" /> Matching Engine Sandbox
+            <span className="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-muted border border-border text-muted-foreground">
+              Sample Data
+            </span>
           </h3>
-          <p className="text-xs text-muted-foreground mt-0.5">Click rows below to simulate reconciliation & actions</p>
+          <p className="text-xs text-muted-foreground mt-0.5">Illustrative entries — click rows below to preview reconciliation actions</p>
         </div>
         <div className="flex flex-wrap gap-1">
           {(["ALL", "MATCHED", "AMOUNT_MISMATCH", "IN_BOOKS_NOT_2B", "IN_2B_NOT_BOOKS"] as const).map((tab) => (

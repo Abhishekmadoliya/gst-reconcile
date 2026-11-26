@@ -1,10 +1,10 @@
-import Header from "@/components/landing/Header";
-import Footer from "@/components/landing/Footer";
+import type { Metadata } from "next";
 import RiskCalculator from "@/components/landing/RiskCalculator";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import Link from "next/link";
-import { AlertTriangle, Clock, FileText, CheckCircle2, ShieldAlert, Scale, HelpCircle, ArrowRight, BookOpen, Sparkles } from "lucide-react";
+import { AlertTriangle, Clock, CheckCircle2, Scale, HelpCircle, ArrowRight } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "DRC-01C Notice: Meaning, 7-Day Reply Process & Sec 50 Penalty | TaxSolver",
   description: "Received a DRC-01C notice for ITC mismatch? Learn why GSTN triggers it under Rule 88D, how to calculate Section 50 interest, and the exact step-by-step process to reply in Part B within 7 days.",
   keywords: [
@@ -121,6 +121,12 @@ export default function DRC01CNoticePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://taxsolver.in" },
+          { name: "DRC-01C Notice Guide", url: "https://taxsolver.in/drc-01c-notice" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -136,8 +142,16 @@ export default function DRC01CNoticePage() {
 
       <main className="flex-1 w-full">
         {/* Notice Alert Header */}
-        <section className="bg-destructive/10 border-b border-destructive/20 py-16">
+        <section className="bg-destructive/10 border-b border-destructive/20 py-14 md:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-5"
+            >
+              <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+              <span>/</span>
+              <span className="text-foreground">DRC-01C Notice Guide</span>
+            </nav>
             <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-destructive/20 text-destructive mb-6">
               <AlertTriangle className="h-8 w-8" />
             </div>
@@ -191,17 +205,17 @@ export default function DRC01CNoticePage() {
               </p>
               <div className="grid md:grid-cols-2 gap-6 my-4">
                 <div className="border border-border bg-card p-5 rounded-xl">
-                  <h4 className="text-xs font-bold text-destructive uppercase mb-2 flex items-center gap-2">
+                  <h3 className="text-xs font-bold text-destructive uppercase mb-2 flex items-center gap-2">
                     <Scale className="h-4 w-4" /> Option 1: Reverse ITC & Pay Interest
-                  </h4>
+                  </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     If the excess ITC was claimed mistakenly (e.g. ineligible blocked credit under Section 17(5) or duplicated invoices), you must reverse the credit and deposit the tax difference along with <strong className="text-foreground">18% per annum Section 50 interest</strong> via Form GST DRC-03. Enter the DRC-03 ARN in Part B.
                   </p>
                 </div>
                 <div className="border border-border bg-card p-5 rounded-xl">
-                  <h4 className="text-xs font-bold text-primary uppercase mb-2 flex items-center gap-2">
+                  <h3 className="text-xs font-bold text-primary uppercase mb-2 flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4" /> Option 2: Provide Valid Justification
-                  </h4>
+                  </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     If the difference is genuine and supported by law, select the appropriate reason from the pre-defined dropdown options on the portal and furnish a brief justification.
                   </p>
@@ -281,7 +295,7 @@ export default function DRC01CNoticePage() {
             <div className="flex gap-4 p-5 border border-border bg-card rounded-xl">
               <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center shrink-0 text-sm">1</span>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-foreground">Extract Notice Details from Portal</h4>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground">Extract Notice Details from Portal</h3>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   Log in to <em>gst.gov.in &gt; Services &gt; Returns &gt; Return Compliance &gt; ITC Mismatch (DRC-01C)</em>. Download the Part A PDF and note the Reference Number and tax period.
                 </p>
@@ -290,7 +304,7 @@ export default function DRC01CNoticePage() {
             <div className="flex gap-4 p-5 border border-border bg-card rounded-xl">
               <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center shrink-0 text-sm">2</span>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-foreground">Run Full Automated Reconciliation</h4>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground">Run Full Automated Reconciliation</h3>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   Drop your ERP purchase register into TaxSolver. The algorithm automatically isolates invoices that are missing in GSTR-2B or cross-period vouchers, pinpointing the exact reason for the discrepancy.
                 </p>
@@ -299,7 +313,7 @@ export default function DRC01CNoticePage() {
             <div className="flex gap-4 p-5 border border-border bg-card rounded-xl">
               <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center shrink-0 text-sm">3</span>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-foreground">Draft Part B & Upload DSC/EVC</h4>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground">Draft Part B &amp; Upload DSC/EVC</h3>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   Enter payment ARN (if reversed via DRC-03) or select the relevant reason code. Attach the reconciliation summary and file using DSC (Digital Signature Certificate) or EVC OTP.
                 </p>
@@ -319,10 +333,10 @@ export default function DRC01CNoticePage() {
           <div className="space-y-4">
             {drcFaqs.map((faq, i) => (
               <div key={i} className="p-5 border border-border bg-card rounded-xl">
-                <h4 className="text-xs sm:text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                <h3 className="text-xs sm:text-sm font-bold text-foreground mb-2 flex items-center gap-2">
                   <HelpCircle className="h-4 w-4 text-primary shrink-0" />
                   {faq.question}
-                </h4>
+                </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed pl-6 border-l border-border">
                   {faq.answer}
                 </p>
@@ -333,9 +347,9 @@ export default function DRC01CNoticePage() {
 
         {/* Final CTA */}
         <section className="py-20 max-w-4xl mx-auto px-4 sm:px-6 text-center border-t border-border">
-          <h2 className="text-3xl font-bold mb-4">Never Receive a DRC-01C Notice Again</h2>
+          <h2 className="text-3xl font-bold mb-4">Reduce DRC-01C Notice Risk Before Filing</h2>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-sm leading-relaxed">
-            The easiest way to deal with DRC-01C compliance notices is to prevent them completely. TaxSolver automates monthly GSTR-2B vs purchase register matching so your GSTR-3B filings are 100% compliant.
+            The best defense against Rule 88D mismatch intimations is pre-filing reconciliation. TaxSolver matches GSTR-2B against purchase registers so your GSTR-3B Table 4 claims stay aligned prior to submission.
           </p>
           <Link href="/register" className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2">
             Automate Reconciliation with TaxSolver <ArrowRight className="h-4 w-4" />

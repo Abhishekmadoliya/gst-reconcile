@@ -55,7 +55,7 @@ export const PRICING_PLANS: Plan[] = [
       "Unlimited Excel export workpapers",
       "Email Customer Support"
     ],
-    valueMath: "Ideal entry point. Costs less than ₹833/mo while automating ~15 hours of manual VLOOKUP."
+    valueMath: "Entry tier equivalent to ₹833/mo with up to 5 active client GSTINs and core GSTR-2B matching."
   },
   {
     id: "growth",
@@ -84,7 +84,7 @@ export const PRICING_PLANS: Plan[] = [
       "CA Firm custom audit signature / letterhead",
       "Priority WhatsApp & Email Support"
     ],
-    valueMath: "Saves ~40 hours of manual Excel work per month. Recovers thousands in at-risk blocked ITC."
+    valueMath: "Built for multi-client CA desks managing up to 25 GSTINs with supplier follow-ups and 3 seats."
   },
   {
     id: "corporate",
@@ -112,7 +112,7 @@ export const PRICING_PLANS: Plan[] = [
       "Role-Based Access Control (Admin, Preparer, Reviewer)",
       "Dedicated Account Manager & Audit Defense support"
     ],
-    valueMath: "Undercuts Clear MaxITC by 60%+ while offering complete enterprise vendor control."
+    valueMath: "Designed for multi-branch corporate finance teams managing up to 75 GSTINs with RBAC & audit trails."
   },
   {
     id: "enterprise",
@@ -135,7 +135,7 @@ export const PRICING_PLANS: Plan[] = [
       "Custom tolerance & ledger reconciliation rules",
       "Automated WhatsApp Follow-up API Webhooks",
       "Dedicated Cloud Infrastructure or On-Prem deployment",
-      "Custom ERP Webhooks & 99.9% Uptime SLA",
+      "Custom ERP Webhooks & Priority Support",
       "24x7 Priority Hotline & dedicated Solution Architect"
     ],
     valueMath: "Turnkey enterprise setup with dedicated compliance infrastructure and ERP integration."
@@ -173,7 +173,7 @@ export const PRICING_ADDONS: Addon[] = [
     unit: "1,500 WhatsApp Messages",
     priceAnnual: 1499,
     priceMonthly: 1499,
-    description: "Standard email is free. ₹1,499 for 1,500 WhatsApp notices (~₹1/msg). Delivers 78% higher vendor response rate.",
+    description: "Standard email is free. ₹1,499 for 1,500 WhatsApp notices (~₹1/msg) for direct supplier reminders.",
     minQty: 0,
     maxQty: 20,
     step: 1,
@@ -192,3 +192,26 @@ export function formatINR(val: number): string {
 export function getPlanById(id?: string): Plan {
   return PRICING_PLANS.find(p => p.id === id) || PRICING_PLANS[1]; // default Growth Desk
 }
+
+export const PRICING_FAQS = [
+  {
+    q: "Can my firm claim 18% Input Tax Credit (ITC) on this TaxSolver subscription?",
+    a: "Yes, absolutely. TaxSolver provides standard GST tax invoices with your firm's GSTIN included. You can claim full 18% ITC on your GSTR-3B filings under HSN/SAC code 998313 (Information Technology and Cloud Software Services)."
+  },
+  {
+    q: "What happens if our CA practice outgrows the 25 GSTIN limit on Growth Desk?",
+    a: "You do NOT need to upgrade to the Corporate plan immediately. You can simply add 'Additional GSTIN Buckets' (packs of 5 GSTINs for ₹5,000/year, i.e., ₹1,000/GSTIN/yr) at any time during checkout or directly from your firm settings."
+  },
+  {
+    q: "Do unused invoice volumes roll over to the next month?",
+    a: "Yes. In the Growth Desk and Corporate plans, extra invoice recharges have full rollover validity throughout your 1-year active subscription cycle so you never lose paid credits during off-peak tax periods."
+  },
+  {
+    q: "How does the Automated Vendor Follow-up System work?",
+    a: "When a reconciliation run detects missing or mismatched invoices, TaxSolver automatically compiles an itemized discrepancy schedule citing Section 16(2)(aa) of the CGST Act, 2017 and Rule 36(4). You can review and dispatch statutory notices to the supplier's registered email with one click, and track response status in real-time."
+  },
+  {
+    q: "What payment methods are supported via Razorpay?",
+    a: "We support all major Indian business payment channels via Razorpay: Corporate Net Banking (all major banks), UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards (Visa, MasterCard, RuPay), and Corporate credit lines."
+  }
+];

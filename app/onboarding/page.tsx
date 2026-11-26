@@ -669,7 +669,7 @@ export default function OnboardingPage() {
                     href="/free-tools/offline-reconciliation"
                     className="text-[11px] text-primary hover:underline block text-center"
                   >
-                    Prefer zero server uploads? Try 100% In-Browser Offline Tool →
+                    Prefer zero database storage? Try Free Stateless 2B Tool →
                   </Link>
                 </div>
               </div>

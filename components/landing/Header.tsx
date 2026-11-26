@@ -37,7 +37,7 @@ export default function Header() {
   const freeTools = [
     {
       title: "Offline Reconciliation",
-      description: "100% private in-browser GSTR-2B matcher",
+      description: "Stateless zero-DB GSTR-2B matcher",
       href: "/free-tools/offline-reconciliation",
       icon: <FileSpreadsheet className="h-4 w-4 text-primary" />
     },
@@ -50,7 +50,7 @@ export default function Header() {
     {
       title: "GST Due Date Calendar",
       description: "FY 2026-27 compliance cutoffs & reminders",
-      href: "/gst-due-date-calender",
+      href: "/gst-due-date-calendar",
       icon: <Calendar className="h-4 w-4 text-indigo-500" />
     },
     {
@@ -117,7 +117,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setToolsOpen(!toolsOpen)}
                 className={`text-xs font-medium transition-colors hover:text-foreground inline-flex items-center gap-1 py-1 cursor-pointer ${
-                  pathname.startsWith("/free-tools") || pathname === "/gst-due-date-calender" || pathname === "/gst-late-fee-calculator" || pathname === "/invoice-generator" || pathname === "/drc-01c-notice"
+                  pathname.startsWith("/free-tools") || pathname === "/gst-due-date-calendar" || pathname === "/gst-due-date-calender" || pathname === "/gst-late-fee-calculator" || pathname === "/invoice-generator" || pathname === "/drc-01c-notice"
                     ? "text-primary font-semibold"
                     : "text-muted-foreground"
                 }`}

@@ -5,17 +5,17 @@ export default function TestimonialsSection() {
   const architecturalPillars = [
     {
       icon: <Cpu className="h-6 w-6 text-primary" />,
-      title: "In-Browser Web Worker Parsing",
-      badge: "Zero-Latency Engine",
-      description: "Match 20,000+ line purchase registers against GSTR-2B in under 15 seconds. High-performance multi-threaded processing runs in your browser without Excel freezing or row limits.",
+      title: "Normalized Multi-ERP Ingestion",
+      badge: "Automated Parsing",
+      description: "Reconcile raw Excel and CSV purchase registers from Tally Prime, Zoho Books, Busy, Marg ERP, and SAP against GSTR-2B JSON without manual VLOOKUP formulas or column reformatting.",
       linkText: "Try Free Offline Recon",
       linkHref: "/free-tools/offline-reconciliation"
     },
     {
       icon: <Lock className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />,
-      title: "Zero Cloud Ledger Storage for Offline Tools",
-      badge: "Privacy Guarantee",
-      description: "When using our free offline tool, purchase registers and GSTR-2B JSON files are parsed in local device memory. No client ledger rows are stored on remote databases.",
+      title: "Zero Cloud Ledger Database Storage",
+      badge: "Stateless Processing",
+      description: "When using our free reconciliation utility, purchase registers and GSTR-2B files are encrypted over HTTPS/TLS, matched statelessly in volatile memory, and discarded immediately with zero database retention.",
       linkText: "Read Security Architecture",
       linkHref: "/about-us"
     },
@@ -94,10 +94,10 @@ export default function TestimonialsSection() {
         {/* 14-day trial callout banner */}
         <div className="rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/5 via-card to-primary/5 p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-lg font-bold text-foreground flex items-center justify-center sm:justify-start gap-2">
+            <h3 className="text-lg font-bold text-foreground flex items-center justify-center sm:justify-start gap-2">
               <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
               14-Day Free Trial &bull; Practitioner Tier Access
-            </h4>
+            </h3>
             <p className="text-sm text-muted-foreground">
               Enroll now with ₹0 payment and no credit card required. Experience multi-client reconciliation instantly.
             </p>

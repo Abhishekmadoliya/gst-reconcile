@@ -46,10 +46,11 @@ export default function Footer() {
                 <li><Link href="/gst-reconciliation-software" className="text-muted-foreground hover:text-foreground transition-colors">Software Features</Link></li>
                 <li><Link href="/free-tools/offline-reconciliation" className="text-muted-foreground hover:text-foreground transition-colors">Free Offline Recon</Link></li>
                 <li><Link href="/free-tools/itc-calculator" className="text-muted-foreground hover:text-foreground transition-colors">ITC Penalty Calculator</Link></li>
-                <li><Link href="/gst-due-date-calender" className="text-muted-foreground hover:text-foreground transition-colors">Due Date Calendar</Link></li>
+                <li><Link href="/gst-due-date-calendar" className="text-muted-foreground hover:text-foreground transition-colors">Due Date Calendar</Link></li>
                 <li><Link href="/gst-late-fee-calculator" className="text-muted-foreground hover:text-foreground transition-colors">Late Fee Calculator</Link></li>
                 <li><Link href="/invoice-generator" className="text-muted-foreground hover:text-foreground transition-colors">Free Invoice Generator</Link></li>
-                <li><Link href="/integrations/tally" className="text-muted-foreground hover:text-foreground transition-colors">Tally Integration</Link></li>
+                <li><Link href="/free-tools" className="text-muted-foreground hover:text-foreground transition-colors">All Free GST Tools</Link></li>
+                <li><Link href="/integrations" className="text-muted-foreground hover:text-foreground transition-colors">ERP Integrations</Link></li>
                 <li><Link href="/pricing" className="text-muted-foreground hover:text-foreground transition-colors">Pricing</Link></li>
               </ul>
             </div>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, XCircle, ArrowRight, Zap, ShieldCheck, Lock, HelpCircle, Scale } from "lucide-react";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "ClearTax Alternative: ClearTax vs TaxSolver Comparison (2026) | TaxSolver",
+  title: "ClearTax Alternative: ClearTax vs TaxSolver (2026) | TaxSolver",
   description: "Looking for a fast, affordable ClearTax alternative for GST reconciliation? Compare TaxSolver vs ClearTax on speed, pricing, offline privacy, and CA firm features.",
   keywords: [
     "ClearTax alternative",
@@ -27,20 +28,20 @@ export const metadata: Metadata = {
 
 const comparisonFaqs = [
   {
-    question: "Why are CA firms switching from ClearTax to TaxSolver?",
-    answer: "Chartered Accountants choose TaxSolver for 3 main reasons: (1) 15-second high-speed matching engine that handles 100,000+ invoices without browser crashes, (2) 100% private in-browser offline reconciliation mode, and (3) Transparent flat pricing without enterprise quote lock-ins."
+    question: "What are the key differences between ClearTax and TaxSolver?",
+    answer: "TaxSolver focuses specifically on lightweight GSTR-2B reconciliation with three key distinctions: (1) a free stateless online GSTR-2B vs Purchase Register reconciliation utility without account creation, (2) transparent flat annual INR tiers starting at ₹9,999/year with 5 GSTINs, and (3) built-in Levenshtein invoice typo normalization alongside public Section 50 and Section 47 calculators."
   },
   {
-    question: "How does TaxSolver's pricing compare to ClearTax MaxITC?",
-    answer: "ClearTax often charges upwards of ₹30,000 to ₹1,50,000+ annually with strict tier limitations. TaxSolver starts at just ₹999/month with unlimited client reconciliations and full GSP integration."
+    question: "How is TaxSolver's pricing structured?",
+    answer: "ClearTax enterprise GST plans are typically packaged as custom quotes or broader multi-product bundles. TaxSolver publishes flat self-serve tiers starting with Practitioner at ₹9,999/year (₹1,199/month billed monthly) for 5 GSTINs, Growth Desk at ₹24,999/year for 25 GSTINs, plus a 14-day free trial."
   },
   {
     question: "Can TaxSolver import raw Excel files from Tally Prime without column mapping?",
-    answer: "Yes. TaxSolver's intelligent parser auto-detects Tally, Zoho, Busy, and SAP column configurations directly, unlike ClearTax which frequently requires template formatting."
+    answer: "Yes. TaxSolver includes auto-detection presets for Tally Prime, Zoho Books, Busy Accounting, Marg ERP, and SAP column layouts out of the box."
   },
   {
-    question: "Does TaxSolver support automated supplier chasing?",
-    answer: "Yes. TaxSolver groups all missing 2B entries by supplier and auto-drafts WhatsApp reminders in one click so vendors upload missing invoices before filing deadlines."
+    question: "Does TaxSolver support supplier follow-up workflows?",
+    answer: "Yes. TaxSolver groups Missing-in-2B entries by supplier GSTIN and prepares itemized email and WhatsApp follow-up drafts so vendors can rectify pending GSTR-1 filings."
   }
 ];
 
@@ -56,7 +57,7 @@ export default function ClearTaxComparePage() {
     },
     "offers": {
       "@type": "Offer",
-      "price": "999",
+      "price": "9999",
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
       "url": "https://taxsolver.in/compare/cleartax-vs-taxsolver"
@@ -78,6 +79,13 @@ export default function ClearTaxComparePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://taxsolver.in" },
+          { name: "Compare", url: "https://taxsolver.in/compare" },
+          { name: "ClearTax vs TaxSolver", url: "https://taxsolver.in/compare/cleartax-vs-taxsolver" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
@@ -87,9 +95,19 @@ export default function ClearTaxComparePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="flex-1 w-full pt-16">
+      <main className="flex-1 w-full pt-12 md:pt-16">
         {/* Header Hero */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 text-center mb-16">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-5"
+          >
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <span>/</span>
+            <Link href="/compare" className="hover:text-primary transition-colors">Compare</Link>
+            <span>/</span>
+            <span className="text-foreground">ClearTax vs TaxSolver</span>
+          </nav>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary mb-4">
             <Scale className="h-3.5 w-3.5" />
             ClearTax Alternative & Benchmark
@@ -98,7 +116,7 @@ export default function ClearTaxComparePage() {
             ClearTax vs TaxSolver
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Looking for a modern, lightweight, and cost-effective ClearTax alternative? See why Chartered Accountants and corporate tax teams choose TaxSolver for high-speed, automated GSTR-2B reconciliation without desktop locks or opaque pricing.
+            Looking for a lightweight, transparent ClearTax alternative? Compare TaxSolver and ClearTax across flat published INR pricing, stateless zero-retention GSTR-2B testing, and multi-client CA reconciliation workflows.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <Link
@@ -134,29 +152,29 @@ export default function ClearTaxComparePage() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   <tr>
-                    <td className="py-4 px-6 font-semibold align-middle">Matching Engine Speed</td>
+                    <td className="py-4 px-6 font-semibold align-middle">Product Scope &amp; Focus</td>
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>15 Seconds (10k+ rows)</span>
+                        <span>Focused GSTR-2B &amp; ITC Engine</span>
                       </div>
                     </td>
                     <td className="py-4 px-6 text-muted-foreground align-middle">
-                      <span>3 - 10 Minutes (Can hang on large files)</span>
+                      <span>Full Enterprise Tax &amp; Compliance Suite</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-6 font-semibold align-middle">100% In-Browser Offline Recon</td>
+                    <td className="py-4 px-6 font-semibold align-middle">Stateless Free GSTR-2B Tool (No Sign-Up)</td>
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>Available Free (No login needed)</span>
+                        <span>Open Free Tool (Zero DB Retention)</span>
                       </div>
                     </td>
                     <td className="py-4 px-6 text-destructive align-middle">
                       <div className="flex items-center gap-2">
                         <XCircle className="h-4 w-4 shrink-0 text-destructive" />
-                        <span>No (Cloud upload mandatory)</span>
+                        <span>Account / Workspace Login Required</span>
                       </div>
                     </td>
                   </tr>
@@ -165,11 +183,11 @@ export default function ClearTaxComparePage() {
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>Flat ₹999/mo (No hidden tiers)</span>
+                        <span>Published Tiers (₹9,999/yr starting)</span>
                       </div>
                     </td>
                     <td className="py-4 px-6 text-muted-foreground align-middle">
-                      <span>Custom enterprise quote (₹30k - ₹1.5L+)</span>
+                      <span>Sales-Assisted &amp; Tiered Enterprise Quotes</span>
                     </td>
                   </tr>
                   <tr>
@@ -177,42 +195,39 @@ export default function ClearTaxComparePage() {
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>Advanced Levenshtein Distance</span>
+                        <span>Levenshtein Distance &amp; Delimiter Normalization</span>
                       </div>
                     </td>
                     <td className="py-4 px-6 text-muted-foreground align-middle">
-                      <span>Basic matching rules</span>
+                      <span>Configurable fuzzy &amp; tolerance matching</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-6 font-semibold align-middle">Automated WhatsApp Follow-ups</td>
+                    <td className="py-4 px-6 font-semibold align-middle">Supplier Follow-up Drafts</td>
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>1-Click Auto-Draft WhatsApp</span>
+                        <span>Email &amp; WhatsApp Schedule Drafts</span>
                       </div>
                     </td>
                     <td className="py-4 px-6 text-muted-foreground align-middle">
-                      <span>Email only / Enterprise add-on</span>
+                      <span>Available in Enterprise Plans</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-6 font-semibold align-middle">DRC-01C Penalty Diagnostic Tool</td>
+                    <td className="py-4 px-6 font-semibold align-middle">Public DRC-01C &amp; Section 50 Calculators</td>
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>Built-in Section 50 Calculator</span>
+                        <span>Open Free Web Utilities</span>
                       </div>
                     </td>
-                    <td className="py-4 px-6 text-destructive align-middle">
-                      <div className="flex items-center gap-2">
-                        <XCircle className="h-4 w-4 shrink-0 text-destructive" />
-                        <span>No interactive risk tool</span>
-                      </div>
+                    <td className="py-4 px-6 text-muted-foreground align-middle">
+                      <span>Gated inside product plans</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-6 font-semibold align-middle">ERP Support (Tally, Zoho, Busy)</td>
+                    <td className="py-4 px-6 font-semibold align-middle">ERP Support (Tally, Zoho, Busy, Marg, SAP)</td>
                     <td className="py-4 px-6 bg-primary/5 font-bold text-emerald-600 align-middle border-x border-border">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -234,33 +249,33 @@ export default function ClearTaxComparePage() {
 
         {/* Why Switch Highlights */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-20 text-left">
-          <h2 className="text-2xl sm:text-3xl font-black font-sans mb-8">Why CA Firms Are Choosing TaxSolver</h2>
+          <h2 className="text-2xl sm:text-3xl font-black font-sans mb-8">Architectural Differences for CA Firms</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="p-6 border border-border bg-card rounded-xl">
               <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
                 <Zap className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-bold mb-2">10x Faster Ingestion</h3>
+              <h3 className="text-base font-bold mb-2">Focused Reconciliation UI</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                ClearTax requires heavy page loads with bloated menus. TaxSolver is built on Next.js Turbopack, matching 10,000+ invoices in under 15 seconds.
+                Designed specifically around GSTR-2B vs Purchase Register matching, missing vendor chasing, and GSTR-3B Table 4 preparation without unrelated module clutter.
               </p>
             </div>
             <div className="p-6 border border-border bg-card rounded-xl">
               <div className="h-10 w-10 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-600 mb-4">
                 <Lock className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-bold mb-2">Client Data Privacy</h3>
+              <h3 className="text-base font-bold mb-2">Zero-Retention Free Utility</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Need to reconcile without uploading sensitive financial data to external cloud servers? TaxSolver's offline tool runs statelessly in your browser cache.
+                Need to test or audit a sensitive register without creating a persistent cloud ledger? TaxSolver&apos;s stateless tool discards uploaded sheets immediately after matching.
               </p>
             </div>
             <div className="p-6 border border-border bg-card rounded-xl">
               <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
                 <ShieldCheck className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-bold mb-2">Notice-Free Assurance</h3>
+              <h3 className="text-base font-bold mb-2">Rule 88D &amp; Table 4 Alignment</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Reconciliation figures are automatically formatted into GSTR-3B Table 4 compliant schemas, eliminating automated DRC-01C notices under Rule 88D.
+                Separates Section 17(5) blocked items, head mismatches, and missing supplier invoices cleanly into GSTR-3B Table 4 workpapers to minimize Rule 88D surprises.
               </p>
             </div>
           </div>
@@ -272,10 +287,10 @@ export default function ClearTaxComparePage() {
           <div className="space-y-4">
             {comparisonFaqs.map((faq, i) => (
               <div key={i} className="p-5 border border-border bg-card rounded-xl">
-                <h4 className="text-xs sm:text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                <h3 className="text-xs sm:text-sm font-bold text-foreground mb-2 flex items-center gap-2">
                   <HelpCircle className="h-4 w-4 text-primary shrink-0" />
                   {faq.question}
-                </h4>
+                </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed pl-6 border-l border-border">
                   {faq.answer}
                 </p>

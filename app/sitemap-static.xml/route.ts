@@ -2,41 +2,50 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-static";
 
-export async function GET() {
-  const staticPages = [
-    { path: "", changefreq: "daily", priority: "1.0" },
-    { path: "pricing", changefreq: "weekly", priority: "0.95" },
-    { path: "gst-reconciliation-software", changefreq: "weekly", priority: "0.9" },
-    { path: "gstr-2b-reconciliation", changefreq: "weekly", priority: "0.8" },
-    { path: "drc-01c-notice", changefreq: "weekly", priority: "0.8" },
-    { path: "invoice-generator", changefreq: "weekly", priority: "0.85" },
-    { path: "free-tools/itc-calculator", changefreq: "weekly", priority: "0.8" },
-    { path: "free-tools/offline-reconciliation", changefreq: "weekly", priority: "0.9" },
-    { path: "gst-due-date-calender", changefreq: "weekly", priority: "0.7" },
-    { path: "gst-late-fee-calculator", changefreq: "weekly", priority: "0.7" },
-    { path: "integrations/tally", changefreq: "weekly", priority: "0.7" },
-    { path: "compare/cleartax-vs-taxsolver", changefreq: "weekly", priority: "0.8" },
-    { path: "compare/expressgst-vs-taxsolver", changefreq: "weekly", priority: "0.8" },
-    { path: "compare/ledgers-vs-taxsolver", changefreq: "weekly", priority: "0.8" },
-    { path: "reports/gst-reconciliation-benchmark-2026", changefreq: "monthly", priority: "0.8" },
-    { path: "blog", changefreq: "daily", priority: "0.8" },
-    { path: "about-us", changefreq: "monthly", priority: "0.6" },
-    { path: "contact-us", changefreq: "monthly", priority: "0.6" },
-    { path: "privacy-policy", changefreq: "monthly", priority: "0.5" },
-    { path: "terms-of-service", changefreq: "monthly", priority: "0.5" },
-    { path: "login", changefreq: "monthly", priority: "0.5" },
-    { path: "register", changefreq: "monthly", priority: "0.5" },
-  ];
+interface StaticPageEntry {
+  path: string;
+  lastmod: string;
+  changefreq: string;
+  priority: string;
+}
 
-  const today = new Date().toISOString().split("T")[0];
+export async function GET() {
+  const staticPages: StaticPageEntry[] = [
+    { path: "", lastmod: "2026-11-26", changefreq: "weekly", priority: "1.0" },
+    { path: "pricing", lastmod: "2026-11-26", changefreq: "weekly", priority: "0.95" },
+    { path: "gst-reconciliation-software", lastmod: "2026-11-26", changefreq: "weekly", priority: "0.9" },
+    { path: "gstr-2b-reconciliation", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.9" },
+    { path: "drc-01c-notice", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.85" },
+    { path: "free-tools", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.85" },
+    { path: "free-tools/offline-reconciliation", lastmod: "2026-11-26", changefreq: "weekly", priority: "0.9" },
+    { path: "free-tools/itc-calculator", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "invoice-generator", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.85" },
+    { path: "gst-due-date-calendar", lastmod: "2026-11-26", changefreq: "weekly", priority: "0.85" },
+    { path: "gst-late-fee-calculator", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "integrations", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.75" },
+    { path: "integrations/tally", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "integrations/zoho-books", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.75" },
+    { path: "integrations/busy-accounting", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.75" },
+    { path: "integrations/marg-erp", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.75" },
+    { path: "integrations/sap", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.75" },
+    { path: "compare", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.75" },
+    { path: "compare/cleartax-vs-taxsolver", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "compare/expressgst-vs-taxsolver", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "compare/ledgers-vs-taxsolver", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "reports/gst-reconciliation-benchmark-2026", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.8" },
+    { path: "about-us", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.6" },
+    { path: "contact-us", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.6" },
+    { path: "privacy-policy", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" },
+    { path: "terms-of-service", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" },
+  ];
 
   const urlsXml = staticPages
     .map((page) => {
-      const url = `https://taxsolver.in/${page.path}`.replace(/\/$/, ""); // avoid trailing slash on root
+      const url = `https://taxsolver.in/${page.path}`.replace(/\/$/, "");
       return `
   <url>
     <loc>${url}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${page.lastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`;
@@ -50,7 +59,7 @@ ${urlsXml}
 
   return new NextResponse(xml, {
     headers: {
-      "Content-Type": "application/xml",
+      "Content-Type": "application/xml; charset=utf-8",
       "Cache-Control": "public, max-age=86400, s-maxage=86400",
     },
   });

@@ -1,148 +1,142 @@
-import Header from "@/components/landing/Header";
-import Footer from "@/components/landing/Footer";
-import IntegrationsBar from "@/components/landing/IntegrationsBar";
-import TestimonialsSection from "@/components/landing/TestimonialsSection";
-import Link from "next/link";
-import { ArrowRight, Download, UploadCloud, Zap, LineChart, CheckCircle2 } from "lucide-react";
+import type { Metadata } from "next";
+import { LineChart } from "lucide-react";
+import ErpGuideTemplate, {
+  type ErpGuideConfig,
+} from "@/components/integrations/ErpGuideTemplate";
 
-export const metadata = {
-  title: "Tally Prime GSTR-2B Reconciliation Software | TaxSolver",
-  description: "Seamlessly integrate your Tally Prime purchase register with TaxSolver for automated GSTR-2B reconciliation. No manual column mapping required.",
+export const metadata: Metadata = {
+  title: "Tally Prime GSTR-2B Reconciliation Guide & Integration | TaxSolver",
+  description:
+    "Export Tally Prime & Tally ERP 9 Purchase Register or GSTR-2 columnar reports and reconcile against GSTR-2B without manual VLOOKUP formulas.",
   keywords: [
     "Tally Prime GST reconciliation",
     "Tally purchase register matching",
     "GSTR-2B Tally software",
-    "automate Tally GST reconciliation"
+    "automate Tally GST reconciliation",
   ],
   alternates: {
     canonical: "https://taxsolver.in/integrations/tally",
   },
   openGraph: {
     title: "Tally Prime GSTR-2B Reconciliation Software | TaxSolver",
-    description: "Seamlessly integrate your Tally Prime purchase register with TaxSolver for automated GSTR-2B reconciliation.",
+    description:
+      "Step-by-step Tally Prime GSTR-2B reconciliation, columnar header mapping, and ITC mismatch detection.",
     type: "website",
     url: "https://taxsolver.in/integrations/tally",
     images: ["/og-image.jpg"],
-  }
+  },
+};
+
+const tallyConfig: ErpGuideConfig = {
+  slug: "tally",
+  erpName: "Tally Prime & Tally ERP 9",
+  erpShortLabel: "Tally Prime",
+  accentClass: "bg-indigo-500/10 text-indigo-500",
+  icon: <LineChart className="h-8 w-8" />,
+  h1: "GSTR-2B Reconciliation for Tally Prime & Tally ERP 9",
+  intro:
+    "Export your columnar Purchase Register or GSTR-2 voucher report directly from Tally Prime and match supplier GSTINs, invoice numbers, and IGST/CGST/SGST splits against portal GSTR-2B without reformatting columns.",
+  ctaLabel: "Connect Tally with TaxSolver",
+  overviewTitle: "Why Tally Purchase Registers Need Normalization Before GSTR-2B Matching",
+  overviewParagraphs: [
+    "In most Indian CA firms and SMEs, Tally Prime records supplier bills using internal voucher numbers alongside Supplier Invoice Numbers, splits ledgers across multiple tax rates (such as 5%, 12%, 18%, and 28%), and often appends round-off ledgers or freight charges on separate rows.",
+    "When tax teams run strict Excel VLOOKUP formulas between a raw Tally columnar export and GSTR-2B JSON/Excel files, legitimate Input Tax Credit frequently appears as missing due to minor invoice delimiter differences (for example, recording INV-042 instead of INV/26/042), party name abbreviations (M/S prefix vs GST legal trade name), or multi-line tax aggregation.",
+    "TaxSolver includes a dedicated Tally preset that normalizes Tally Prime and Tally ERP 9 columnar purchase exports automatically, aggregates multi-rate tax rows into single invoice totals matching GSTR-2B, isolates blocked credits, and separates actionable supplier non-filers from formatting discrepancies.",
+  ],
+  exportMenuPath:
+    "Gateway of Tally > Display More Reports > Account Books > Purchase Register > [Select Month] > F5 (Columnar) > Alt+E (Export Excel)",
+  exportSteps: [
+    "Open the target client company in Tally Prime (or Tally ERP 9) and set the period (for example, 1st April to 30th April or the full quarter for QRMP).",
+    "Navigate to Purchase Register (or Statutory Reports > GST Reports > GSTR-2), press F5 for Columnar view, and ensure Supplier Invoice No., Supplier Invoice Date, Party GSTIN/UIN, and tax ledgers (IGST, CGST, SGST, Cess) are enabled via F12 Configuration.",
+    "Press Ctrl+E / Alt+E to export the report as Microsoft Excel (.xlsx) with default columnar headers preserved—do not merge or delete columns manually.",
+    "Upload the exported .xlsx file directly alongside your portal GSTR-2B JSON or Excel file in TaxSolver using the Tally preset or Auto-Detect mode.",
+  ],
+  workflowSteps: [
+    {
+      title: "1. Export from Tally Prime",
+      description:
+        "Download the monthly or quarterly Columnar Purchase Register or GSTR-2 report from Tally as an .xlsx spreadsheet.",
+    },
+    {
+      title: "2. Drop Raw Sheet into TaxSolver",
+      description:
+        "The Tally preset automatically maps Vch No. / Supplier Inv No., Particulars, Party GSTIN, Gross Total, and CGST/SGST/IGST columns.",
+    },
+    {
+      title: "3. Reconcile & Export Audit Draft",
+      description:
+        "Match against live GSP-fetched or downloaded GSTR-2B data, isolate missing supplier credits, and export GSTR-3B Table 4 workpapers.",
+    },
+  ],
+  mappingRows: [
+    {
+      erpHeader: "Party GSTIN / GSTIN/UIN",
+      gstr2bField: "ctin (Supplier GSTIN)",
+      handlingNote: "Uppercased and validated against 15-character GSTIN format; flags invalid or unregistered vendor rows.",
+    },
+    {
+      erpHeader: "Particulars",
+      gstr2bField: "trdnm (Legal / Trade Name)",
+      handlingNote: "Used for secondary verification when matching supplier trade names against portal registration metadata.",
+    },
+    {
+      erpHeader: "Vch No. / Supplier Inv. No.",
+      gstr2bField: "inum (Invoice Number)",
+      handlingNote: "Strips slashes, hyphens, spaces, and leading zeros with Levenshtein tolerance to bridge entry typos.",
+    },
+    {
+      erpHeader: "Date",
+      gstr2bField: "idt (Invoice Date)",
+      handlingNote: "Handles dd-mmm-yy Tally date cells alongside GSTN dd-mm-yyyy date formats.",
+    },
+    {
+      erpHeader: "Integrated / Central / State Tax",
+      gstr2bField: "igst / cgst / sgst",
+      handlingNote: "Detects intra-state vs inter-state Place of Supply head mismatches and rounding variances up to configured rupee limits.",
+    },
+  ],
+  pitfalls: [
+    {
+      title: "Voucher Number Exported Instead of Supplier Invoice Number",
+      issue:
+        "By default, Tally's plain Purchase Register displays your internal sequential Voucher No. (e.g., PUR/019) rather than the vendor's actual Tax Invoice No., causing every invoice to fail exact matching.",
+      resolution:
+        "TaxSolver's Tally preset checks Supplier Invoice No. columns first and alerts you immediately in column mapping if an export only contains internal voucher numbers.",
+    },
+    {
+      title: "Multi-Rate Line Splits & Round-Off Ledgers",
+      issue:
+        "An invoice containing both 12% and 18% HSN items or ₹0.45 round-off entries can cause duplicate-row headaches or decimal mismatch alerts in Excel.",
+      resolution:
+        "TaxSolver groups tax heads per Supplier GSTIN + Invoice Number and applies rupee tolerance thresholds so genuine ₹1 rounding differences are cleanly categorized.",
+    },
+    {
+      title: "Debit Notes & Credit Notes Entered with Positive Signs",
+      issue:
+        "Reconciling vendor credit notes recorded in Tally Debit Note vouchers requires matching against GSTN's CDNR negative ITC section.",
+      resolution:
+        "Credit/Debit notes are isolated cleanly so reversed credits are netted before computing final eligible ITC for GSTR-3B Table 4.",
+    },
+  ],
+  faqs: [
+    {
+      question: "Do I need Tally Connector or TDL customization to use TaxSolver?",
+      answer:
+        "No. TaxSolver reads standard Excel (.xlsx) exports straight from Tally Prime and Tally ERP 9 without installing third-party TCP/TDL plugins inside Tally.",
+    },
+    {
+      question: "Which Tally report works better: Purchase Register Columnar or GSTR-2?",
+      answer:
+        "Both work well. The Columnar Purchase Register (with Party GSTIN and Supplier Invoice No. toggled ON in F12) is widely preferred by CA firms because it includes non-GST expenses and round-off ledgers cleanly in one sheet.",
+    },
+    {
+      question: "Can I test a Tally purchase sheet without logging in?",
+      answer:
+        "Yes. Use our free GSTR-2B reconciliation utility with the Tally preset—uploaded spreadsheets are matched statelessly over HTTPS and never stored in a database.",
+    },
+  ],
 };
 
 export default function TallyIntegrationPage() {
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to Reconcile Tally Prime Purchase Register with GSTR-2B",
-    "description": "Step-by-step instructions to export your purchase vouchers from Tally Prime and match them with government GSTR-2B data using TaxSolver.",
-    "totalTime": "PT3M",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "1. Export Purchase Register from Tally Prime",
-        "text": "Open Tally Prime > Display More Reports > Statutory Reports > GST Reports > GSTR-2 or Purchase Register, and export as an Excel (.xlsx) file."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "2. Ingest File into TaxSolver",
-        "text": "Upload the raw Tally spreadsheet into TaxSolver. The intelligent parser automatically detects Tally's column headers without manual mapping."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "3. Run Automated Reconciliation",
-        "text": "TaxSolver pulls live GSTR-2B data via licensed GSP and runs deterministic and fuzzy matching in under 3 minutes."
-      }
-    ]
-  };
-
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "TaxSolver Tally Prime GST Reconciliation Connector",
-    "operatingSystem": "Web / Windows / Mac",
-    "applicationCategory": "BusinessApplication",
-    "description": "Connector and intelligent parser for Tally Prime purchase registers to match GSTR-2B returns automatically.",
-    "url": "https://taxsolver.in/integrations/tally"
-  };
-
-  return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
-      />
-
-      <main className="flex-1 w-full">
-        {/* Tally Hero */}
-        <section className="py-20 border-b border-border bg-card">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <div className="flex items-center justify-center gap-4 mb-8">
-              <span className="flex items-center justify-center h-12 w-12 bg-indigo-500/10 text-indigo-500 rounded-lg">
-                <LineChart className="h-8 w-8" />
-              </span>
-              <span className="text-muted-foreground/40 text-xl font-bold">+</span>
-              <span className="flex items-center justify-center bg-foreground text-background h-10 w-10 rounded font-sans font-bold text-lg">
-                TS
-              </span>
-            </div>
-
-            <h1 className="text-4xl md:text-6xl font-black font-sans tracking-tight mb-6">
-              Automated GSTR-2B Reconciliation for Tally Prime
-            </h1>
-            <p className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto">
-              Export your purchase register from Tally and drop it straight into TaxSolver. No manual formatting, no column mapping, just instant results.
-            </p>
-            <div className="flex justify-center">
-              <Link href="/register" className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2">
-                Connect Tally with TaxSolver <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* How It Works Steps */}
-        <section className="py-20 bg-background border-b border-border">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold">How the integration works</h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-10 text-center">
-              <div className="flex flex-col items-center">
-                <div className="h-16 w-16 bg-muted border border-border rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                  <Download className="h-8 w-8 text-foreground/70" />
-                </div>
-                <h3 className="font-bold text-xl mb-3">1. Export from Tally</h3>
-                <p className="text-muted-foreground text-sm">Simply export your monthly or quarterly Purchase Register from Tally Prime as an Excel (.xlsx) file.</p>
-              </div>
-              <div className="flex flex-col items-center relative">
-                <div className="hidden md:block absolute top-8 -left-8 -right-8 h-[2px] bg-border z-0"></div>
-                <div className="h-16 w-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center mb-6 shadow-sm z-10">
-                  <UploadCloud className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="font-bold text-xl mb-3">2. Drop into TaxSolver</h3>
-                <p className="text-muted-foreground text-sm">Upload the raw Tally file. Our parser automatically detects Tally's column structure—no manual mapping required.</p>
-              </div>
-              <div className="flex flex-col items-center relative">
-                <div className="hidden md:block absolute top-8 -left-8 -right-8 h-[2px] bg-border z-0"></div>
-                <div className="h-16 w-16 bg-success/10 border border-success/20 rounded-2xl flex items-center justify-center mb-6 shadow-sm z-10">
-                  <Zap className="h-8 w-8 text-success" />
-                </div>
-                <h3 className="font-bold text-xl mb-3">3. Instant Match</h3>
-                <p className="text-muted-foreground text-sm">TaxSolver fetches GSTR-2B via GSP and matches it against your Tally data in under 3 minutes.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Other Integrations */}
-        <IntegrationsBar />
-
-        {/* Testimonials */}
-        <TestimonialsSection />
-
-      </main>
-    </div>
-  );
+  return <ErpGuideTemplate config={tallyConfig} />;
 }

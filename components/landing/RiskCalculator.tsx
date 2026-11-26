@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ShieldAlert, IndianRupee, Calculator, Info } from "lucide-react";
 
 export default function RiskCalculator() {
@@ -202,15 +203,15 @@ export default function RiskCalculator() {
           <div className="bg-muted/40 px-6 py-3 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
             <span className="text-muted-foreground font-medium">Related Statutory Compliance Guides:</span>
             <div className="flex flex-wrap items-center gap-4">
-              <a href="/drc-01c-notice" className="font-semibold text-primary hover:underline">
+              <Link href="/drc-01c-notice" className="font-semibold text-primary hover:underline">
                 DRC-01C 7-Day Reply Guide &rarr;
-              </a>
-              <a href="/gst-late-fee-calculator" className="font-semibold text-primary hover:underline">
+              </Link>
+              <Link href="/gst-late-fee-calculator" className="font-semibold text-primary hover:underline">
                 Late Fee Calculator &rarr;
-              </a>
-              <a href="/free-tools/offline-reconciliation" className="font-semibold text-primary hover:underline">
-                Test Free Offline &rarr;
-              </a>
+              </Link>
+              <Link href="/free-tools/offline-reconciliation" className="font-semibold text-primary hover:underline">
+                Test Free Matcher &rarr;
+              </Link>
             </div>
           </div>
         </div>

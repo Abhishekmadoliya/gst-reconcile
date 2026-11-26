@@ -99,9 +99,9 @@ export default function ContactUsClient() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">General & Technical Support</h4>
-                  <a href="mailto:abhishekmadoliya@gmail.com" className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block">
-                    abhishekmadoliya@gmail.com
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">General & Technical Support</h2>
+                  <a href="mailto:support@taxsolver.in" className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block">
+                    support@taxsolver.in
                   </a>
                   <p className="text-[11px] text-muted-foreground mt-0.5">Direct line to product engineering & compliance team.</p>
                 </div>
@@ -112,7 +112,7 @@ export default function ContactUsClient() {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">CA & Enterprise Helpline</h4>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">CA & Enterprise Helpline</h2>
                   <a href="tel:+919310069214" className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block font-mono">
                     +91 93100 69214
                   </a>
@@ -125,7 +125,7 @@ export default function ContactUsClient() {
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Headquarters</h4>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Headquarters</h2>
                   <p className="text-sm font-semibold mt-1">Badarpur, New Delhi, 110044</p>
                   <p className="text-[11px] text-muted-foreground mt-0.5">New Delhi National Capital Region, India.</p>
                 </div>
@@ -137,9 +137,9 @@ export default function ContactUsClient() {
               <div className="flex items-start gap-3 p-4 rounded-xl border border-success/15 bg-success-bg/10">
                 <ShieldCheck className="h-5 w-5 text-success shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="text-xs font-bold text-foreground">Secure Data Guarantee</h5>
+                  <h3 className="text-xs font-bold text-foreground">Data Security &amp; Encryption</h3>
                   <p className="text-[11px] text-muted-foreground leading-normal mt-1">
-                    Your ledger files and corporate GSTIN data are protected using AES-256 encryption at rest. TaxSolver uses SOC2 Type II compliant GSP sandbox pipelines.
+                    Traffic is protected over HTTPS/TLS with AES-256 encryption at rest for workspace tokens, while free offline-mode reconciliation files are discarded without database storage.
                   </p>
                 </div>
               </div>
@@ -153,10 +153,9 @@ export default function ContactUsClient() {
                 <div className="h-12 w-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mb-4">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h3 className="text-lg font-bold text-foreground">Message Sent Successfully!</h3>
+                <h2 className="text-lg font-bold text-foreground">Message Sent Successfully!</h2>
                 <p className="text-xs text-muted-foreground mt-2 leading-relaxed max-w-xs mx-auto">
-                  Thank you for reaching out. One of our Chartered Accountants or product support specialists
-                  will review your query and call/email you shortly.
+                  Thank you for reaching out. Our product support team will review your query and follow up shortly.
                 </p>
                 <button
                   onClick={() => setIsSuccess(false)}
@@ -168,7 +167,7 @@ export default function ContactUsClient() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-foreground">Write to Us</h3>
+                  <h2 className="text-lg font-bold text-foreground">Write to Us</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Please provide your details below and we will follow up.</p>
                 </div>
 

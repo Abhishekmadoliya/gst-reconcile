@@ -207,15 +207,15 @@ export default function PricingSection() {
         <div className="mt-10 p-4 rounded-xl border border-border/60 bg-muted/30 flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground text-center">
           <div className="flex items-center gap-1.5">
             <Shield className="h-4 w-4 text-emerald-500" />
-            <span>100% Tax Compliant &amp; GSTIN Verified</span>
+            <span>GST Tax Invoices Provided</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Building2 className="h-4 w-4 text-primary" />
-            <span>Eligible for 18% Input Tax Credit on TaxSolver Invoices</span>
+            <span>Eligible for 18% Input Tax Credit on Business Subscriptions</span>
           </div>
           <div className="flex items-center gap-1.5">
             <FileSpreadsheet className="h-4 w-4 text-emerald-500" />
-            <span>Instant Razorpay Payment with Automated Tax Receipts</span>
+            <span>Razorpay Checkout with Tax Receipts</span>
           </div>
         </div>
 

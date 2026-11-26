@@ -100,9 +100,9 @@ export default function FAQSection() {
             >
               <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5 stroke-[1.5]" />
               <div className="space-y-2 text-left">
-                <h4 className="text-xs sm:text-sm font-bold text-foreground leading-snug">
+                <h3 className="text-xs sm:text-sm font-bold text-foreground leading-snug">
                   {faq.question}
-                </h4>
+                </h3>
                 <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
                   {faq.answer}
                 </p>

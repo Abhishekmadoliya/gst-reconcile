@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HeroSection from "@/components/landing/HeroSection";
 import IntegrationsBar from "@/components/landing/IntegrationsBar";
 import TimelineSection from "@/components/landing/TimelineSection";
@@ -11,27 +12,58 @@ import PricingSection from "@/components/landing/PricingSection";
 import LatestBlogsSection from "@/components/landing/LatestBlogsSection";
 import FAQSection from "@/components/landing/FAQSection";
 
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
+  description:
+    "Automated GSTR-2B reconciliation software for Indian CA firms. Match purchase registers against GSTR-2B, detect ITC mismatches, follow up with suppliers, and prepare GSTR-3B schedules.",
+  alternates: {
+    canonical: "https://taxsolver.in",
+  },
+  openGraph: {
+    title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
+    description:
+      "Automated GSTR-2B reconciliation software for CA firms. Match purchase registers against GSTR-2B, spot ITC mismatches, and prepare GSTR-3B schedules.",
+    type: "website",
+    url: "https://taxsolver.in",
+    images: ["/og-image.jpg"],
+  },
+};
+
 export default function Home() {
+  const webSiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TaxSolver",
+    "alternateName": "TaxSolver.in",
+    "url": "https://taxsolver.in",
+  };
+
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TaxSolver",
     "operatingSystem": "Web",
     "applicationCategory": "BusinessApplication",
-    "description": "Production-grade GSTR-2B reconciliation software for CA firms in India to automate ITC matching and eliminate DRC-01C notices.",
+    "description":
+      "GSTR-2B reconciliation software for CA firms in India to match purchase registers, audit ITC discrepancies, and reduce DRC-01C notice exposure.",
     "url": "https://taxsolver.in",
     "offers": {
-      "@type": "Offer",
-      "price": "999",
-      "priceCurrency": "INR"
+      "@type": "AggregateOffer",
+      "priceCurrency": "INR",
+      "lowPrice": "1199",
+      "highPrice": "129999",
+      "offerCount": "4",
+      "url": "https://taxsolver.in/pricing",
     },
     "featureList": [
-      "GSTR-2B vs Purchase Register 15-second matching",
-      "Fuzzy matching for invoice number typo resolution",
-      "Automated WhatsApp supplier follow-ups",
-      "DRC-01C notice risk and penalty calculator",
-      "Direct GSP Sandbox.co.in API integration"
-    ]
+      "Deterministic and fuzzy GSTR-2B vs Purchase Register matching",
+      "Levenshtein normalization for invoice number delimiter variations",
+      "Automated WhatsApp and Email supplier follow-up drafts",
+      "DRC-01C notice risk and Section 50 penalty calculator",
+      "Direct GSP Sandbox.co.in and MasterGST API integration",
+    ],
   };
 
   const organizationSchema = {
@@ -40,30 +72,30 @@ export default function Home() {
     "name": "TaxSolver",
     "url": "https://taxsolver.in",
     "logo": "https://taxsolver.in/logo.png",
-    "description": "India's premier GST reconciliation and tax compliance automation platform for Chartered Accountants, corporate finance teams, and SMEs.",
+    "description":
+      "India's GST reconciliation and tax compliance platform for Chartered Accountants, corporate finance teams, and SMEs.",
     "telephone": "+91-9310069214",
-    "email": "abhishekmadoliya@gmail.com",
+    "email": "support@taxsolver.in",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Badarpur",
       "addressLocality": "New Delhi",
       "postalCode": "110044",
-      "addressCountry": "IN"
+      "addressCountry": "IN",
     },
     "contactPoint": [
       {
         "@type": "ContactPoint",
         "telephone": "+91-9310069214",
         "contactType": "customer support",
-        "email": "abhishekmadoliya@gmail.com",
+        "email": "support@taxsolver.in",
         "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi"]
-      }
+        "availableLanguage": ["English", "Hindi"],
+      },
     ],
     "sameAs": [
-      "https://taxsolver.in",
       "https://twitter.com/taxsolver_in",
-      "https://www.linkedin.com/company/taxsolver"
+      "https://www.linkedin.com/company/taxsolver",
     ],
     "knowsAbout": [
       "GSTR-2B Reconciliation",
@@ -71,12 +103,16 @@ export default function Home() {
       "DRC-01C Notice Compliance",
       "CGST Act Rule 88D",
       "Section 50 Interest Calculation",
-      "Tally Prime GST Matching"
-    ]
+      "Tally Prime GST Matching",
+    ],
   };
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
@@ -86,22 +122,19 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
 
-      {/* 1. Header (Sticky navigation, theme control, indicators) */}
-
       {/* Main content sections */}
       <main className="flex-1">
-
-        {/* 2. Hero Section + Interactive Recon Sandbox Demo */}
+        {/* Hero Section + Interactive Recon Sandbox Demo */}
         <HeroSection />
 
         <IntegrationsBar />
 
-        {/* 3. Timeline section comparing VLOOKUP timeline with Autopilot */}
+        {/* Timeline section comparing VLOOKUP timeline with Autopilot */}
         <TimelineSection />
 
         <ComplianceStatsSection />
 
-        {/* 4. DRC-01C Penalty and Notice Risk Diagnostic Calculator */}
+        {/* DRC-01C Penalty and Notice Risk Diagnostic Calculator */}
         <RiskCalculator />
 
         <TargetAudienceSection />
@@ -110,21 +143,18 @@ export default function Home() {
 
         <CompetitorComparisonSection />
 
-        {/* 5. Supplier Filing Compliance Matrix and Search Ledger */}
+        {/* Supplier Filing Compliance Matrix and Search Ledger */}
         <SupplierMatrix />
 
-        {/* 6. Pricing Plans and CA Firm ROI Calculations */}
+        {/* Pricing Plans and CA Firm ROI Calculations */}
         <PricingSection />
 
         {/* Latest Blog Posts */}
         <LatestBlogsSection />
 
-        {/* 7. Frequently Asked Compliance & Technical Questions */}
+        {/* Frequently Asked Compliance & Technical Questions */}
         <FAQSection />
-
       </main>
-
-      {/* 8. Footer with legal disclaimer, links, and GSP partners */}
     </div>
   );
 }

@@ -1,10 +1,10 @@
-import Header from "@/components/landing/Header";
-import Footer from "@/components/landing/Footer";
+import type { Metadata } from "next";
 import RiskCalculator from "@/components/landing/RiskCalculator";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import Link from "next/link";
-import { Calculator, ShieldAlert, CheckCircle2, Scale, ArrowRight, HelpCircle } from "lucide-react";
+import { Calculator, ShieldAlert, Scale, ArrowRight, HelpCircle } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Free GST ITC Mismatch & Section 50 Interest Calculator | TaxSolver",
   description: "Calculate your DRC-01C notice risk and potential Section 50 interest penalties for claiming excess ITC under GST. Free online calculator for CA firms and tax consultants.",
   keywords: [
@@ -73,6 +73,13 @@ export default function ITCCalculatorPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://taxsolver.in" },
+          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
+          { name: "ITC Mismatch & Interest Calculator", url: "https://taxsolver.in/free-tools/itc-calculator" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
@@ -82,9 +89,19 @@ export default function ITCCalculatorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <main className="flex-1 w-full pt-16">
+      <main className="flex-1 w-full pt-12 md:pt-16">
         {/* Title Header */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-12">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-5"
+          >
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <span>/</span>
+            <Link href="/free-tools" className="hover:text-primary transition-colors">Free Tools</Link>
+            <span>/</span>
+            <span className="text-foreground">ITC Calculator</span>
+          </nav>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary mb-3">
             <Calculator className="h-3.5 w-3.5" />
             Compliance Diagnostic Utility
@@ -152,15 +169,15 @@ export default function ITCCalculatorPage() {
         {/* FAQs */}
         <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 border-t border-border text-left">
           <div className="text-center mb-10">
-            <h3 className="text-xl md:text-2xl font-bold">Frequently Asked Questions</h3>
+            <h2 className="text-xl md:text-2xl font-bold">Frequently Asked Questions</h2>
           </div>
           <div className="space-y-4">
             {itcFaqs.map((faq, i) => (
               <div key={i} className="p-5 border border-border bg-card rounded-xl">
-                <h4 className="text-xs sm:text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                <h3 className="text-xs sm:text-sm font-bold text-foreground mb-2 flex items-center gap-2">
                   <HelpCircle className="h-4 w-4 text-primary shrink-0" />
                   {faq.question}
-                </h4>
+                </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed pl-6 border-l border-border">
                   {faq.answer}
                 </p>
@@ -173,7 +190,7 @@ export default function ITCCalculatorPage() {
         <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 text-center border-t border-border">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Want Full Automation for Your CA Firm?</h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto text-xs leading-relaxed">
-            Move beyond manual calculations. TaxSolver automatically syncs your clients' GSTR-2B data through authorized GSPs and reconciles 10,000+ invoices in seconds.
+            Move beyond manual calculations. TaxSolver syncs your clients&apos; GSTR-2B data through authorized GSPs and reconciles purchase registers against statutory rules cleanly.
           </p>
           <Link href="/register" className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2">
             Start Free 14-Day Trial <ArrowRight className="h-3.5 w-3.5" />

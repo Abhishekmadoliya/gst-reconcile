@@ -3,7 +3,18 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { API_URL } from "@/lib/config";
-import { Eye, EyeOff, Lock, Mail, User, Phone, ArrowRight, Loader2, MessageSquare, Sparkles } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  User,
+  Phone,
+  ArrowRight,
+  Loader2,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import { useAuthStore } from "@/store/useAuthStore";
 import { authClient } from "@/lib/auth-client";
@@ -56,9 +67,9 @@ export default function RegisterForm() {
           "Content-Type": "application/json",
         },
         credentials: "include",
-        body: JSON.stringify({ 
-          name, 
-          email, 
+        body: JSON.stringify({
+          name,
+          email,
           password,
           phone: phone.trim() ? phone.trim() : undefined,
         }),
@@ -67,13 +78,18 @@ export default function RegisterForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Registration failed. Email may already be registered.");
+        throw new Error(
+          data.message ||
+            "Registration failed. Email may already be registered.",
+        );
       }
 
       const userProfile = data.data?.user;
-      
+
       if (!userProfile) {
-        throw new Error("No user profile data received from authentication server.");
+        throw new Error(
+          "No user profile data received from authentication server.",
+        );
       }
 
       // Update the client-side Zustand store immediately to prevent layout flickering
@@ -82,7 +98,9 @@ export default function RegisterForm() {
       // Route straight to the 3-step rapid onboarding flow
       router.push("/onboarding");
     } catch (err: any) {
-      setError(err.message || "An unexpected error occurred during registration.");
+      setError(
+        err.message || "An unexpected error occurred during registration.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -97,25 +115,28 @@ export default function RegisterForm() {
         callbackURL: `${window.location.origin}/onboarding`,
       });
     } catch (err: any) {
-      setError(err?.message || "Failed to initialize Google SSO. Please try again.");
+      setError(
+        err?.message || "Failed to initialize Google SSO. Please try again.",
+      );
       setIsLoading(false);
     }
   };
 
   return (
     <div className="w-full max-w-sm space-y-6">
-      
       {/* Header */}
       <div className="space-y-1.5 text-left">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider mb-1">
+        {/* <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider mb-1">
           <Sparkles className="h-3 w-3" />
           14-Day Free Trial &bull; Practitioner Plan (₹0)
-        </div>
+        </div> */}
         <h2 className="text-xl font-bold tracking-tight text-foreground">
           Create CA Firm Account
         </h2>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Enroll free with full <strong>Practitioner Tier</strong> access (up to 5 Client GSTINs &amp; 3,000 monthly invoices). No credit card required.
+          Enroll free with full <strong>Practitioner Tier</strong> access (up to
+          5 Client GSTINs &amp; 3,000 monthly invoices). No credit card
+          required.
         </p>
       </div>
 
@@ -128,7 +149,6 @@ export default function RegisterForm() {
 
       {/* Registration Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
-        
         {/* Full Name */}
         <div className="space-y-1.5 text-left">
           <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -189,30 +209,76 @@ export default function RegisterForm() {
               disabled={isLoading}
               className="absolute right-3 top-2.5 text-muted-foreground hover:text-foreground focus:outline-none"
             >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
             </button>
           </div>
 
           {/* Dynamic Password Criteria Checklist */}
           {password.length > 0 && (
             <div className="p-2.5 bg-muted/40 border border-border rounded-lg space-y-1.5 mt-2">
-              <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Password Requirements:</div>
+              <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">
+                Password Requirements:
+              </div>
               <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px]">
                 <div className="flex items-center gap-1.5">
-                  <span className={`h-1.5 w-1.5 rounded-full ${passwordRules.length ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`} />
-                  <span className={passwordRules.length ? "text-foreground/80 font-medium" : "text-muted-foreground"}>8+ Characters</span>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${passwordRules.length ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`}
+                  />
+                  <span
+                    className={
+                      passwordRules.length
+                        ? "text-foreground/80 font-medium"
+                        : "text-muted-foreground"
+                    }
+                  >
+                    8+ Characters
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className={`h-1.5 w-1.5 rounded-full ${passwordRules.uppercase ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`} />
-                  <span className={passwordRules.uppercase ? "text-foreground/80 font-medium" : "text-muted-foreground"}>1+ Uppercase</span>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${passwordRules.uppercase ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`}
+                  />
+                  <span
+                    className={
+                      passwordRules.uppercase
+                        ? "text-foreground/80 font-medium"
+                        : "text-muted-foreground"
+                    }
+                  >
+                    1+ Uppercase
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className={`h-1.5 w-1.5 rounded-full ${passwordRules.number ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`} />
-                  <span className={passwordRules.number ? "text-foreground/80 font-medium" : "text-muted-foreground"}>1+ Number</span>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${passwordRules.number ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`}
+                  />
+                  <span
+                    className={
+                      passwordRules.number
+                        ? "text-foreground/80 font-medium"
+                        : "text-muted-foreground"
+                    }
+                  >
+                    1+ Number
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className={`h-1.5 w-1.5 rounded-full ${passwordRules.specialChar ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`} />
-                  <span className={passwordRules.specialChar ? "text-foreground/80 font-medium" : "text-muted-foreground"}>1+ Special Char</span>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${passwordRules.specialChar ? "bg-emerald-500" : "bg-slate-400 dark:bg-slate-600"}`}
+                  />
+                  <span
+                    className={
+                      passwordRules.specialChar
+                        ? "text-foreground/80 font-medium"
+                        : "text-muted-foreground"
+                    }
+                  >
+                    1+ Special Char
+                  </span>
                 </div>
               </div>
             </div>
@@ -223,7 +289,10 @@ export default function RegisterForm() {
         <div className="space-y-1.5 text-left">
           <div className="flex items-center justify-between">
             <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-              Mobile Number <span className="font-normal text-muted-foreground/70 lowercase">(optional)</span>
+              Mobile Number{" "}
+              <span className="font-normal text-muted-foreground/70 lowercase">
+                (optional)
+              </span>
             </label>
             <span className="flex items-center gap-1 text-[9px] text-emerald-600 dark:text-emerald-400 font-medium">
               <MessageSquare className="h-3 w-3" /> WhatsApp Alerts
@@ -241,7 +310,8 @@ export default function RegisterForm() {
             />
           </div>
           <p className="text-[10px] text-muted-foreground leading-tight">
-            Only needed if you want instant WhatsApp discrepancy notices for supplier follow-up. We never share or spam.
+            Only needed if you want instant WhatsApp discrepancy notices for
+            supplier follow-up. We never share or spam.
           </p>
         </div>
 
@@ -253,7 +323,8 @@ export default function RegisterForm() {
         >
           {isLoading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" /> Initializing Account...
+              <Loader2 className="h-4 w-4 animate-spin" /> Initializing
+              Account...
             </>
           ) : (
             <>
@@ -261,13 +332,14 @@ export default function RegisterForm() {
             </>
           )}
         </button>
-
       </form>
 
       {/* Divider */}
       <div className="relative flex py-1 items-center">
         <div className="flex-grow border-t border-border"></div>
-        <span className="flex-shrink mx-3 text-[10px] uppercase font-bold tracking-wider text-muted-foreground">or</span>
+        <span className="flex-shrink mx-3 text-[10px] uppercase font-bold tracking-wider text-muted-foreground">
+          or
+        </span>
         <div className="flex-grow border-t border-border"></div>
       </div>
 
@@ -301,11 +373,13 @@ export default function RegisterForm() {
       {/* Switch Link */}
       <p className="text-xs text-center text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-primary hover:text-primary/95 underline transition-colors">
+        <Link
+          href="/login"
+          className="font-semibold text-primary hover:text-primary/95 underline transition-colors"
+        >
           Log In
         </Link>
       </p>
-
     </div>
   );
 }

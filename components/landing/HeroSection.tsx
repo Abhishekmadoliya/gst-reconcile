@@ -24,7 +24,7 @@ export default function HeroSection() {
 
             {/* Value description */}
             <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">
-              Match 10,000+ purchase invoices against GST portal GSTR-2B data in under 15 seconds. Detect ITC mismatches, eliminate DRC-01C notices &amp; Section 50 penalties, and automate supplier discrepancy notices.
+              Match purchase registers against GST portal GSTR-2B data cleanly without VLOOKUP errors. Spot ITC mismatches, assess Rule 88D DRC-01C &amp; Section 50 exposure, and streamline supplier follow-ups.
             </p>
 
             {/* Free Trial Callout Banner */}

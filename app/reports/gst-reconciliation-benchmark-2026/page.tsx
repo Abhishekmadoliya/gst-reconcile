@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, AlertTriangle, ShieldCheck, ArrowRight, Clock, Percent, Scale, CheckCircle2 } from "lucide-react";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { FileText, AlertTriangle, ShieldCheck, ArrowRight, Clock, Scale } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "GST Reconciliation & ITC Mismatch Audit Guide (2026 Statutory Framework) | TaxSolver",
+  title: "GST Reconciliation & ITC Audit Guide (2026) | TaxSolver",
   description: "Comprehensive statutory guide analyzing GSTR-2B discrepancy categories, Rule 88D Form DRC-01C automated notices, Section 50(3) interest liabilities, and pre-filing audit best practices.",
   keywords: [
     "GST reconciliation guide 2026",
@@ -51,14 +52,28 @@ export default function BenchmarkReportPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://taxsolver.in" },
+          { name: "GST Audit Framework 2026", url: "https://taxsolver.in/reports/gst-reconciliation-benchmark-2026" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <main className="flex-1 w-full pt-16 pb-20">
+      <main className="flex-1 w-full pt-12 md:pt-16 pb-20">
         {/* Report Hero */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 text-left mb-12">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-5"
+          >
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <span>/</span>
+            <span className="text-foreground">GST Reconciliation Benchmark 2026</span>
+          </nav>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary mb-4">
             <FileText className="h-3.5 w-3.5" />
             Statutory Compliance & Technical Audit Framework
@@ -196,8 +211,8 @@ export default function BenchmarkReportPage() {
           {/* Action Callout */}
           <div className="p-6 bg-muted/40 border border-border rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-bold text-foreground">Need to audit your GSTR-2B right now?</h3>
-              <p className="text-xs text-muted-foreground mt-0.5">Test your purchase register against GSTR-2B JSON locally with zero cloud upload.</p>
+              <h2 className="text-sm font-bold text-foreground">Need to audit your GSTR-2B right now?</h2>
+              <p className="text-xs text-muted-foreground mt-0.5">Test your purchase register against GSTR-2B JSON with zero database retention.</p>
             </div>
             <Link
               href="/free-tools/offline-reconciliation"

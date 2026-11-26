@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
-  Clock, 
-  TrendingUp, 
-  CheckCircle2,
-  Users,
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import {
+  ShieldCheck,
+  Cpu,
+  Layers,
+  Clock,
   Lock,
   Search,
   ArrowRight,
   Database,
   Award,
-  BookOpen,
-  Briefcase
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -48,12 +44,12 @@ export default function AboutUsPage() {
       "founder": {
         "@type": "Person",
         "name": "Abhishek Madoliya",
-        "jobTitle": "Lead Tax Technologist & Founder",
-        "email": "abhishekmadoliya@gmail.com",
+        "jobTitle": "Founder & Lead Software Architect",
+        "email": "support@taxsolver.in",
         "knowsAbout": [
-          "GST Compliance Law",
-          "GSTR-2B Ingestion Systems",
-          "Automated Input Tax Credit Audit",
+          "GST Compliance Systems",
+          "GSTR-2B Ingestion Workflows",
+          "Input Tax Credit Audit Tooling",
           "FinTech Architecture",
           "Section 50 CGST Act"
         ]
@@ -76,6 +72,12 @@ export default function AboutUsPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://taxsolver.in" },
+          { name: "About Us", url: "https://taxsolver.in/about-us" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
@@ -94,7 +96,7 @@ export default function AboutUsPage() {
               Reconciling compliance with autopilot
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              TaxSolver is an enterprise-grade reconciliation and tax auditing utility built for Chartered Accountants, corporate tax teams, and growing businesses in India. We eliminate manual VLOOKUP errors, reduce filing time from hours to seconds, and protect your Input Tax Credit (ITC) from tax leakage.
+              TaxSolver is an enterprise-grade reconciliation and tax auditing utility built for Chartered Accountants, corporate tax teams, and growing businesses in India. We eliminate manual VLOOKUP errors, reduce repetitive reconciliation cycles, and help protect your Input Tax Credit (ITC) from mismatch exposure.
             </p>
           </div>
         </div>
@@ -112,53 +114,53 @@ export default function AboutUsPage() {
               With the introduction of strict CGST rules, claiming Input Tax Credit (ITC) has become a compliance bottleneck. Claiming ITC on missing or incorrect supplier invoices leads to costly demand notices (like DRC-01C), while failing to reconcile registers results in unclaimed cash blockages.
             </p>
             <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-              TaxSolver was engineered to bridge this gap. By offering a free browser-based offline reconciliation tool alongside a full-featured GSP-connected cloud dashboard, we enable tax teams of any size to perform audits securely and easily.
+              TaxSolver was engineered to bridge this gap. By offering a stateless, zero-database free reconciliation utility alongside a full-featured GSP-connected cloud dashboard, we enable tax teams of any size to perform audits securely and easily.
             </p>
           </div>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-primary block">15 Sec</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Average Run Time</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Processes thousands of invoice entries in seconds.</p>
+              <span className="text-2xl md:text-3xl font-black text-primary block">3-Tier</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Matching Pipeline</span>
+              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Runs exact key, fuzzy delimiter, and rounding tolerance checks cleanly.</p>
             </div>
             
             <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-emerald-500 block">100%</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Private Sandbox</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Offline uploads run entirely in your local browser cache.</p>
+              <span className="text-2xl md:text-3xl font-black text-emerald-500 block">Zero DB</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Stateless Free Tool</span>
+              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Free tool uploads are matched in volatile memory and immediately discarded.</p>
             </div>
 
             <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
               <span className="text-2xl md:text-3xl font-black text-primary block">₹0</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Cost for Offline Tool</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Free matching utilities available for small tax teams.</p>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Free Compliance Suite</span>
+              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Open GSTR-2B matcher, Due Date Calendar, Late Fee, and Invoice Generator.</p>
             </div>
 
             <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-indigo-500 block">TLS 1.3</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Data Security</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">AES-256 GCM encrypted tunnels for all API transactions.</p>
+              <span className="text-2xl md:text-3xl font-black text-indigo-500 block">TLS + AES</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Transport &amp; Storage</span>
+              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">HTTPS encryption in transit and AES-256 encryption for workspace credentials.</p>
             </div>
           </div>
 
         </div>
       </section>
 
-      {/* Leadership & E-E-A-T Credentials Section */}
+      {/* Editorial & Statutory Review Standards Section */}
       <section className="py-20 bg-card/40 border-t border-b border-border text-left">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary mb-3">
               <Award className="h-3.5 w-3.5" />
-              E-E-A-T & Leadership
+              Editorial &amp; Engineering Standards
             </span>
             <h2 className="text-2xl md:text-4xl font-black font-sans tracking-tight mb-4">
-              Built by Tax Technologists & Compliance Specialists
+              Built for Transparent, Statute-Aligned GST Workflows
             </h2>
             <p className="text-xs md:text-sm text-muted-foreground">
-              Our leadership combines deep Indian taxation domain expertise with modern high-performance cloud engineering.
+              How TaxSolver builds reconciliation utilities and maintains accuracy across Indian CGST rules.
             </p>
           </div>
 
@@ -171,16 +173,16 @@ export default function AboutUsPage() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-foreground">Abhishek Madoliya</h3>
-                    <p className="text-xs text-primary font-semibold">Lead Tax Technologist & Founder</p>
-                    <p className="text-[11px] text-muted-foreground">Specialist in GST Algorithms & GSP Pipelines</p>
+                    <p className="text-xs text-primary font-semibold">Founder &amp; Lead Software Architect</p>
+                    <p className="text-[11px] text-muted-foreground">GST Reconciliation Engines &amp; GSP Pipelines</p>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                  Abhishek leads the technology and regulatory architecture at TaxSolver. With extensive background in building automated tax ingestion engines and GSP API integrations, he specializes in fuzzy matching algorithms for invoice numbers and automated Rule 88D notice mitigation.
+                  Abhishek leads product architecture and compliance tooling at TaxSolver, designing normalized ERP purchase register parsers (Tally Prime, Zoho Books, Busy, Marg ERP, SAP), fuzzy invoice matching pipelines, and open statutory GST calculators.
                 </p>
               </div>
               <div className="pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-                <span className="font-mono">abhishekmadoliya@gmail.com</span>
+                <a href="mailto:support@taxsolver.in" className="font-mono hover:text-primary transition-colors">support@taxsolver.in</a>
                 <span className="font-semibold text-foreground">New Delhi, India</span>
               </div>
             </div>
@@ -189,21 +191,21 @@ export default function AboutUsPage() {
               <div>
                 <div className="flex items-center gap-4 mb-4">
                   <div className="h-14 w-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 font-black text-xl">
-                    CA
+                    ST
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-foreground">Tax Advisory Panel</h3>
-                    <p className="text-xs text-emerald-600 font-semibold">Chartered Accountants & Legal Counsel</p>
-                    <p className="text-[11px] text-muted-foreground">Ex-Big 4 & Senior GST Practitioners</p>
+                    <h3 className="text-base font-bold text-foreground">Statutory Verification Policy</h3>
+                    <p className="text-xs text-emerald-600 font-semibold">CGST Act, Rules &amp; CBIC Notifications</p>
+                    <p className="text-[11px] text-muted-foreground">Educational &amp; Compliance Documentation</p>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                  Our software matching models, Section 50 interest logic, and DRC-01C response workflows are verified and audited by practicing Chartered Accountants in India to ensure strict adherence to CBIC circulars and CGST statutory amendments.
+                  Every statutory date table, Section 47 late-fee bracket, Section 50(3) interest formula, and Rule 88D (Form DRC-01C) guide is cross-referenced against official CBIC notifications and GSTN return schemas. Guides are educational and do not substitute formal CA or legal representation.
                 </p>
               </div>
               <div className="pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>CBIC & GSTN Compliant</span>
-                <span className="font-semibold text-foreground">Active Advisory</span>
+                <span>CBIC &amp; GSTN Reference Aligned</span>
+                <span className="font-semibold text-foreground">Educational Utility</span>
               </div>
             </div>
           </div>
@@ -238,9 +240,9 @@ export default function AboutUsPage() {
               <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
                 <Lock className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-bold">Privacy-First Offline Matcher</h3>
+              <h3 className="text-base font-bold">Stateless Zero-Retention Matcher</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Reconcile your books spreadsheet against GSTR-2B JSON locally in your browser memory. Your private client financial data never leaves your workspace.
+                Reconcile your books spreadsheet against GSTR-2B JSON without database persistence. Files are processed in volatile memory over encrypted TLS channels and immediately discarded.
               </p>
             </div>
 
@@ -294,7 +296,7 @@ export default function AboutUsPage() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_300px_at_right_bottom,rgba(16,185,129,0.03),transparent)]"></div>
           
           <div className="relative max-w-2xl">
-            <h3 className="text-lg md:text-xl font-bold mb-3">Enterprise-Grade Security Architecture</h3>
+            <h2 className="text-lg md:text-xl font-bold mb-3">Enterprise-Grade Security Architecture</h2>
             <p className="text-xs text-muted-foreground leading-relaxed mb-6">
               TaxSolver is built using cloud configurations matching banking-level guidelines. We support multi-tenant CA client workspaces, dynamic audit tracking logs, and direct database queries that guarantee your business and supplier data is always secure, isolated, and private.
             </p>

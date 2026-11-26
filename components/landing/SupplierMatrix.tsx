@@ -207,9 +207,9 @@ export default function SupplierMatrix() {
           </div>
 
           {/* Supplier matrix insights footer */}
-          <div className="p-3 bg-muted/20 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground">
-            <span>Powered by Sandbox.co.in GSTR-2A/2B filing frequency tracking.</span>
-            <span>Tip: Deduct ITC-at-risk amount from vendor payments until returns are filed.</span>
+          <div className="p-3 bg-muted/20 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-muted-foreground">
+            <span>Illustrative vendor compliance matrix preview (sample entries for demonstration).</span>
+            <span>Tip: Review missing vendor invoices before finalizing GSTR-3B Table 4.</span>
           </div>
 
         </div>

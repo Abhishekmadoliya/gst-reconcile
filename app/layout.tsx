@@ -3,14 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 import QueryProvider from "@/components/providers/QueryProvider";
-import { getServerUser } from "@/lib/auth";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import CookieConsent from "@/components/landing/CookieConsent";
-import { GoogleAnalytics } from '@next/third-parties/google'
-import Script from "next/script";
-
-
+import AdSenseScript from "@/components/seo/AdSenseScript";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,14 +21,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://taxsolver.in"),
-  title: "GSTR-2B Reconciliation Software for CA Firms in India | TaxSolver",
-  description: "India's fastest GSTR-2B reconciliation tool. Match 10,000+ invoices in seconds, auto-chase suppliers, and file GSTR-3B with 100% accurate ITC. Free trial for CA firms.",
-  alternates: {
-    canonical: "/",
-  },
+  title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
+  description:
+    "Automated GSTR-2B reconciliation software for Indian CA firms and finance teams. Match purchase registers against GSTR-2B, detect ITC mismatches, and prepare GSTR-3B schedules.",
   openGraph: {
-    title: "GSTR-2B Reconciliation Software for CA Firms in India | TaxSolver",
-    description: "India's fastest GSTR-2B reconciliation tool. Match 10,000+ invoices in seconds, auto-chase suppliers, and file GSTR-3B with 100% accurate ITC. Free trial for CA firms.",
+    title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
+    description:
+      "Automated GSTR-2B reconciliation software for Indian CA firms and finance teams. Match purchase registers against GSTR-2B, detect ITC mismatches, and prepare GSTR-3B schedules.",
     type: "website",
     url: "https://taxsolver.in",
     siteName: "TaxSolver",
@@ -47,34 +43,27 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GSTR-2B Reconciliation Software for CA Firms in India | TaxSolver",
-    description: "India's fastest GSTR-2B reconciliation tool. Match 10,000+ invoices in seconds, auto-chase suppliers, and file GSTR-3B with 100% accurate ITC. Free trial for CA firms.",
+    title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
+    description:
+      "Automated GSTR-2B reconciliation software for Indian CA firms. Match purchase registers against GSTR-2B, detect ITC mismatches, and prepare GSTR-3B schedules.",
     images: ["/og-image.jpg"],
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialUser = await getServerUser();
-
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Script
-          id="adsense-script"
-          async
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7108058714581778"
-          crossOrigin="anonymous"
-        />
+        <AdSenseScript />
         <QueryProvider>
-          <AuthInitializer initialUser={initialUser}>
+          <AuthInitializer>
             <Header />
             {children}
             <Footer />
@@ -86,4 +75,3 @@ export default async function RootLayout({
     </html>
   );
 }
-

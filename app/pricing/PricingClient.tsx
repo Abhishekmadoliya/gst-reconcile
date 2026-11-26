@@ -6,29 +6,35 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/lib/api";
 import { API_URL } from "@/lib/config";
 import { useAuthStore } from "@/store/useAuthStore";
-import { 
-  Check, 
-  X, 
-  ArrowRight, 
-  Sparkles, 
-  ShieldCheck, 
-  Layers, 
-  HelpCircle, 
-  Building2, 
-  FileSpreadsheet, 
-  Users, 
-  Zap, 
+import {
+  Check,
+  X,
+  ArrowRight,
+  Sparkles,
+  ShieldCheck,
+  Layers,
+  HelpCircle,
+  Building2,
+  FileSpreadsheet,
+  Users,
+  Zap,
   Calculator,
   Lock,
   ChevronDown,
   Clock,
-  ExternalLink
+  ExternalLink,
 } from "lucide-react";
-import { PRICING_PLANS, PRICING_ADDONS, formatINR } from "@/lib/pricing-plans";
+import {
+  PRICING_PLANS,
+  PRICING_ADDONS,
+  PRICING_FAQS,
+  formatINR,
+} from "@/lib/pricing-plans";
 
 export default function PricingClient() {
-  const [billingCycle, setBillingCycle] = useState<"annual" | "monthly">("annual");
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [billingCycle, setBillingCycle] = useState<"annual" | "monthly">(
+    "annual",
+  );
 
   const { isAuthenticated, user } = useAuthStore();
 
@@ -57,76 +63,166 @@ export default function PricingClient() {
   const trialExpiryTime = firm?.subscriptionExpiresAt
     ? new Date(firm.subscriptionExpiresAt).getTime()
     : firm?.createdAt
-    ? new Date(firm.createdAt).getTime() + 14 * 86400000
-    : Date.now() + 14 * 86400000;
+      ? new Date(firm.createdAt).getTime() + 14 * 86400000
+      : Date.now() + 14 * 86400000;
   const trialDaysRemaining = Math.max(
     0,
-    Math.ceil((trialExpiryTime - Date.now()) / (1000 * 60 * 60 * 24))
+    Math.ceil((trialExpiryTime - Date.now()) / (1000 * 60 * 60 * 24)),
   );
-
-  const faqs = [
-    {
-      q: "Can my firm claim 18% Input Tax Credit (ITC) on this TaxSolver subscription?",
-      a: "Yes, absolutely. TaxSolver provides standard GST tax invoices with your firm's GSTIN included. You can claim full 18% ITC on your GSTR-3B filings under HSN/SAC code 998313 (Information Technology and Cloud Software Services)."
-    },
-    {
-      q: "What happens if our CA practice outgrows the 25 GSTIN limit on Growth Desk?",
-      a: "You do NOT need to upgrade to the Corporate plan immediately. You can simply add 'Additional GSTIN Buckets' (packs of 5 GSTINs for ₹5,000/year, i.e., ₹1,000/GSTIN/yr) at any time during checkout or directly from your firm settings."
-    },
-    {
-      q: "Do unused invoice volumes roll over to the next month?",
-      a: "Yes. In the Growth Desk and Corporate plans, extra invoice recharges have full rollover validity throughout your 1-year active subscription cycle so you never lose paid credits during off-peak tax periods."
-    },
-    {
-      q: "How does the Automated Vendor Follow-up System work?",
-      a: "When a reconciliation run detects missing or mismatched invoices, TaxSolver automatically compiles an itemized discrepancy schedule citing Section 16(2)(aa) of the CGST Act, 2017 and Rule 36(4). You can review and dispatch statutory notices to the supplier's registered email with one click, and track response status in real-time."
-    },
-    {
-      q: "What payment methods are supported via Razorpay?",
-      a: "We support all major Indian business payment channels via Razorpay: Corporate Net Banking (all major banks), UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards (Visa, MasterCard, RuPay), and Corporate credit lines."
-    }
-  ];
 
   const comparisonRows = [
     {
       category: "Reconciliation & Matching Engine",
       items: [
-        { name: "GSTR-2B vs Purchase Register Matching", practitioner: true, growth: true, corporate: true, enterprise: true },
-        { name: "Direct Portal OTP Auto-fetch", practitioner: true, growth: true, corporate: true, enterprise: true },
-        { name: "Multi-line Invoice Aggregation (Different tax rates)", practitioner: true, growth: true, corporate: true, enterprise: true },
-        { name: "CDNR Credit & Debit Note Negative Matching", practitioner: true, growth: true, corporate: true, enterprise: true },
-        { name: "Place of Supply / Head Mismatch (IGST vs CGST/SGST)", practitioner: false, growth: true, corporate: true, enterprise: true },
-        { name: "Section 17(5) Ineligible Blocked ITC Filter", practitioner: false, growth: true, corporate: true, enterprise: true },
-        { name: "Custom Tolerance & Fuzzy Number Matching", practitioner: false, growth: false, corporate: true, enterprise: true },
-      ]
+        {
+          name: "GSTR-2B vs Purchase Register Matching",
+          practitioner: true,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Direct Portal OTP Auto-fetch",
+          practitioner: true,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Multi-line Invoice Aggregation (Different tax rates)",
+          practitioner: true,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "CDNR Credit & Debit Note Negative Matching",
+          practitioner: true,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Place of Supply / Head Mismatch (IGST vs CGST/SGST)",
+          practitioner: false,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Section 17(5) Ineligible Blocked ITC Filter",
+          practitioner: false,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Custom Tolerance & Fuzzy Number Matching",
+          practitioner: false,
+          growth: false,
+          corporate: true,
+          enterprise: true,
+        },
+      ],
     },
     {
       category: "Vendor Communication & Compliance Desk",
       items: [
-        { name: "Statutory PDF / Excel Notice Generator", practitioner: true, growth: true, corporate: true, enterprise: true },
-        { name: "Automated Section 16(2)(aa) Email Notice Dispatch", practitioner: false, growth: true, corporate: true, enterprise: true },
-        { name: "Real-time CA Audit Event Notifications", practitioner: false, growth: true, corporate: true, enterprise: true },
-        { name: "Supplier Health Scorecard & At-Risk ITC Ranking", practitioner: false, growth: true, corporate: true, enterprise: true },
-        { name: "Multi-stage Escalation & Payment Hold Rules", practitioner: false, growth: false, corporate: true, enterprise: true },
-        { name: "Automated WhatsApp Autopilot (Meta Cloud API)", practitioner: false, growth: "Add-on", corporate: "Add-on", enterprise: true },
-      ]
+        {
+          name: "Statutory PDF / Excel Notice Generator",
+          practitioner: true,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Automated Section 16(2)(aa) Email Notice Dispatch",
+          practitioner: false,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Real-time CA Audit Event Notifications",
+          practitioner: false,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Supplier Health Scorecard & At-Risk ITC Ranking",
+          practitioner: false,
+          growth: true,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Multi-stage Escalation & Payment Hold Rules",
+          practitioner: false,
+          growth: false,
+          corporate: true,
+          enterprise: true,
+        },
+        {
+          name: "Automated WhatsApp Autopilot (Meta Cloud API)",
+          practitioner: false,
+          growth: "Add-on",
+          corporate: "Add-on",
+          enterprise: true,
+        },
+      ],
     },
     {
       category: "Limits, Team & Infrastructure",
       items: [
-        { name: "Included Client GSTINs", practitioner: "5 GSTINs", growth: "25 GSTINs", corporate: "75 GSTINs", enterprise: "Unlimited" },
-        { name: "Monthly Invoices Reconciled", practitioner: "3,000 / mo", growth: "20,000 / mo", corporate: "75,000 / mo", enterprise: "2,00,000+ / mo" },
-        { name: "User Seats (CA + Article Trainees)", practitioner: "1 Seat", growth: "3 Seats", corporate: "8 Seats (RBAC)", enterprise: "Unlimited" },
-        { name: "Statutory Audit Trail Retention", practitioner: "6 Months", growth: "2 Years", corporate: "7 Years", enterprise: "Permanent" },
-        { name: "ERP Integrations (Tally, SAP, Zoho Books)", practitioner: false, growth: "Tally Prime", corporate: "Tally, SAP, Zoho", enterprise: "Custom Webhooks" },
-        { name: "Support Channel", practitioner: "Email", growth: "Priority WhatsApp & Email", corporate: "Dedicated Account Mgr", enterprise: "24x7 Dedicated Architect" },
-      ]
-    }
+        {
+          name: "Included Client GSTINs",
+          practitioner: "5 GSTINs",
+          growth: "25 GSTINs",
+          corporate: "75 GSTINs",
+          enterprise: "Unlimited",
+        },
+        {
+          name: "Monthly Invoices Reconciled",
+          practitioner: "3,000 / mo",
+          growth: "20,000 / mo",
+          corporate: "75,000 / mo",
+          enterprise: "2,00,000+ / mo",
+        },
+        {
+          name: "User Seats (CA + Article Trainees)",
+          practitioner: "1 Seat",
+          growth: "3 Seats",
+          corporate: "8 Seats (RBAC)",
+          enterprise: "Unlimited",
+        },
+        {
+          name: "Statutory Audit Trail Retention",
+          practitioner: "6 Months",
+          growth: "2 Years",
+          corporate: "7 Years",
+          enterprise: "Permanent",
+        },
+        {
+          name: "ERP Integrations (Tally, SAP, Zoho Books)",
+          practitioner: false,
+          growth: "Tally Prime",
+          corporate: "Tally, SAP, Zoho",
+          enterprise: "Custom Webhooks",
+        },
+        {
+          name: "Support Channel",
+          practitioner: "Email",
+          growth: "Priority WhatsApp & Email",
+          corporate: "Dedicated Account Mgr",
+          enterprise: "24x7 Dedicated Architect",
+        },
+      ],
+    },
   ];
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
-      
       {/* Hero Header */}
       <section className="pt-16 pb-12 border-b border-border bg-gradient-to-b from-muted/30 to-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -138,7 +234,8 @@ export default function PricingClient() {
             Plans Designed to Eliminate ITC Leakage
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">
-            From solo practitioners to national enterprise networks. Transparent pricing with zero hidden fees and instant Razorpay activation.
+            From solo practitioners to national enterprise networks. Transparent
+            pricing with zero hidden fees and instant Razorpay activation.
           </p>
 
           {/* Billing Toggle Switch */}
@@ -172,7 +269,6 @@ export default function PricingClient() {
 
       {/* Pricing Cards Grid */}
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Dynamic User Subscription / Trial Status Banner */}
         {isAuthenticated && isTrial ? (
           <div className="mb-10 p-6 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/10 via-card to-amber-500/5 shadow-sm text-left animate-in fade-in duration-200">
@@ -182,11 +278,20 @@ export default function PricingClient() {
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
                   Your Active Subscription Status: 14-Day Free Evaluation
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-foreground tracking-tight">
-                  You are evaluating the <span className="text-amber-600 dark:text-amber-400">Practitioner Plan</span> — {trialDaysRemaining} {trialDaysRemaining === 1 ? 'day' : 'days'} remaining
-                </h3>
+                <h2 className="text-lg sm:text-xl font-black text-foreground tracking-tight">
+                  You are evaluating the{" "}
+                  <span className="text-amber-600 dark:text-amber-400">
+                    Practitioner Plan
+                  </span>{" "}
+                  — {trialDaysRemaining}{" "}
+                  {trialDaysRemaining === 1 ? "day" : "days"} remaining
+                </h2>
                 <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
-                  Your practice currently has full access to <strong>5 Client GSTIN slots</strong> and <strong>3,000 monthly reconciliation credits</strong> at ₹0. You can lock in annual rates or upgrade to the multi-seat <strong>Growth Desk</strong> at any point during your trial.
+                  Your practice currently has full access to{" "}
+                  <strong>5 Client GSTIN slots</strong> and{" "}
+                  <strong>3,000 monthly reconciliation credits</strong> at ₹0.
+                  You can lock in annual rates or upgrade to the multi-seat{" "}
+                  <strong>Growth Desk</strong> at any point during your trial.
                 </p>
               </div>
 
@@ -215,11 +320,16 @@ export default function PricingClient() {
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
                   Active Subscribed Account
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-foreground tracking-tight">
-                  Your Firm is Subscribed to <span className="text-emerald-600 dark:text-emerald-400 uppercase">{firm.plan}</span>
-                </h3>
+                <h2 className="text-lg sm:text-xl font-black text-foreground tracking-tight">
+                  Your Firm is Subscribed to{" "}
+                  <span className="text-emerald-600 dark:text-emerald-400 uppercase">
+                    {firm.plan}
+                  </span>
+                </h2>
                 <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
-                  Your statutory tax invoices and active subscription credits are managed under your firm portal. Need more GSTIN slots or invoice recharges? Add them modularly below.
+                  Your statutory tax invoices and active subscription credits
+                  are managed under your firm portal. Need more GSTIN slots or
+                  invoice recharges? Add them modularly below.
                 </p>
               </div>
 
@@ -241,7 +351,9 @@ export default function PricingClient() {
                 <Sparkles className="h-3 w-3" /> 14-Day Free Trial
               </span>
               <span className="text-foreground font-semibold">
-                All new accounts automatically receive full access to the <strong>Practitioner Tier</strong> free for 14 days. Zero upfront fee. No credit card required.
+                All new accounts automatically receive full access to the{" "}
+                <strong>Practitioner Tier</strong> free for 14 days. Zero
+                upfront fee. No credit card required.
               </span>
             </div>
           </div>
@@ -249,8 +361,12 @@ export default function PricingClient() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {PRICING_PLANS.map((plan) => {
-            const price = billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly;
-            const monthlyEquivalent = billingCycle === "annual" ? Math.round(plan.priceAnnual / 12) : plan.priceMonthly;
+            const price =
+              billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly;
+            const monthlyEquivalent =
+              billingCycle === "annual"
+                ? Math.round(plan.priceAnnual / 12)
+                : plan.priceMonthly;
 
             const isCurrentTrial = isTrial && plan.id === "practitioner";
             const isSubscribedPlan = !isTrial && firm?.plan === plan.id;
@@ -262,16 +378,17 @@ export default function PricingClient() {
                   isCurrentTrial
                     ? "border-amber-500/80 ring-2 ring-amber-500/25 shadow-xl bg-gradient-to-b from-card via-card to-amber-500/[0.04]"
                     : isSubscribedPlan
-                    ? "border-emerald-500/80 ring-2 ring-emerald-500/25 shadow-xl bg-gradient-to-b from-card via-card to-emerald-500/[0.04]"
-                    : plan.popular
-                    ? "border-primary shadow-xl ring-2 ring-primary/20 scale-100 lg:scale-[1.02] bg-gradient-to-b from-card via-card to-primary/[0.03]"
-                    : "border-border shadow-sm hover:border-foreground/30 hover:shadow-md"
+                      ? "border-emerald-500/80 ring-2 ring-emerald-500/25 shadow-xl bg-gradient-to-b from-card via-card to-emerald-500/[0.04]"
+                      : plan.popular
+                        ? "border-primary shadow-xl ring-2 ring-primary/20 scale-100 lg:scale-[1.02] bg-gradient-to-b from-card via-card to-primary/[0.03]"
+                        : "border-border shadow-sm hover:border-foreground/30 hover:shadow-md"
                 }`}
               >
                 {/* Badges */}
                 {isCurrentTrial ? (
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase bg-amber-600 text-white shadow-md border border-amber-400/30 flex items-center gap-1 shrink-0 whitespace-nowrap">
-                    <Clock className="h-3 w-3" /> Your Current Trial Tier ({trialDaysRemaining}d)
+                    <Clock className="h-3 w-3" /> Your Current Trial Tier (
+                    {trialDaysRemaining}d)
                   </span>
                 ) : isSubscribedPlan ? (
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase bg-emerald-600 text-white shadow-md border border-emerald-400/30 flex items-center gap-1 shrink-0 whitespace-nowrap">
@@ -286,7 +403,9 @@ export default function PricingClient() {
                 <div>
                   <div className="pb-4 border-b border-border/70">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-base font-extrabold text-foreground">{plan.name}</h3>
+                      <h3 className="text-base font-extrabold text-foreground">
+                        {plan.name}
+                      </h3>
                       {plan.id === "practitioner" && (
                         <span className="text-[9px] font-black tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                           14d Trial Tier
@@ -296,7 +415,7 @@ export default function PricingClient() {
                     <p className="text-[11px] text-muted-foreground mt-1.5 min-h-[38px] leading-relaxed">
                       {plan.tagline}
                     </p>
-                    
+
                     <div className="mt-4 flex items-baseline gap-1.5">
                       <span className="text-3xl font-extrabold text-foreground tracking-tight">
                         {formatINR(price)}
@@ -327,7 +446,10 @@ export default function PricingClient() {
 
                   <ul className="mt-5 space-y-2.5">
                     {plan.features.map((feature, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2 text-xs text-foreground/85 leading-snug">
+                      <li
+                        key={fIdx}
+                        className="flex items-start gap-2 text-xs text-foreground/85 leading-snug"
+                      >
                         <Check className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </li>
@@ -361,19 +483,28 @@ export default function PricingClient() {
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <p className="text-[10px] text-center text-muted-foreground font-medium">
-                        Active in Trial &bull; {trialDaysRemaining} days remaining
+                        Active in Trial &bull; {trialDaysRemaining} days
+                        remaining
                       </p>
                     </div>
                   ) : !isAuthenticated ? (
                     <Link
-                      href={plan.id === "practitioner" ? "/register" : `/checkout?plan=${plan.id}&billing=${billingCycle}`}
+                      href={
+                        plan.id === "practitioner"
+                          ? "/register"
+                          : `/checkout?plan=${plan.id}&billing=${billingCycle}`
+                      }
                       className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-bold rounded-lg transition-all duration-150 cursor-pointer shadow-sm ${
                         plan.popular
                           ? "bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-primary/25 hover:shadow-md"
                           : "border border-border bg-card hover:bg-muted text-foreground"
                       }`}
                     >
-                      <span>{plan.id === "practitioner" ? "Start 14-Day Free Trial" : plan.cta}</span>
+                      <span>
+                        {plan.id === "practitioner"
+                          ? "Start 14-Day Free Trial"
+                          : plan.cta}
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   ) : (
@@ -385,7 +516,9 @@ export default function PricingClient() {
                           : "border border-border bg-card hover:bg-muted text-foreground"
                       }`}
                     >
-                      <span>{isTrial ? `Upgrade to ${plan.name}` : plan.cta}</span>
+                      <span>
+                        {isTrial ? `Upgrade to ${plan.name}` : plan.cta}
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   )}
@@ -407,7 +540,8 @@ export default function PricingClient() {
               Flexible Add-ons for Scaling Practices
             </h2>
             <p className="text-xs text-muted-foreground mt-1">
-              Add-ons can be selected alongside any base plan during checkout or activated later as your client volume grows.
+              Add-ons can be selected alongside any base plan during checkout or
+              activated later as your client volume grows.
             </p>
           </div>
 
@@ -425,12 +559,16 @@ export default function PricingClient() {
                     {formatINR(addon.priceAnnual)}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-foreground mt-3">{addon.name}</h3>
+                <h3 className="text-sm font-bold text-foreground mt-3">
+                  {addon.name}
+                </h3>
                 <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
                   {addon.description}
                 </p>
                 <div className="mt-5 pt-3 border-t border-border flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium">Unit: {addon.unit}</span>
+                  <span className="text-muted-foreground font-medium">
+                    Unit: {addon.unit}
+                  </span>
                   <Link
                     href={`/checkout?plan=growth&billing=annual`}
                     className="text-primary font-bold hover:underline"
@@ -451,7 +589,8 @@ export default function PricingClient() {
             Complete Feature Comparison Matrix
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
-            Compare matching capabilities, vendor follow-up tools, and audit security across all plans.
+            Compare matching capabilities, vendor follow-up tools, and audit
+            security across all plans.
           </p>
         </div>
 
@@ -460,25 +599,43 @@ export default function PricingClient() {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-muted/60 border-b border-border">
-                  <th className="p-4 font-bold text-foreground w-1/3">Feature / Capability</th>
-                  <th className="p-4 font-bold text-foreground text-center">Practitioner</th>
-                  <th className="p-4 font-bold text-primary text-center bg-primary/5">Growth Desk</th>
-                  <th className="p-4 font-bold text-foreground text-center">Corporate Shield</th>
-                  <th className="p-4 font-bold text-foreground text-center">Enterprise GSP</th>
+                  <th className="p-4 font-bold text-foreground w-1/3">
+                    Feature / Capability
+                  </th>
+                  <th className="p-4 font-bold text-foreground text-center">
+                    Practitioner
+                  </th>
+                  <th className="p-4 font-bold text-primary text-center bg-primary/5">
+                    Growth Desk
+                  </th>
+                  <th className="p-4 font-bold text-foreground text-center">
+                    Corporate Shield
+                  </th>
+                  <th className="p-4 font-bold text-foreground text-center">
+                    Enterprise GSP
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {comparisonRows.map((cat, catIdx) => (
                   <Fragment key={catIdx}>
                     <tr className="bg-muted/30 border-y border-border">
-                      <td colSpan={5} className="p-3 font-extrabold uppercase tracking-wider text-[10px] text-foreground/80">
+                      <td
+                        colSpan={5}
+                        className="p-3 font-extrabold uppercase tracking-wider text-[10px] text-foreground/80"
+                      >
                         {cat.category}
                       </td>
                     </tr>
                     {cat.items.map((item, itemIdx) => (
-                      <tr key={itemIdx} className="border-b border-border/60 hover:bg-muted/10 transition-colors">
-                        <td className="p-3.5 font-medium text-foreground/90">{item.name}</td>
-                        
+                      <tr
+                        key={itemIdx}
+                        className="border-b border-border/60 hover:bg-muted/10 transition-colors"
+                      >
+                        <td className="p-3.5 font-medium text-foreground/90">
+                          {item.name}
+                        </td>
+
                         {/* Practitioner */}
                         <td className="p-3.5 text-center">
                           {typeof item.practitioner === "boolean" ? (
@@ -488,7 +645,9 @@ export default function PricingClient() {
                               <X className="h-4 w-4 text-muted-foreground/40 mx-auto" />
                             )
                           ) : (
-                            <span className="font-semibold text-foreground/80">{item.practitioner}</span>
+                            <span className="font-semibold text-foreground/80">
+                              {item.practitioner}
+                            </span>
                           )}
                         </td>
 
@@ -501,7 +660,9 @@ export default function PricingClient() {
                               <X className="h-4 w-4 text-muted-foreground/40 mx-auto" />
                             )
                           ) : (
-                            <span className="font-bold text-primary">{item.growth}</span>
+                            <span className="font-bold text-primary">
+                              {item.growth}
+                            </span>
                           )}
                         </td>
 
@@ -514,7 +675,9 @@ export default function PricingClient() {
                               <X className="h-4 w-4 text-muted-foreground/40 mx-auto" />
                             )
                           ) : (
-                            <span className="font-semibold text-foreground/80">{item.corporate}</span>
+                            <span className="font-semibold text-foreground/80">
+                              {item.corporate}
+                            </span>
                           )}
                         </td>
 
@@ -527,7 +690,9 @@ export default function PricingClient() {
                               <X className="h-4 w-4 text-muted-foreground/40 mx-auto" />
                             )
                           ) : (
-                            <span className="font-bold text-foreground">{item.enterprise}</span>
+                            <span className="font-bold text-foreground">
+                              {item.enterprise}
+                            </span>
                           )}
                         </td>
                       </tr>
@@ -544,33 +709,30 @@ export default function PricingClient() {
       <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-border">
         <div className="text-center mb-10">
           <HelpCircle className="h-6 w-6 text-primary mx-auto mb-2" />
-          <h2 className="text-2xl font-bold text-foreground">Frequently Asked Billing Questions</h2>
-          <p className="text-xs text-muted-foreground mt-1">Everything you need to know about subscriptions, tax invoices, and limits.</p>
+          <h2 className="text-2xl font-bold text-foreground">
+            Frequently Asked Billing Questions
+          </h2>
+          <p className="text-xs text-muted-foreground mt-1">
+            Everything you need to know about subscriptions, tax invoices, and
+            limits.
+          </p>
         </div>
 
         <div className="space-y-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={idx}
-                className="border border-border rounded-xl bg-card overflow-hidden transition-all"
-              >
-                <button
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs text-foreground hover:bg-muted/30 cursor-pointer"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {isOpen && (
-                  <div className="p-4 pt-0 text-xs text-muted-foreground leading-relaxed border-t border-border/40 mt-1">
-                    {faq.a}
-                  </div>
-                )}
+          {PRICING_FAQS.map((faq, idx) => (
+            <details
+              key={idx}
+              className="group border border-border rounded-xl bg-card overflow-hidden transition-all"
+            >
+              <summary className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs text-foreground hover:bg-muted/30 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span>{faq.q}</span>
+                <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="p-4 pt-0 text-xs text-muted-foreground leading-relaxed border-t border-border/40 mt-1">
+                {faq.a}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       </section>
 
@@ -593,8 +755,6 @@ export default function PricingClient() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
-

@@ -4,6 +4,16 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Service | TaxSolver",
   description: "Terms and conditions for using TaxSolver's GST reconciliation software and free tools.",
+  alternates: {
+    canonical: "https://taxsolver.in/terms-of-service",
+  },
+  openGraph: {
+    title: "Terms of Service | TaxSolver",
+    description: "Terms and conditions for using TaxSolver's GST reconciliation software and free tools.",
+    type: "website",
+    url: "https://taxsolver.in/terms-of-service",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function TermsOfServicePage() {
@@ -63,9 +73,9 @@ export default function TermsOfServicePage() {
             If you begin a 14-day free trial, you are not obligated to purchase a subscription. At the end of the trial period, your account will be paused unless a payment method is added.
           </p>
 
-          <h2>6. Data Accuracy and Offline Tools</h2>
+          <h2>6. Data Accuracy and Free Utilities</h2>
           <p>
-            For our free offline tools, data is processed locally in your browser. We are not liable for errors caused by corrupted files, unsupported ERP formats, or browser limitations. You are responsible for safeguarding any sensitive data downloaded from the GST portal to your local machine.
+            For our free reconciliation and invoice utilities, data is processed statelessly in memory or saved in your local browser storage without database persistence. We are not liable for errors caused by corrupted files, unsupported ERP formats, or browser limitations. You are responsible for safeguarding any sensitive data downloaded from the GST portal to your local machine.
           </p>
 
           <h2>7. Termination</h2>
