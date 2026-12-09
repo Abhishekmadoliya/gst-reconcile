@@ -35,29 +35,29 @@ export default function Home() {
   const webSiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "TaxSolver",
-    "alternateName": "TaxSolver.in",
-    "url": "https://taxsolver.in",
+    name: "TaxSolver",
+    alternateName: "TaxSolver.in",
+    url: "https://taxsolver.in",
   };
 
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "TaxSolver",
-    "operatingSystem": "Web",
-    "applicationCategory": "BusinessApplication",
-    "description":
+    name: "TaxSolver",
+    operatingSystem: "Web",
+    applicationCategory: "BusinessApplication",
+    description:
       "GSTR-2B reconciliation software for CA firms in India to match purchase registers, audit ITC discrepancies, and reduce DRC-01C notice exposure.",
-    "url": "https://taxsolver.in",
-    "offers": {
+    url: "https://taxsolver.in",
+    offers: {
       "@type": "AggregateOffer",
-      "priceCurrency": "INR",
-      "lowPrice": "1199",
-      "highPrice": "129999",
-      "offerCount": "4",
-      "url": "https://taxsolver.in/pricing",
+      priceCurrency: "INR",
+      lowPrice: "1199",
+      highPrice: "129999",
+      offerCount: "4",
+      url: "https://taxsolver.in/pricing",
     },
-    "featureList": [
+    featureList: [
       "Deterministic and fuzzy GSTR-2B vs Purchase Register matching",
       "Levenshtein normalization for invoice number delimiter variations",
       "Automated WhatsApp and Email supplier follow-up drafts",
@@ -69,35 +69,35 @@ export default function Home() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "TaxSolver",
-    "url": "https://taxsolver.in",
-    "logo": "https://taxsolver.in/logo.png",
-    "description":
+    name: "TaxSolver",
+    url: "https://taxsolver.in",
+    logo: "https://taxsolver.in/logo.png",
+    description:
       "India's GST reconciliation and tax compliance platform for Chartered Accountants, corporate finance teams, and SMEs.",
-    "telephone": "+91-9310069214",
-    "email": "support@taxsolver.in",
-    "address": {
+    telephone: "+91-9310069214",
+    email: "support@taxsolver.in",
+    address: {
       "@type": "PostalAddress",
-      "streetAddress": "Badarpur",
-      "addressLocality": "New Delhi",
-      "postalCode": "110044",
-      "addressCountry": "IN",
+      streetAddress: "Badarpur",
+      addressLocality: "New Delhi",
+      postalCode: "110044",
+      addressCountry: "IN",
     },
-    "contactPoint": [
+    contactPoint: [
       {
         "@type": "ContactPoint",
-        "telephone": "+91-9310069214",
-        "contactType": "customer support",
-        "email": "support@taxsolver.in",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi"],
+        telephone: "+91-9310069214",
+        contactType: "customer support",
+        email: "support@taxsolver.in",
+        areaServed: "IN",
+        availableLanguage: ["English", "Hindi"],
       },
     ],
-    "sameAs": [
+    sameAs: [
       "https://twitter.com/taxsolver_in",
       "https://www.linkedin.com/company/taxsolver",
     ],
-    "knowsAbout": [
+    knowsAbout: [
       "GSTR-2B Reconciliation",
       "Input Tax Credit (ITC)",
       "DRC-01C Notice Compliance",
@@ -132,7 +132,7 @@ export default function Home() {
         {/* Timeline section comparing VLOOKUP timeline with Autopilot */}
         <TimelineSection />
 
-        <ComplianceStatsSection />
+        {/* <ComplianceStatsSection /> */}
 
         {/* DRC-01C Penalty and Notice Risk Diagnostic Calculator */}
         <RiskCalculator />
@@ -144,7 +144,7 @@ export default function Home() {
         <CompetitorComparisonSection />
 
         {/* Supplier Filing Compliance Matrix and Search Ledger */}
-        <SupplierMatrix />
+        {/* <SupplierMatrix /> */}
 
         {/* Pricing Plans and CA Firm ROI Calculations */}
         <PricingSection />

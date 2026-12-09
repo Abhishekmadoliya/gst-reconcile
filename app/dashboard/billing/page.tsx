@@ -6,6 +6,7 @@ import Link from "next/link";
 import api from "@/lib/api";
 import { API_URL } from "@/lib/config";
 import { PRICING_PLANS, formatINR, Plan } from "@/lib/pricing-plans";
+import DirectPaymentModal from "@/components/dashboard/DirectPaymentModal";
 import {
   CreditCard,
   Check,
@@ -33,6 +34,7 @@ interface FirmProfile {
   gstinLimit: number;
   invoiceBalance: number;
   whatsappCredits: number;
+  reconCredits?: number;
   billingCycle: "annual" | "monthly";
   billingStatus: string;
   subscriptionExpiresAt?: string | null;
@@ -55,6 +57,12 @@ interface PaymentOrderRow {
 
 export default function BillingPage() {
   const [cycleToggle, setCycleToggle] = useState<"annual" | "monthly">("annual");
+  const [payModal, setPayModal] = useState<{
+    open: boolean;
+    mode: "plan" | "credits";
+    planId?: string;
+    creditsQty?: number;
+  }>({ open: false, mode: "plan" });
 
   // 1. Fetch Firm Profile (Plan, Quotas, Limits, Status)
   const { data: firmRes, isLoading: isFirmLoading } = useQuery<{ success: boolean; data: FirmProfile }>({
@@ -82,6 +90,32 @@ export default function BillingPage() {
       return res.data;
     },
   });
+
+  // 4. Fetch Pay-As-You-Use Credit Wallet
+  const { data: walletRes } = useQuery<{
+    success: boolean;
+    data: {
+      plan: string;
+      reconCredits: number;
+      creditCostPerRecon: number;
+      creditPriceInr: number;
+      transactions: Array<{
+        id: string;
+        type: string;
+        creditsDelta: number;
+        balanceAfter: number;
+        description: string;
+        createdAt: string;
+      }>;
+    };
+  }>({
+    queryKey: ["payments", "credit-wallet"],
+    queryFn: async () => {
+      const res = await api.get(`${API_URL}/api/payments/credit-wallet`);
+      return res.data;
+    },
+  });
+  const wallet = walletRes?.data;
 
   const firm = firmRes?.data;
   const gstins = gstinsRes?.data || [];
@@ -133,19 +167,21 @@ export default function BillingPage() {
             </div>
 
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-              <Link
-                href={`/checkout?plan=practitioner&billing=${cycleToggle}`}
+              <button
+                type="button"
+                onClick={() => setPayModal({ open: true, mode: "plan", planId: "practitioner" })}
                 className="px-4 py-2 bg-primary hover:bg-primary/95 text-primary-foreground text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <span>Activate Practitioner ({formatINR(cycleToggle === "annual" ? 9999 : 1199)}/{cycleToggle === "annual" ? "yr" : "mo"})</span>
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href={`/checkout?plan=growth&billing=${cycleToggle}`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPayModal({ open: true, mode: "plan", planId: "growth" })}
                 className="px-3 py-2 border border-border hover:border-primary text-foreground hover:text-primary text-xs font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer flex items-center gap-1"
               >
                 <span>Upgrade to Growth Desk</span>
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -175,21 +211,53 @@ export default function BillingPage() {
               </span>
             </div>
             <h2 className="text-base font-bold text-foreground">
-              {firm?.name || "Your Firm"} &bull; {firm?.plan ? firm.plan.toUpperCase() : "PRACTITIONER"} TIER
+              {firm?.name || "Your Firm"} &bull; {firm?.plan === "payg" ? "PAY-AS-YOU-USE (CREDITS)" : (firm?.plan ? firm.plan.toUpperCase() : "PRACTITIONER") + " TIER"}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Statutory enterprise compliance active. Entitlement quotas: {firm?.gstinLimit} GSTINs, {firm?.invoiceBalance ? firm.invoiceBalance.toLocaleString("en-IN") : "3,000"} monthly invoices.
+              {firm?.plan === "payg"
+                ? `Pay-As-You-Use wallet active (${wallet?.reconCredits ?? firm?.reconCredits ?? 0} credits • ${wallet?.creditCostPerRecon ?? 20} credits / recon). Scoped to GSTR-2B fetch & reconciliation.`
+                : `Statutory enterprise compliance active. Entitlement quotas: ${firm?.gstinLimit} GSTINs, ${firm?.invoiceBalance ? firm.invoiceBalance.toLocaleString("en-IN") : "3,000"} monthly invoices.`}
             </p>
           </div>
-          <Link
-            href="/checkout?plan=growth&billing=annual"
-            className="px-3.5 py-2 border border-border hover:border-primary text-xs font-bold uppercase tracking-wider rounded-sm transition-colors flex items-center gap-1 text-foreground hover:text-primary shrink-0"
+          <button
+            type="button"
+            onClick={() =>
+              firm?.plan === "payg"
+                ? setPayModal({ open: true, mode: "credits", creditsQty: wallet?.creditCostPerRecon ?? 20 })
+                : setPayModal({ open: true, mode: "plan", planId: "growth" })
+            }
+            className="px-3.5 py-2 border border-border hover:border-primary text-xs font-bold uppercase tracking-wider rounded-sm transition-colors flex items-center gap-1 text-foreground hover:text-primary shrink-0 cursor-pointer"
           >
-            <span>Upgrade Quotas / Add-ons</span>
+            <span>{firm?.plan === "payg" ? "Top Up Credits" : "Upgrade Plan"}</span>
             <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          </button>
         </div>
       )}
+
+      {/* 1b. PAY-AS-YOU-USE CREDIT WALLET CARD */}
+      <div className="p-4 bg-card border border-border rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <Zap className="h-4 w-4 text-amber-500" />
+            <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+              Pay-As-You-Use Recon Credit Wallet (1 Credit = ₹1)
+            </span>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Balance: <strong className="text-foreground font-mono">{wallet?.reconCredits ?? firm?.reconCredits ?? 0} Credits</strong>
+            {" "}• Cost per GSTR-2B + Reconciliation: <strong className="text-foreground font-mono">{wallet?.creditCostPerRecon ?? 20} Credits (₹{wallet?.creditCostPerRecon ?? 20})</strong>
+          </p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setPayModal({ open: true, mode: "credits", creditsQty: wallet?.creditCostPerRecon ?? 20 })}
+            className="px-3 py-1.5 bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-primary/90 transition-colors cursor-pointer"
+          >
+            + Top Up Credits (Min ₹{wallet?.creditCostPerRecon ?? 20})
+          </button>
+        </div>
+      </div>
 
       {/* 2. QUOTA & BALANCE METRIC CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -293,8 +361,11 @@ export default function BillingPage() {
               const price = cycleToggle === "annual" ? plan.priceAnnual : plan.priceMonthly;
               const periodLabel = cycleToggle === "annual" ? "year" : "month";
 
-              const isTrialActiveTier = isPlanMatch && isTrial;
-              const isPaidActiveTier = isPlanMatch && !isTrial;
+              const isActiveSubscription =
+                firm?.billingStatus === "active" &&
+                (!firm.subscriptionExpiresAt || new Date(firm.subscriptionExpiresAt).getTime() > Date.now());
+              const isTrialActiveTier = isPlanMatch && isTrial && plan.id !== "payg";
+              const isPaidActiveTier = isPlanMatch && isActiveSubscription && plan.id !== "payg";
 
               return (
                 <div
@@ -337,7 +408,7 @@ export default function BillingPage() {
                         {formatINR(price)}
                       </span>
                       <span className="text-[10px] text-muted-foreground ml-1 font-mono">
-                        /{periodLabel} + GST
+                        /{periodLabel}
                       </span>
                     </div>
 
@@ -375,21 +446,27 @@ export default function BillingPage() {
                         <span>Subscribed & Active</span>
                       </div>
                     ) : isTrialActiveTier ? (
-                      <Link
-                        href={`/checkout?plan=${plan.id}&billing=${cycleToggle}`}
+                      <button
+                        type="button"
+                        onClick={() => setPayModal({ open: true, mode: "plan", planId: plan.id })}
                         className="w-full flex items-center justify-center gap-1 py-1.5 bg-primary hover:bg-primary/95 text-primary-foreground text-[10px] font-bold uppercase tracking-wider rounded-sm shadow-xs transition-colors cursor-pointer"
                       >
                         <span>Activate Practitioner ({formatINR(price)})</span>
                         <ArrowRight className="h-3 w-3" />
-                      </Link>
+                      </button>
                     ) : (
-                      <Link
-                        href={`/checkout?plan=${plan.id}&billing=${cycleToggle}`}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          plan.id === "payg"
+                            ? setPayModal({ open: true, mode: "credits", creditsQty: wallet?.creditCostPerRecon ?? 20 })
+                            : setPayModal({ open: true, mode: "plan", planId: plan.id })
+                        }
                         className="w-full flex items-center justify-center gap-1 py-1.5 border border-border hover:border-primary text-[10px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer text-foreground hover:text-primary bg-card hover:bg-muted/20"
                       >
                         <span>{plan.cta || `Upgrade to ${plan.name}`}</span>
                         <ArrowRight className="h-3 w-3" />
-                      </Link>
+                      </button>
                     )}
                   </div>
                 </div>
@@ -489,13 +566,14 @@ export default function BillingPage() {
                 All statutory GST Tax Invoices (with your firm's GSTIN for input tax credit claims) will be generated and archived here once you activate a paid plan.
               </p>
 
-              <Link
-                href={`/checkout?plan=practitioner&billing=${cycleToggle}`}
+              <button
+                type="button"
+                onClick={() => setPayModal({ open: true, mode: "plan", planId: "practitioner" })}
                 className="w-full flex items-center justify-center gap-1 py-1.5 bg-primary hover:bg-primary/95 text-primary-foreground text-[10px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer"
               >
                 <span>Activate Paid Plan</span>
                 <ArrowRight className="h-3 w-3" />
-              </Link>
+              </button>
             </div>
           ) : (
             <div className="text-center py-8 space-y-2">
@@ -543,6 +621,17 @@ export default function BillingPage() {
           </div>
         </div>
       </div>
+
+      <DirectPaymentModal
+        open={payModal.open}
+        onClose={() => setPayModal((p) => ({ ...p, open: false }))}
+        initialMode={payModal.mode}
+        initialPlanId={payModal.planId || "growth"}
+        initialBillingCycle={cycleToggle}
+        initialCreditsQty={payModal.creditsQty}
+        creditCostPerRecon={wallet?.creditCostPerRecon ?? 20}
+        firmName={firm?.name || ""}
+      />
     </div>
   );
 }

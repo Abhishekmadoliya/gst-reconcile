@@ -81,7 +81,7 @@ function Toast({
 /* ------------------------------------------------------------------ */
 
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState<"firm" | "team" | "erp">("firm");
+  const [activeTab, setActiveTab] = useState<"firm" | "team" | "tolerances" | "erp">("firm");
   const [presetsSaved, setPresetsSaved] = useState(false);
 
   return (
@@ -93,8 +93,8 @@ export default function SettingsPage() {
             Console
           </h2>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Configure CA firm profile details, manage assistant permissions, and
-            customize default ERP upload column presets.
+            Configure CA firm profile details, matching tolerances, team permissions, and
+            default ERP upload column presets.
           </p>
         </div>
       </div>
@@ -106,6 +106,7 @@ export default function SettingsPage() {
             [
               { key: "firm", label: "Firm Profile", icon: Building },
               { key: "team", label: "Team Members", icon: Users },
+              { key: "tolerances", label: "Matching & Tolerances", icon: Sparkles },
               { key: "erp", label: "ERP Preset Mappings", icon: Sliders },
             ] as const
           ).map(({ key, label, icon: Icon }) => (
@@ -128,6 +129,7 @@ export default function SettingsPage() {
         <div className="flex-1 bg-card border border-border rounded-sm p-5">
           {activeTab === "firm" && <FirmProfileTab />}
           {activeTab === "team" && <TeamMembersTab />}
+          {activeTab === "tolerances" && <MatchingTolerancesTab />}
           {activeTab === "erp" && (
             <ErpPresetsTab
               presetsSaved={presetsSaved}
@@ -578,7 +580,9 @@ function ErpPresetsTab({
   presetsSaved: boolean;
   setPresetsSaved: (v: boolean) => void;
 }) {
+  const queryClient = useQueryClient();
   const [selectedPresetId, setSelectedPresetId] = useState<string>("tally");
+  const [seededFromServer, setSeededFromServer] = useState(false);
   const selectedPreset = getErpPresetById(selectedPresetId);
 
   const [mappings, setMappings] = useState<Record<string, string>>(() => {
@@ -593,6 +597,36 @@ function ErpPresetsTab({
       }
     }
     return { ...selectedPreset.mappings };
+  });
+
+  const { data: reconSettings } = useQuery({
+    queryKey: ["settings", "reconciliation"],
+    queryFn: async () => {
+      const res = await api.get(`${API_URL}/api/settings/reconciliation`);
+      return res.data?.data;
+    },
+  });
+
+  if (reconSettings && !seededFromServer) {
+    if (reconSettings.defaultErpPreset) {
+      setSelectedPresetId(reconSettings.defaultErpPreset);
+    }
+    if (reconSettings.customColumnMapping) {
+      setMappings(reconSettings.customColumnMapping);
+    }
+    setSeededFromServer(true);
+  }
+
+  const saveServerPreset = useMutation({
+    mutationFn: async () => {
+      await api.put(`${API_URL}/api/settings/reconciliation`, {
+        defaultErpPreset: selectedPresetId,
+        customColumnMapping: mappings,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["settings", "reconciliation"] });
+    },
   });
 
   const handleSelectPreset = (id: string) => {
@@ -611,6 +645,7 @@ function ErpPresetsTab({
       localStorage.setItem("taxsolver_custom_erp_mapping", JSON.stringify(mappings));
       localStorage.setItem("taxsolver_selected_erp_preset", selectedPresetId);
     }
+    saveServerPreset.mutate();
     setPresetsSaved(true);
     setTimeout(() => setPresetsSaved(false), 3000);
   };
@@ -804,6 +839,223 @@ function ErpPresetsTab({
             />
           </div>
         </div>
+      </div>
+    </form>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Matching Tolerances Tab                                            */
+/* ------------------------------------------------------------------ */
+
+function MatchingTolerancesTab() {
+  const queryClient = useQueryClient();
+  const [toast, setToast] = useState<{ message: string; variant: ToastVariant } | null>(null);
+  const [form, setForm] = useState({
+    amountTolerance: 1,
+    amountTolerancePercent: 0,
+    taxableTolerance: 5,
+    fuzzyThreshold: 0.3,
+    dateToleranceDays: 0,
+    enablePanMatching: true,
+    enableConsolidatedMatching: true,
+  });
+  const [seeded, setSeeded] = useState(false);
+
+  const { data: settingsData, isLoading } = useQuery({
+    queryKey: ["settings", "reconciliation"],
+    queryFn: async () => {
+      const res = await api.get(`${API_URL}/api/settings/reconciliation`);
+      return res.data.data;
+    },
+  });
+
+  if (settingsData && !seeded) {
+    setForm({
+      amountTolerance: Number(settingsData.amountTolerance ?? 1),
+      amountTolerancePercent: Number(settingsData.amountTolerancePercent ?? 0),
+      taxableTolerance: Number(settingsData.taxableTolerance ?? 5),
+      fuzzyThreshold: Number(settingsData.fuzzyThreshold ?? 0.3),
+      dateToleranceDays: Number(settingsData.dateToleranceDays ?? 0),
+      enablePanMatching: Boolean(settingsData.enablePanMatching ?? true),
+      enableConsolidatedMatching: Boolean(settingsData.enableConsolidatedMatching ?? true),
+    });
+    setSeeded(true);
+  }
+
+  const updateMutation = useMutation({
+    mutationFn: async () => {
+      const res = await api.put(`${API_URL}/api/settings/reconciliation`, form);
+      return res.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["settings", "reconciliation"] });
+      setToast({ message: "Firm matching tolerances saved successfully.", variant: "success" });
+      setTimeout(() => setToast(null), 3000);
+    },
+    onError: () => {
+      setToast({ message: "Failed to save matching tolerances.", variant: "error" });
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-16 gap-2 text-muted-foreground text-xs">
+        <Loader2 className="h-4 w-4 animate-spin" />
+        <span className="uppercase tracking-wider font-bold text-[10px]">Loading tolerances…</span>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        updateMutation.mutate();
+      }}
+      className="space-y-5 max-w-2xl"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/40">
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            Reconciliation Engine Tolerances &amp; Matching Rules
+          </h3>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            Default thresholds applied across all reconciliation jobs for your firm.
+          </p>
+        </div>
+        <button
+          type="submit"
+          disabled={updateMutation.isPending}
+          className="px-4 py-2 bg-primary hover:bg-primary/95 text-primary-foreground text-[10px] font-bold uppercase tracking-wider rounded-sm shadow cursor-pointer transition-colors disabled:opacity-50"
+        >
+          {updateMutation.isPending ? "Saving..." : "Save Tolerances"}
+        </button>
+      </div>
+
+      {toast && <Toast message={toast.message} variant={toast.variant} />}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div className="space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Absolute Tax Tolerance (₹)
+          </label>
+          <input
+            type="number"
+            min={0}
+            max={100000}
+            step={1}
+            value={form.amountTolerance}
+            onChange={(e) => setForm({ ...form, amountTolerance: Number(e.target.value) || 0 })}
+            className="w-full px-3 py-2 border border-border bg-background rounded-sm font-mono text-xs"
+          />
+          <p className="text-[10px] text-muted-foreground">Default ₹1 for statutory rounding differences.</p>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Percentage Tax Tolerance (%)
+          </label>
+          <input
+            type="number"
+            min={0}
+            max={25}
+            step={0.1}
+            value={Math.round(form.amountTolerancePercent * 1000) / 10}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                amountTolerancePercent: Math.max(0, Math.min(0.25, (Number(e.target.value) || 0) / 100)),
+              })
+            }
+            className="w-full px-3 py-2 border border-border bg-background rounded-sm font-mono text-xs"
+          />
+          <p className="text-[10px] text-muted-foreground">Applied as max(₹ tolerance, tax × %).</p>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Taxable Value Tolerance (₹)
+          </label>
+          <input
+            type="number"
+            min={0}
+            max={500000}
+            step={1}
+            value={form.taxableTolerance}
+            onChange={(e) => setForm({ ...form, taxableTolerance: Number(e.target.value) || 0 })}
+            className="w-full px-3 py-2 border border-border bg-background rounded-sm font-mono text-xs"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            Date Tolerance Window (Days)
+          </label>
+          <input
+            type="number"
+            min={0}
+            max={365}
+            step={1}
+            value={form.dateToleranceDays}
+            onChange={(e) => setForm({ ...form, dateToleranceDays: Math.max(0, parseInt(e.target.value, 10) || 0) })}
+            className="w-full px-3 py-2 border border-border bg-background rounded-sm font-mono text-xs"
+          />
+          <p className="text-[10px] text-muted-foreground">Set e.g. 2–5 days if supplier posting lags.</p>
+        </div>
+
+        <div className="sm:col-span-2 space-y-1">
+          <div className="flex justify-between">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              Fuzzy Invoice Matching Sensitivity
+            </label>
+            <span className="text-[10px] font-mono text-primary font-bold">{form.fuzzyThreshold}</span>
+          </div>
+          <input
+            type="range"
+            min={0.05}
+            max={0.6}
+            step={0.05}
+            value={form.fuzzyThreshold}
+            onChange={(e) => setForm({ ...form, fuzzyThreshold: Number(e.target.value) })}
+            className="w-full cursor-pointer"
+          />
+          <div className="flex justify-between text-[9px] text-muted-foreground">
+            <span>0.05 (Strict)</span>
+            <span>0.30 (Recommended)</span>
+            <span>0.60 (Lenient)</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-2.5 pt-2 border-t border-border/40 text-xs">
+        <label className="flex items-center gap-2.5 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={form.enablePanMatching}
+            onChange={(e) => setForm({ ...form, enablePanMatching: e.target.checked })}
+          />
+          <div>
+            <span className="font-bold text-foreground block">Enable PAN-Level Cross-GSTIN Matching</span>
+            <span className="text-[10px] text-muted-foreground">
+              Flag invoices where the same supplier PAN billed from another state branch GSTIN.
+            </span>
+          </div>
+        </label>
+
+        <label className="flex items-center gap-2.5 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={form.enableConsolidatedMatching}
+            onChange={(e) => setForm({ ...form, enableConsolidatedMatching: e.target.checked })}
+          />
+          <div>
+            <span className="font-bold text-foreground block">Enable Consolidated Matching (1-to-Many &amp; Many-to-1)</span>
+            <span className="text-[10px] text-muted-foreground">
+              Match split internal vouchers or combined supplier invoices automatically.
+            </span>
+          </div>
+        </label>
       </div>
     </form>
   );

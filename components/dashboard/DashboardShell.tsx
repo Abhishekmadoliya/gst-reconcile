@@ -286,6 +286,7 @@ export default function DashboardShell({
     { path: "/dashboard/reports", label: "Reports", icon: BarChart2 },
     { path: "/dashboard/follow-ups", label: "Follow-ups", icon: Mail },
     { path: "/dashboard/gstr3b", label: "GSTR-3B", icon: FileText },
+    { path: "/dashboard/gstr1", label: "Outward (GSTR-1)", icon: BarChart2 },
     { path: "/dashboard/billing", label: "Billing", icon: CreditCard },
     { path: "/dashboard/settings", label: "Settings", icon: Settings },
   ];

@@ -2,6 +2,8 @@
 
 import { useState, Fragment } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import PlansComingSoonModal from "@/components/billing/PlansComingSoonModal";
 import { useQuery } from "@tanstack/react-query";
 import api from "@/lib/api";
 import { API_URL } from "@/lib/config";
@@ -32,11 +34,80 @@ import {
 } from "@/lib/pricing-plans";
 
 export default function PricingClient() {
+  const router = useRouter();
+  const [showPlansSoonModal, setShowPlansSoonModal] = useState(false);
   const [billingCycle, setBillingCycle] = useState<"annual" | "monthly">(
     "annual",
   );
 
   const { isAuthenticated, user } = useAuthStore();
+
+  // Fetch live admin-managed pricing plans (falls back to PRICING_PLANS)
+  const { data: livePlansRes } = useQuery<{
+    success: boolean;
+    data: {
+      plans: Array<{
+        id: string;
+        name: string;
+        priceAnnual: number;
+        priceMonthly: number;
+        gstinLimit: number;
+        invoiceLimitMonthly: number;
+        teamSeats: number;
+      }>;
+      creditSettings?: { creditCostPerRecon: number; creditPriceInr: number };
+    };
+  }>({
+    queryKey: ["public", "pricing-plans"],
+    queryFn: async () => {
+      const res = await api.get(`${API_URL}/api/payments/plans`);
+      return res.data;
+    },
+  });
+
+  const creditCostPerRecon =
+    livePlansRes?.data?.creditSettings?.creditCostPerRecon ?? 20;
+
+  const livePlanMap = new Map(
+    (livePlansRes?.data?.plans || []).map((p) => [p.id, p]),
+  );
+
+  const displayedPlans = PRICING_PLANS.map((plan) => {
+    const live = livePlanMap.get(plan.id);
+    if (plan.id === "payg") {
+      return {
+        ...plan,
+        name: live?.name || plan.name,
+        invoiceDisplay: `${creditCostPerRecon} Credits / Recon (₹${creditCostPerRecon})`,
+        features: plan.features.map((f, idx) =>
+          idx === 1
+            ? `Pay ${creditCostPerRecon} Credits (₹${creditCostPerRecon}) per GSTR-2B + Reconciliation`
+            : f,
+        ),
+      };
+    }
+    if (!live) return plan;
+    return {
+      ...plan,
+      name: live.name || plan.name,
+      priceAnnual: live.priceAnnual ?? plan.priceAnnual,
+      priceMonthly: live.priceMonthly ?? plan.priceMonthly,
+      gstinLimit:
+        live.gstinLimit >= 99999 ? ("Unlimited" as const) : live.gstinLimit,
+      gstinDisplay:
+        live.gstinLimit >= 99999
+          ? "Unlimited GSTINs"
+          : `Up to ${live.gstinLimit} GSTINs`,
+      invoiceLimitMonthly: live.invoiceLimitMonthly ?? plan.invoiceLimitMonthly,
+      invoiceDisplay: `${(live.invoiceLimitMonthly || 0).toLocaleString("en-IN")} Invoices / month`,
+      teamSeats:
+        live.teamSeats >= 999 ? ("Unlimited" as const) : live.teamSeats,
+      seatsDisplay:
+        live.teamSeats >= 999
+          ? "Unlimited Team Seats"
+          : `${live.teamSeats} Team Seat${live.teamSeats === 1 ? "" : "s"}`,
+    };
+  });
 
   // Fetch Firm Profile for Trial / Subscription status
   const { data: firmRes } = useQuery<{
@@ -222,16 +293,15 @@ export default function PricingClient() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Hero Header */}
-      <section className="pt-16 pb-12 border-b border-border bg-gradient-to-b from-muted/30 to-background">
+      <section className="pt-16 pb-12 border-b border-border bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase tracking-widest bg-primary/10 border border-primary/20 px-3 py-1 rounded-full mb-3">
-            <Sparkles className="h-3 w-3" />
-            CA Firm &amp; Corporate Pricing
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-foreground tracking-tight">
-            Plans Designed to Eliminate ITC Leakage
+          <p className="text-xs font-medium text-muted-foreground mb-3">
+            CA firm &amp; corporate pricing
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-semibold text-foreground tracking-tight">
+            Plans designed to eliminate ITC leakage
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">
             From solo practitioners to national enterprise networks. Transparent
@@ -242,26 +312,26 @@ export default function PricingClient() {
           <div className="mt-8 inline-flex items-center p-1 bg-muted/60 border border-border rounded-xl">
             <button
               onClick={() => setBillingCycle("annual")}
-              className={`px-5 py-2 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer ${
+              className={`px-5 py-2 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
                 billingCycle === "annual"
-                  ? "bg-card text-foreground shadow-sm border border-border"
+                  ? "bg-card text-foreground shadow-xs border border-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Annual Billing
-              <span className="ml-2 inline-block text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold px-2 py-0.5 rounded-full">
-                Save ~25%
+              Annual billing
+              <span className="ml-2 inline-block text-[11px] font-mono tabular-nums text-emerald-700 dark:text-emerald-400 font-medium">
+                Save 25%
               </span>
             </button>
             <button
               onClick={() => setBillingCycle("monthly")}
-              className={`px-5 py-2 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer ${
+              className={`px-5 py-2 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
                 billingCycle === "monthly"
-                  ? "bg-card text-foreground shadow-sm border border-border"
+                  ? "bg-card text-foreground shadow-xs border border-border"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Monthly Billing
+              Monthly billing
             </button>
           </div>
         </div>
@@ -271,20 +341,16 @@ export default function PricingClient() {
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Dynamic User Subscription / Trial Status Banner */}
         {isAuthenticated && isTrial ? (
-          <div className="mb-10 p-6 rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/10 via-card to-amber-500/5 shadow-sm text-left animate-in fade-in duration-200">
+          <div className="mb-10 p-6 rounded-2xl border border-amber-500/40 bg-card text-left">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-[10px] font-black uppercase tracking-wider">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
-                  Your Active Subscription Status: 14-Day Free Evaluation
-                </div>
-                <h2 className="text-lg sm:text-xl font-black text-foreground tracking-tight">
-                  You are evaluating the{" "}
-                  <span className="text-amber-600 dark:text-amber-400">
-                    Practitioner Plan
-                  </span>{" "}
-                  — {trialDaysRemaining}{" "}
+                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-medium">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                  14-day evaluation · {trialDaysRemaining}{" "}
                   {trialDaysRemaining === 1 ? "day" : "days"} remaining
+                </div>
+                <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
+                  Evaluating the Practitioner plan
                 </h2>
                 <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
                   Your practice currently has full access to{" "}
@@ -298,69 +364,65 @@ export default function PricingClient() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/dashboard/billing"
-                  className="px-4 py-2.5 rounded-xl bg-card hover:bg-muted text-xs font-bold border border-border text-foreground transition-all cursor-pointer shadow-xs"
+                  className="px-4 py-2 rounded-lg bg-card hover:bg-muted text-xs font-medium border border-border text-foreground transition-colors duration-150 cursor-pointer"
                 >
-                  View Firm Usage &amp; Credits
+                  View firm usage &amp; credits
                 </Link>
-                <Link
-                  href="/checkout?plan=growth&billing=annual"
-                  className="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+                <button
+                  type="button"
+                  onClick={() => setShowPlansSoonModal(true)}
+                  className="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-xs font-medium text-primary-foreground transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Upgrade to Growth Desk</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                  <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+                </button>
               </div>
             </div>
           </div>
         ) : isAuthenticated && firm ? (
-          <div className="mb-10 p-6 rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-500/10 via-card to-emerald-500/5 shadow-sm text-left animate-in fade-in duration-200">
+          <div className="mb-10 p-6 rounded-2xl border border-emerald-500/40 bg-card text-left">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                  Active Subscribed Account
+                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium">
+                  <ShieldCheck className="h-3.5 w-3.5 stroke-[1.5]" />
+                  Active subscription
                 </div>
-                <h2 className="text-lg sm:text-xl font-black text-foreground tracking-tight">
-                  Your Firm is Subscribed to{" "}
-                  <span className="text-emerald-600 dark:text-emerald-400 uppercase">
-                    {firm.plan}
-                  </span>
+                <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
+                  Subscribed to {firm.plan}
                 </h2>
                 <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
-                  Your statutory tax invoices and active subscription credits
-                  are managed under your firm portal. Need more GSTIN slots or
-                  invoice recharges? Add them modularly below.
+                  Statutory tax invoices and active subscription credits are
+                  managed under your firm portal.
                 </p>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
                 <Link
                   href="/dashboard/billing"
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-xs font-medium text-primary-foreground transition-colors duration-150 cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>Manage Subscription in Dashboard</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>Manage in dashboard</span>
+                  <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
                 </Link>
               </div>
             </div>
           </div>
         ) : (
-          <div className="mb-10 p-4 rounded-xl border border-primary/25 bg-primary/5 text-center max-w-3xl mx-auto">
+          <div className="mb-10 p-4 rounded-xl border border-border bg-card text-center max-w-3xl mx-auto">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 font-bold text-primary uppercase tracking-wider text-[10px] bg-primary/10 px-2 py-0.5 rounded">
-                <Sparkles className="h-3 w-3" /> 14-Day Free Trial
+              <span className="font-medium text-primary">
+                14-day free trial
               </span>
-              <span className="text-foreground font-semibold">
-                All new accounts automatically receive full access to the{" "}
-                <strong>Practitioner Tier</strong> free for 14 days. Zero
-                upfront fee. No credit card required.
+              <span className="text-muted-foreground">
+                New accounts receive full access to the Practitioner tier for 14
+                days with no card required.
               </span>
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {PRICING_PLANS.map((plan) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {displayedPlans.map((plan) => {
             const price =
               billingCycle === "annual" ? plan.priceAnnual : plan.priceMonthly;
             const monthlyEquivalent =
@@ -374,71 +436,85 @@ export default function PricingClient() {
             return (
               <div
                 key={plan.id}
-                className={`rounded-2xl border flex flex-col justify-between p-6 relative transition-all duration-200 bg-card ${
+                className={`rounded-2xl border flex flex-col justify-between p-6 relative transition-colors duration-150 bg-card ${
                   isCurrentTrial
-                    ? "border-amber-500/80 ring-2 ring-amber-500/25 shadow-xl bg-gradient-to-b from-card via-card to-amber-500/[0.04]"
+                    ? "border-amber-500/60"
                     : isSubscribedPlan
-                      ? "border-emerald-500/80 ring-2 ring-emerald-500/25 shadow-xl bg-gradient-to-b from-card via-card to-emerald-500/[0.04]"
+                      ? "border-emerald-500/60"
                       : plan.popular
-                        ? "border-primary shadow-xl ring-2 ring-primary/20 scale-100 lg:scale-[1.02] bg-gradient-to-b from-card via-card to-primary/[0.03]"
-                        : "border-border shadow-sm hover:border-foreground/30 hover:shadow-md"
+                        ? "border-primary"
+                        : "border-border hover:border-foreground/30"
                 }`}
               >
-                {/* Badges */}
-                {isCurrentTrial ? (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase bg-amber-600 text-white shadow-md border border-amber-400/30 flex items-center gap-1 shrink-0 whitespace-nowrap">
-                    <Clock className="h-3 w-3" /> Your Current Trial Tier (
-                    {trialDaysRemaining}d)
-                  </span>
-                ) : isSubscribedPlan ? (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase bg-emerald-600 text-white shadow-md border border-emerald-400/30 flex items-center gap-1 shrink-0 whitespace-nowrap">
-                    <ShieldCheck className="h-3 w-3" /> Active Subscribed Plan
-                  </span>
-                ) : plan.popular ? (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-primary text-primary-foreground shadow-md border border-primary-foreground/20 shrink-0 whitespace-nowrap">
-                    {plan.badge || "Most Popular for CA Firms"}
-                  </span>
-                ) : null}
-
                 <div>
                   <div className="pb-4 border-b border-border/70">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-base font-extrabold text-foreground">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-base font-semibold text-foreground">
                         {plan.name}
                       </h3>
-                      {plan.id === "practitioner" && (
-                        <span className="text-[9px] font-black tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                          14d Trial Tier
+                      {isCurrentTrial ? (
+                        <span className="text-xs font-medium text-amber-700 dark:text-amber-400">
+                          Current trial · {trialDaysRemaining}d
                         </span>
-                      )}
+                      ) : isSubscribedPlan ? (
+                        <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                          Active plan
+                        </span>
+                      ) : plan.popular ? (
+                        <span className="text-xs font-medium text-primary">
+                          Recommended
+                        </span>
+                      ) : plan.id === "practitioner" ? (
+                        <span className="text-xs font-medium text-muted-foreground">
+                          14d free trial
+                        </span>
+                      ) : null}
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-1.5 min-h-[38px] leading-relaxed">
+                    <p className="text-xs text-muted-foreground mt-1.5 min-h-10 leading-relaxed">
                       {plan.tagline}
                     </p>
 
-                    <div className="mt-4 flex items-baseline gap-1.5">
-                      <span className="text-3xl font-extrabold text-foreground tracking-tight">
-                        {formatINR(price)}
-                      </span>
-                      <span className="text-xs text-muted-foreground font-medium">
-                        /{billingCycle === "annual" ? "year" : "month"}
-                      </span>
-                    </div>
+                    {plan.id === "payg" ? (
+                      <>
+                        <div className="mt-4 flex items-baseline gap-1.5">
+                          <span className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">
+                            ₹{creditCostPerRecon}
+                          </span>
+                          <span className="text-xs text-muted-foreground font-normal">
+                            / reconciliation
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground font-medium mt-1 tabular-nums">
+                          1 credit = ₹1 · Prepaid wallet
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <div className="mt-4 flex items-baseline gap-1.5">
+                          <span className="text-3xl font-semibold tabular-nums text-foreground tracking-tight">
+                            {formatINR(price)}
+                          </span>
+                          <span className="text-xs text-muted-foreground font-normal">
+                            /{billingCycle === "annual" ? "year" : "month"}
+                          </span>
+                        </div>
 
-                    {billingCycle === "annual" && (
-                      <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
-                        Equivalent to {formatINR(monthlyEquivalent)}/mo
-                      </p>
+                        {billingCycle === "annual" && (
+                          <p className="text-xs text-muted-foreground font-medium mt-1 tabular-nums">
+                            Equivalent to {formatINR(monthlyEquivalent)}/mo
+                          </p>
+                        )}
+                      </>
                     )}
 
-                    <div className="mt-4 pt-3 border-t border-border/50 grid grid-cols-2 gap-2 text-[10px] font-semibold text-foreground/80">
-                      <div className="bg-muted/50 px-2 py-1 rounded border border-border/60">
+                    <div className="mt-4 pt-3 border-t border-border/50 grid grid-cols-2 gap-2 text-xs font-medium text-foreground/85 tabular-nums">
+                      <div className="bg-muted/40 px-2.5 py-1.5 rounded-md border border-border/60">
                         {plan.gstinDisplay}
                       </div>
-                      <div className="bg-muted/50 px-2 py-1 rounded border border-border/60">
+                      <div className="bg-muted/40 px-2.5 py-1.5 rounded-md border border-border/60">
                         {plan.seatsDisplay}
                       </div>
-                      <div className="col-span-2 bg-muted/50 px-2 py-1 rounded border border-border/60 truncate">
+                      <div className="col-span-2 bg-muted/40 px-2.5 py-1.5 rounded-md border border-border/60 truncate">
                         {plan.invoiceDisplay}
                       </div>
                     </div>
@@ -450,7 +526,7 @@ export default function PricingClient() {
                         key={fIdx}
                         className="flex items-start gap-2 text-xs text-foreground/85 leading-snug"
                       >
-                        <Check className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                        <Check className="h-4 w-4 stroke-[1.5] text-muted-foreground shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -468,59 +544,87 @@ export default function PricingClient() {
                   {isSubscribedPlan ? (
                     <Link
                       href="/dashboard/billing"
-                      className="w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-bold rounded-lg border border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 transition-all cursor-pointer shadow-xs"
+                      className="w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-medium rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/15 transition-colors duration-150 cursor-pointer"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      <span>Current Active Plan</span>
+                      <ShieldCheck className="h-3.5 w-3.5 stroke-[1.5]" />
+                      <span>Current active plan</span>
                     </Link>
                   ) : isCurrentTrial ? (
                     <div className="space-y-2">
-                      <Link
-                        href={`/checkout?plan=practitioner&billing=${billingCycle}`}
-                        className="w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-bold rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition-all cursor-pointer shadow-md"
+                      <button
+                        type="button"
+                        onClick={() => setShowPlansSoonModal(true)}
+                        className="w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-medium rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground transition-colors duration-150 cursor-pointer"
                       >
-                        <span>Lock In Annual Plan</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                      <p className="text-[10px] text-center text-muted-foreground font-medium">
-                        Active in Trial &bull; {trialDaysRemaining} days
-                        remaining
+                        <span>Lock in annual plan</span>
+                        <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+                      </button>
+                      <p className="text-xs text-center text-muted-foreground tabular-nums">
+                        Active in trial · {trialDaysRemaining} days remaining
                       </p>
                     </div>
                   ) : !isAuthenticated ? (
+                    plan.id === "payg" || plan.id === "practitioner" ? (
+                      <Link
+                        href={
+                          plan.id === "payg"
+                            ? `/checkout?mode=credits&credits=${creditCostPerRecon}`
+                            : "/register"
+                        }
+                        className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
+                          plan.popular
+                            ? "bg-primary hover:bg-primary/90 text-primary-foreground"
+                            : "border border-border bg-card hover:bg-muted text-foreground"
+                        }`}
+                      >
+                        <span>
+                          {plan.id === "practitioner"
+                            ? "Start 14-day free trial"
+                            : plan.cta}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setShowPlansSoonModal(true)}
+                        className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
+                          plan.popular
+                            ? "bg-primary hover:bg-primary/90 text-primary-foreground"
+                            : "border border-border bg-card hover:bg-muted text-foreground"
+                        }`}
+                      >
+                        <span>{plan.cta}</span>
+                        <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+                      </button>
+                    )
+                  ) : plan.id === "payg" ? (
                     <Link
-                      href={
-                        plan.id === "practitioner"
-                          ? "/register"
-                          : `/checkout?plan=${plan.id}&billing=${billingCycle}`
-                      }
-                      className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-bold rounded-lg transition-all duration-150 cursor-pointer shadow-sm ${
+                      href={`/checkout?mode=credits&credits=${creditCostPerRecon}`}
+                      className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
                         plan.popular
-                          ? "bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-primary/25 hover:shadow-md"
+                          ? "bg-primary hover:bg-primary/90 text-primary-foreground"
                           : "border border-border bg-card hover:bg-muted text-foreground"
                       }`}
                     >
-                      <span>
-                        {plan.id === "practitioner"
-                          ? "Start 14-Day Free Trial"
-                          : plan.cta}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <span>{plan.cta}</span>
+                      <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
                     </Link>
                   ) : (
-                    <Link
-                      href={`/checkout?plan=${plan.id}&billing=${billingCycle}`}
-                      className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-bold rounded-lg transition-all duration-150 cursor-pointer shadow-sm ${
+                    <button
+                      type="button"
+                      onClick={() => setShowPlansSoonModal(true)}
+                      className={`w-full flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
                         plan.popular
-                          ? "bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-primary/25 hover:shadow-md"
+                          ? "bg-primary hover:bg-primary/90 text-primary-foreground"
                           : "border border-border bg-card hover:bg-muted text-foreground"
                       }`}
                     >
                       <span>
                         {isTrial ? `Upgrade to ${plan.name}` : plan.cta}
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                      <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+                    </button>
                   )}
                 </div>
               </div>
@@ -529,89 +633,38 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* Add-on Packs Section */}
-      <section className="py-12 bg-muted/20 border-y border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-bold text-primary uppercase tracking-widest bg-primary/10 px-2.5 py-1 rounded">
-              Modular Expansion
-            </span>
-            <h2 className="text-2xl font-bold text-foreground mt-2">
-              Flexible Add-ons for Scaling Practices
-            </h2>
-            <p className="text-xs text-muted-foreground mt-1">
-              Add-ons can be selected alongside any base plan during checkout or
-              activated later as your client volume grows.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRICING_ADDONS.map((addon) => (
-              <div
-                key={addon.id}
-                className="p-6 rounded-2xl border border-border bg-card hover:border-primary/50 transition-all shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded">
-                    {addon.badge}
-                  </span>
-                  <span className="text-base font-extrabold text-foreground">
-                    {formatINR(addon.priceAnnual)}
-                  </span>
-                </div>
-                <h3 className="text-sm font-bold text-foreground mt-3">
-                  {addon.name}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                  {addon.description}
-                </p>
-                <div className="mt-5 pt-3 border-t border-border flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground font-medium">
-                    Unit: {addon.unit}
-                  </span>
-                  <Link
-                    href={`/checkout?plan=growth&billing=annual`}
-                    className="text-primary font-bold hover:underline"
-                  >
-                    Add at Checkout &rarr;
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Add-on Packs Section hidden for initial launch */}
 
       {/* Deep Feature Comparison Matrix */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl font-bold text-foreground">
-            Complete Feature Comparison Matrix
+          <h2 className="text-2xl font-semibold text-foreground">
+            Feature comparison matrix
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
             Compare matching capabilities, vendor follow-up tools, and audit
-            security across all plans.
+            security across plans.
           </p>
         </div>
 
-        <div className="border border-border rounded-2xl overflow-hidden bg-card shadow-sm">
+        <div className="border border-border rounded-2xl overflow-hidden bg-card">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-muted/60 border-b border-border">
-                  <th className="p-4 font-bold text-foreground w-1/3">
-                    Feature / Capability
+                <tr className="bg-muted/50 border-b border-border">
+                  <th className="p-4 font-medium text-foreground w-1/3">
+                    Feature / capability
                   </th>
-                  <th className="p-4 font-bold text-foreground text-center">
+                  <th className="p-4 font-medium text-foreground text-center">
                     Practitioner
                   </th>
-                  <th className="p-4 font-bold text-primary text-center bg-primary/5">
+                  <th className="p-4 font-semibold text-primary text-center bg-primary/5">
                     Growth Desk
                   </th>
-                  <th className="p-4 font-bold text-foreground text-center">
+                  <th className="p-4 font-medium text-foreground text-center">
                     Corporate Shield
                   </th>
-                  <th className="p-4 font-bold text-foreground text-center">
+                  <th className="p-4 font-medium text-foreground text-center">
                     Enterprise GSP
                   </th>
                 </tr>
@@ -622,7 +675,7 @@ export default function PricingClient() {
                     <tr className="bg-muted/30 border-y border-border">
                       <td
                         colSpan={5}
-                        className="p-3 font-extrabold uppercase tracking-wider text-[10px] text-foreground/80"
+                        className="p-3 font-medium text-xs text-muted-foreground"
                       >
                         {cat.category}
                       </td>
@@ -708,25 +761,23 @@ export default function PricingClient() {
       {/* Frequently Asked Questions */}
       <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-border">
         <div className="text-center mb-10">
-          <HelpCircle className="h-6 w-6 text-primary mx-auto mb-2" />
-          <h2 className="text-2xl font-bold text-foreground">
-            Frequently Asked Billing Questions
+          <h2 className="text-2xl font-semibold text-foreground">
+            Billing questions
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
-            Everything you need to know about subscriptions, tax invoices, and
-            limits.
+            Subscriptions, payment receipts, and reconciliation credit limits.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {PRICING_FAQS.map((faq, idx) => (
             <details
               key={idx}
-              className="group border border-border rounded-xl bg-card overflow-hidden transition-all"
+              className="group border border-border rounded-xl bg-card overflow-hidden transition-colors duration-150"
             >
-              <summary className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs text-foreground hover:bg-muted/30 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <summary className="w-full p-4 text-left flex items-center justify-between gap-4 font-medium text-xs text-foreground hover:bg-muted/30 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 <span>{faq.q}</span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0 transition-transform group-open:rotate-180" />
+                <ChevronDown className="h-4 w-4 stroke-[1.5] text-muted-foreground shrink-0 transition-transform duration-150 group-open:rotate-180" />
               </summary>
               <div className="p-4 pt-0 text-xs text-muted-foreground leading-relaxed border-t border-border/40 mt-1">
                 {faq.a}
@@ -737,24 +788,15 @@ export default function PricingClient() {
       </section>
 
       {/* Trust & Security Banner */}
-      <section className="py-12 bg-muted/40 border-t border-border text-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-8 text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Lock className="h-4 w-4 text-emerald-500" />
-              <span>TLS 1.3 / AES-256 GCM Encryption</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-500" />
-              <span>Licensed GSP Infrastructure (Sandbox / MasterGST)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-primary" />
-              <span>18% ITC Claim Eligible on Tax Invoices</span>
-            </div>
-          </div>
-        </div>
-      </section>
+
+      <PlansComingSoonModal
+        open={showPlansSoonModal}
+        onClose={() => setShowPlansSoonModal(false)}
+        onBuyCredits={() => {
+          setShowPlansSoonModal(false);
+          router.push(`/checkout?mode=credits&credits=${creditCostPerRecon}`);
+        }}
+      />
     </div>
   );
 }

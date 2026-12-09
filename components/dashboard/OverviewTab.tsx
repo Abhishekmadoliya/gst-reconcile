@@ -25,7 +25,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  Legend
+  Legend,
 } from "recharts";
 
 interface OverviewTabProps {
@@ -34,11 +34,18 @@ interface OverviewTabProps {
   selectedGstinId?: string | null;
 }
 
-export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGstinId }: OverviewTabProps) {
+export default function OverviewTab({
+  setActiveTab,
+  setSelectedJobId,
+  selectedGstinId,
+}: OverviewTabProps) {
   const router = useRouter();
   const store = useDashboardStore();
 
-  const activeGstinId = selectedGstinId !== undefined && selectedGstinId !== null ? selectedGstinId : store.selectedGstinId;
+  const activeGstinId =
+    selectedGstinId !== undefined && selectedGstinId !== null
+      ? selectedGstinId
+      : store.selectedGstinId;
   const activeSetJobId = setSelectedJobId || store.setSelectedJobId;
   // 1. Fetch GSTIN list
   const { data: gstinsRes, isLoading: isGstinsLoading } = useQuery({
@@ -66,12 +73,12 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
         params: {
           page: 1,
           limit: 5,
-          gstinId: activeGstinId || undefined
+          gstinId: activeGstinId || undefined,
         },
       });
       return res.data;
     },
-    enabled: !!activeGstinId
+    enabled: !!activeGstinId,
   });
 
   const gstins = gstinsRes?.data || [];
@@ -91,31 +98,36 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
   const clientTotal = itcMatchedVal + itcAtRiskVal + itcUnclaimedVal;
   const matchedPct = clientTotal > 0 ? (itcMatchedVal * 100) / clientTotal : 0;
   const atRiskPct = clientTotal > 0 ? (itcAtRiskVal * 100) / clientTotal : 0;
-  const unclaimedPct = clientTotal > 0 ? (itcUnclaimedVal * 100) / clientTotal : 0;
+  const unclaimedPct =
+    clientTotal > 0 ? (itcUnclaimedVal * 100) / clientTotal : 0;
 
   // Graph Data
-  const chartData = itcSummary.length > 0
-    ? [...itcSummary].reverse().map((item: any) => ({
-      name: formatPeriod(item.period),
-      "Matched ITC": item.itcMatched,
-      "At-Risk ITC": item.itcAtRisk,
-      "Unclaimed ITC": item.itcUnclaimed,
-    }))
-    : [
-      { name: "Jan 2026", "Matched ITC": 450000, "At-Risk ITC": 120000, "Unclaimed ITC": 25000 },
-      { name: "Feb 2026", "Matched ITC": 520000, "At-Risk ITC": 98000, "Unclaimed ITC": 30000 },
-      { name: "Mar 2026", "Matched ITC": 610000, "At-Risk ITC": 140000, "Unclaimed ITC": 15000 },
-      { name: "Apr 2026", "Matched ITC": 580000, "At-Risk ITC": 75000, "Unclaimed ITC": 42000 },
-      { name: "May 2026", "Matched ITC": 650000, "At-Risk ITC": 115000, "Unclaimed ITC": 20000 },
-    ];
+  const chartData =
+    itcSummary.length > 0
+      ? [...itcSummary].reverse().map((item: any) => ({
+          name: formatPeriod(item.period),
+          "Matched ITC": item.itcMatched,
+          "At-Risk ITC": item.itcAtRisk,
+          "Unclaimed ITC": item.itcUnclaimed,
+        }))
+      : [
+          // { name: "Jan 2026", "Matched ITC": 450000, "At-Risk ITC": 120000, "Unclaimed ITC": 25000 },
+          // { name: "Feb 2026", "Matched ITC": 520000, "At-Risk ITC": 98000, "Unclaimed ITC": 30000 },
+          // { name: "Mar 2026", "Matched ITC": 610000, "At-Risk ITC": 140000, "Unclaimed ITC": 15000 },
+          // { name: "Apr 2026", "Matched ITC": 580000, "At-Risk ITC": 75000, "Unclaimed ITC": 42000 },
+          // { name: "May 2026", "Matched ITC": 650000, "At-Risk ITC": 115000, "Unclaimed ITC": 20000 },
+        ];
 
-  const isLoading = isGstinsLoading || isAnalyticsLoading || (isJobsLoading && !!activeGstinId);
+  const isLoading =
+    isGstinsLoading || isAnalyticsLoading || (isJobsLoading && !!activeGstinId);
 
   if (isLoading) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center min-h-[350px]">
         <Loader2 className="h-6 w-6 text-primary animate-spin mb-2" />
-        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Loading dashboard data...</p>
+        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
+          Loading dashboard data...
+        </p>
       </div>
     );
   }
@@ -130,7 +142,11 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>
-              GSP integration is pending for <span className="font-bold">{activeClient.tradeName || activeClient.legalName}</span>. Link Sandbox portal credentials to load GSTR-2B logs.
+              GSP integration is pending for{" "}
+              <span className="font-bold">
+                {activeClient.tradeName || activeClient.legalName}
+              </span>
+              . Link Sandbox portal credentials to load GSTR-2B logs.
             </span>
           </div>
         </div>
@@ -145,10 +161,13 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
               GSP Link Status
             </p>
             <h3 className="text-base font-bold font-sans text-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
-              <span className={`h-2 w-2 rounded-full shrink-0 ${activeClient?.status === "connected"
-                  ? "bg-compliance-success shadow-[0_0_4px_var(--compliance-success)]"
-                  : "bg-muted-foreground/45"
-                }`} />
+              <span
+                className={`h-2 w-2 rounded-full shrink-0 ${
+                  activeClient?.status === "connected"
+                    ? "bg-compliance-success shadow-[0_0_4px_var(--compliance-success)]"
+                    : "bg-muted-foreground/45"
+                }`}
+              />
               {activeClient?.status || "Pending"}
             </h3>
           </div>
@@ -176,10 +195,15 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
           </div>
           <div className="mt-3">
             <div className="w-full bg-muted rounded-none h-1 overflow-hidden">
-              <div className="bg-success h-full transition-all duration-300" style={{ width: `${latestJob ? matchedPct : 0}%` }}></div>
+              <div
+                className="bg-success h-full transition-all duration-300"
+                style={{ width: `${latestJob ? matchedPct : 0}%` }}
+              ></div>
             </div>
             <p className="text-[8px] text-muted-foreground mt-2 font-mono truncate">
-              {latestJob ? `Run: ${latestJob.id.slice(0, 8)}` : "No matching run logged"}
+              {latestJob
+                ? `Run: ${latestJob.id.slice(0, 8)}`
+                : "No matching run logged"}
             </p>
           </div>
         </div>
@@ -203,10 +227,15 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
           </div>
           <div className="mt-3">
             <div className="w-full bg-muted rounded-none h-1 overflow-hidden">
-              <div className="bg-warn h-full transition-all duration-300" style={{ width: `${latestJob ? atRiskPct : 0}%` }}></div>
+              <div
+                className="bg-warn h-full transition-all duration-300"
+                style={{ width: `${latestJob ? atRiskPct : 0}%` }}
+              ></div>
             </div>
             <p className="text-[8px] text-muted-foreground mt-2 font-mono truncate">
-              {latestJob ? `${latestJob.summary?.amountMismatchCount || 0} discrepancy rows` : "No matching run logged"}
+              {latestJob
+                ? `${latestJob.summary?.amountMismatchCount || 0} discrepancy rows`
+                : "No matching run logged"}
             </p>
           </div>
         </div>
@@ -230,10 +259,15 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
           </div>
           <div className="mt-3">
             <div className="w-full bg-muted rounded-none h-1 overflow-hidden">
-              <div className="bg-info h-full transition-all duration-300" style={{ width: `${latestJob ? unclaimedPct : 0}%` }}></div>
+              <div
+                className="bg-info h-full transition-all duration-300"
+                style={{ width: `${latestJob ? unclaimedPct : 0}%` }}
+              ></div>
             </div>
             <p className="text-[8px] text-muted-foreground mt-2 font-mono truncate">
-              {latestJob ? `${latestJob.summary?.in2bNotBooksCount || 0} missing ledger rows` : "No matching run logged"}
+              {latestJob
+                ? `${latestJob.summary?.in2bNotBooksCount || 0} missing ledger rows`
+                : "No matching run logged"}
             </p>
           </div>
         </div>
@@ -253,7 +287,10 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
           </div>
           <div className="h-60 w-full text-[9px] font-mono">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
+              <AreaChart
+                data={chartData}
+                margin={{ top: 5, right: 5, left: 0, bottom: 0 }}
+              >
                 <defs>
                   <linearGradient id="colorMatched" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#10b981" stopOpacity={0.15} />
@@ -264,8 +301,17 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
                     <stop offset="95%" stopColor="#fbbf24" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="2 2" vertical={false} stroke="var(--border)" />
-                <XAxis dataKey="name" stroke="#64748b" fontSize={9} tickLine={false} />
+                <CartesianGrid
+                  strokeDasharray="2 2"
+                  vertical={false}
+                  stroke="var(--border)"
+                />
+                <XAxis
+                  dataKey="name"
+                  stroke="#64748b"
+                  fontSize={9}
+                  tickLine={false}
+                />
                 <YAxis
                   stroke="#64748b"
                   fontSize={9}
@@ -275,11 +321,31 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
                 />
                 <Tooltip
                   formatter={(value: any) => [formatINR(value), ""]}
-                  contentStyle={{ backgroundColor: "var(--card)", borderColor: "var(--border)", borderRadius: "2px", color: "var(--foreground)", fontSize: "10px" }}
+                  contentStyle={{
+                    backgroundColor: "var(--card)",
+                    borderColor: "var(--border)",
+                    borderRadius: "2px",
+                    color: "var(--foreground)",
+                    fontSize: "10px",
+                  }}
                 />
                 <Legend verticalAlign="top" height={28} />
-                <Area type="monotone" dataKey="Matched ITC" stroke="#10b981" fillOpacity={1} fill="url(#colorMatched)" strokeWidth={1.5} />
-                <Area type="monotone" dataKey="At-Risk ITC" stroke="#fbbf24" fillOpacity={1} fill="url(#colorAtRisk)" strokeWidth={1.5} />
+                <Area
+                  type="monotone"
+                  dataKey="Matched ITC"
+                  stroke="#10b981"
+                  fillOpacity={1}
+                  fill="url(#colorMatched)"
+                  strokeWidth={1.5}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="At-Risk ITC"
+                  stroke="#fbbf24"
+                  fillOpacity={1}
+                  fill="url(#colorAtRisk)"
+                  strokeWidth={1.5}
+                />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -300,7 +366,9 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
             {recentJobs.length === 0 ? (
               <div className="py-8 text-center border border-dashed border-border rounded-sm bg-muted/15">
                 <FileSpreadsheet className="h-6 w-6 text-muted-foreground/35 mx-auto mb-2" />
-                <p className="text-[10px] font-bold text-foreground">No runs found</p>
+                <p className="text-[10px] font-bold text-foreground">
+                  No runs found
+                </p>
                 <button
                   onClick={() => router.push("/dashboard/reconcile/new")}
                   className="mt-2 text-[8px] uppercase font-bold text-primary hover:underline animate-none"
@@ -312,7 +380,11 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
               <div className="space-y-2 max-h-[190px] overflow-y-auto pr-1">
                 {recentJobs.map((job: any) => {
                   const matchedCount = job.summary?.matchedCount || 0;
-                  const totalInvoices = matchedCount + (job.summary?.amountMismatchCount || 0) + (job.summary?.inBooksNot2bCount || 0) + (job.summary?.in2bNotBooksCount || 0);
+                  const totalInvoices =
+                    matchedCount +
+                    (job.summary?.amountMismatchCount || 0) +
+                    (job.summary?.inBooksNot2bCount || 0) +
+                    (job.summary?.in2bNotBooksCount || 0);
 
                   return (
                     <div
@@ -323,22 +395,32 @@ export default function OverviewTab({ setActiveTab, setSelectedJobId, selectedGs
                           router.push(`/dashboard/reconcile/${job.id}`);
                         }
                       }}
-                      className={`p-2 border border-border rounded-sm text-left transition-all ${job.status === "done" ? "hover:border-primary cursor-pointer bg-muted/10 hover:bg-muted/30" : "bg-muted/5"
-                        }`}
+                      className={`p-2 border border-border rounded-sm text-left transition-all ${
+                        job.status === "done"
+                          ? "hover:border-primary cursor-pointer bg-muted/10 hover:bg-muted/30"
+                          : "bg-muted/5"
+                      }`}
                     >
                       <div className="flex justify-between items-center text-[10px]">
-                        <span className="font-bold font-mono">{formatPeriod(job.period)}</span>
-                        <span className={`text-[8px] font-bold px-1 rounded-sm border ${job.status === "done"
-                            ? "bg-compliance-success-bg text-compliance-success border-success/15"
-                            : job.status === "failed"
-                              ? "bg-compliance-alert-bg text-compliance-alert border-alert/15"
-                              : "bg-compliance-info-bg text-compliance-info border-info/15 animate-pulse"
-                          }`}>
+                        <span className="font-bold font-mono">
+                          {formatPeriod(job.period)}
+                        </span>
+                        <span
+                          className={`text-[8px] font-bold px-1 rounded-sm border ${
+                            job.status === "done"
+                              ? "bg-compliance-success-bg text-compliance-success border-success/15"
+                              : job.status === "failed"
+                                ? "bg-compliance-alert-bg text-compliance-alert border-alert/15"
+                                : "bg-compliance-info-bg text-compliance-info border-info/15 animate-pulse"
+                          }`}
+                        >
                           {job.status}
                         </span>
                       </div>
                       <div className="flex justify-between items-center mt-1 text-[9px] text-muted-foreground">
-                        <span>Matched: {matchedCount} / {totalInvoices} Invoices</span>
+                        <span>
+                          Matched: {matchedCount} / {totalInvoices} Invoices
+                        </span>
                       </div>
                     </div>
                   );

@@ -1,7 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getPublishedBlogs, BlogPost } from "@/lib/blog";
-import { Calendar, Clock, ChevronRight, FileText, ArrowRight } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  ChevronRight,
+  FileText,
+  ArrowRight,
+} from "lucide-react";
 
 export default async function LatestBlogsSection() {
   const allPosts = await getPublishedBlogs();
@@ -20,15 +26,16 @@ export default async function LatestBlogsSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary mb-3">
+            {/* <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary mb-3">
               <FileText className="h-3 w-3" />
               Tax Insights &amp; Guides
-            </div>
+            </div> */}
             <h2 className="text-2xl md:text-4xl font-black font-sans tracking-tight mb-2">
               Latest from the Compliance Hub
             </h2>
             <p className="text-xs md:text-sm text-muted-foreground max-w-xl">
-              Stay ahead of recent CGST notifications, GSTR-2B filing rules, and expert tips on avoiding ITC tax mismatches.
+              Stay ahead of recent CGST notifications, GSTR-2B filing rules, and
+              expert tips on avoiding ITC tax mismatches.
             </p>
           </div>
 
@@ -49,7 +56,10 @@ export default async function LatestBlogsSection() {
               className="group flex flex-col bg-background border border-border/80 hover:border-primary/20 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-200"
             >
               {/* Featured Image / Placeholder */}
-              <Link href={`/blog/${post.slug}`} className="block relative overflow-hidden aspect-video">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="block relative overflow-hidden aspect-video"
+              >
                 {post.featuredImage ? (
                   <Image
                     src={post.featuredImage}
