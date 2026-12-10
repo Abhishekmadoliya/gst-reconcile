@@ -262,11 +262,17 @@ export default function DirectPaymentModal({
 
       const data = json.data;
       if (data.alreadyPaid) {
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: ["settings", "firm"] }),
+          queryClient.invalidateQueries({ queryKey: ["payments", "orders"] }),
+          queryClient.invalidateQueries({ queryKey: ["payments", "credit-wallet"] }),
+        ]);
         setPaidSuccess({
           orderNumber: data.order.orderNumber,
           totalAmount: data.order.totalAmount,
           label: mode === "credits" ? `${effectiveCredits} Recon Credits added` : `${activeSubPlan.name} activated`,
         });
+        onSuccess?.();
         return;
       }
 
