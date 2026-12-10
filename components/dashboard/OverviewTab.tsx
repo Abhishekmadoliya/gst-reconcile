@@ -134,7 +134,12 @@ export default function OverviewTab({
 
   return (
     <div className="space-y-4">
-      <SetupChecklist setActiveTab={setActiveTab} />
+      <SetupChecklist
+        hasGstin={gstins.length > 0}
+        hasGspConnected={gstins.some((g: any) => g.status === "connected")}
+        hasRecon={clientJobs.length > 0 || itcSummary.length > 0}
+        setActiveTab={setActiveTab}
+      />
 
       {/* Top Notification if GSP not linked for active client */}
       {activeClient && activeClient.status !== "connected" && (

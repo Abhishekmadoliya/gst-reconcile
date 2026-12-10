@@ -9,49 +9,47 @@ import { useDashboardStore } from "@/store/useDashboardStore";
 interface SetupChecklistProps {
   hasGstin?: boolean;
   hasRecon?: boolean;
+  hasGspConnected?: boolean;
   setActiveTab?: (tab: string) => void;
 }
 
-export default function SetupChecklist({ hasGstin = true, hasRecon = false, setActiveTab }: SetupChecklistProps) {
+export default function SetupChecklist({
+  hasGstin = false,
+  hasRecon = false,
+  hasGspConnected = false,
+  setActiveTab,
+}: SetupChecklistProps) {
   const { user } = useAuthStore();
   const { selectedGstinId } = useDashboardStore();
   const [isDismissed, setIsDismissed] = useState(false);
 
   if (isDismissed) return null;
 
-  // Calculate completed steps
+  // Calculate completed steps from real workspace data
   const steps = [
     {
       id: "gstin",
-      title: "First GSTIN Registered",
-      description: "Active business entity loaded into firm workspace",
+      title: "Add Client GSTIN",
+      description: "Register a client GSTIN in your firm workspace",
       done: Boolean(hasGstin || selectedGstinId),
       action: "/dashboard/gstins",
       actionText: "Manage GSTINs",
     },
     {
-      id: "recon",
-      title: "Run First Reconciliation",
-      description: "Match purchase books with GSTR-2B records or run demo",
-      done: hasRecon,
-      action: "/dashboard/reconcile/new",
-      actionText: "Launch Recon",
-    },
-    {
       id: "gsp",
-      title: "Link GSP for 1-Click Auto-Fetch",
-      description: "Authorize direct government portal GSTR-2B sync via OTP",
-      done: false,
+      title: "Connect GSP via OTP",
+      description: "Authorize direct GSTN portal GSTR-2B sync",
+      done: Boolean(hasGspConnected),
       action: "/dashboard/gstins",
       actionText: "Link GSP",
     },
     {
-      id: "team",
-      title: "Invite Articles / Tax Team",
-      description: "Collaborate across multi-client audit files",
-      done: false,
-      action: "/dashboard/settings",
-      actionText: "Team Settings",
+      id: "recon",
+      title: "Run First Reconciliation",
+      description: "Match purchase books against GSTR-2B records",
+      done: Boolean(hasRecon),
+      action: "/dashboard/reconcile/new",
+      actionText: "Launch Recon",
     },
   ];
 

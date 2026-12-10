@@ -89,6 +89,7 @@ export default function DashboardShell({
       id: string;
       name: string;
       plan: string;
+      reconCredits?: number;
       billingStatus: string;
       subscriptionExpiresAt?: string | null;
       createdAt?: string | null;
@@ -349,21 +350,15 @@ export default function DashboardShell({
             </div>
           )}
 
-          {/* Trial / Subscription Status Pill */}
-          {isTrial ? (
+          {/* Credit Wallet Status Pill */}
+          {firm ? (
             <Link
               href="/dashboard/billing"
-              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 rounded-lg text-[9px] uppercase tracking-wider font-bold hover:bg-amber-500/20 transition-colors"
-              title="You are on a 14-day complimentary evaluation trial"
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 border border-border bg-muted/40 text-foreground rounded-lg text-[10px] font-mono font-semibold hover:bg-muted transition-colors tabular-nums"
+              title="Manage Pay-As-You-Use credits"
             >
-              <Clock className="h-3 w-3 text-amber-500" />
-              <span>Trial: {trialDaysRemaining}d remaining &bull; Upgrade</span>
+              <span>{firm.reconCredits ?? 0} Credits</span>
             </Link>
-          ) : firm ? (
-            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-[9px] uppercase tracking-wider font-bold">
-              <ShieldCheck className="h-3 w-3 text-emerald-500" />
-              <span>{firm.plan.toUpperCase()}</span>
-            </div>
           ) : null}
 
           <ThemeToggle />
@@ -594,19 +589,13 @@ export default function DashboardShell({
                 <p className="text-[9px] text-muted-foreground truncate leading-none mt-1.5">
                   {firm?.name || user?.firmName || "CA Firm"}
                 </p>
-                {isTrial ? (
+                {firm ? (
                   <Link
                     href="/dashboard/billing"
-                    className="inline-flex items-center gap-1 mt-2 px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 hover:bg-amber-500/20 transition-colors"
+                    className="inline-flex items-center gap-1 mt-2 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-muted/60 text-foreground border border-border hover:bg-muted transition-colors tabular-nums"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
-                    Trial ({trialDaysRemaining}d) &bull; Activate
+                    {firm.reconCredits ?? 0} Credits
                   </Link>
-                ) : firm ? (
-                  <span className="inline-flex items-center gap-1 mt-2 px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                    <ShieldCheck className="h-2.5 w-2.5" />
-                    {firm.plan.toUpperCase()} ACTIVE
-                  </span>
                 ) : null}
               </div>
               <button

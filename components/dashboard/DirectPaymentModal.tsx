@@ -390,26 +390,6 @@ export default function DirectPaymentModal({
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Mode Switcher */}
-            <div className="grid grid-cols-2 border border-border text-xs">
-              <button
-                type="button"
-                onClick={() => { setMode("credits"); setAppliedPromo(null); }}
-                className={`py-2 font-semibold cursor-pointer ${
-                  mode === "credits" ? "bg-foreground text-background" : "text-muted-foreground"
-                }`}
-              >
-                Buy Credits (Pay-As-You-Use)
-              </button>
-              <button
-                type="button"
-                onClick={() => { setMode("plan"); setAppliedPromo(null); }}
-                className="py-2 font-semibold cursor-pointer text-muted-foreground"
-              >
-                Subscription Plan
-              </button>
-            </div>
-
             {mode === "credits" ? (
               <div className="space-y-2.5">
                 <div className="flex justify-between text-xs">

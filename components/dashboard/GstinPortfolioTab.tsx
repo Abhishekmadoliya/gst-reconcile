@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/api";
 import { API_URL } from "@/lib/config";
+import DirectPaymentModal from "@/components/dashboard/DirectPaymentModal";
 import {
   Building2,
   Plus,
@@ -43,6 +44,29 @@ export default function GstinPortfolioTab() {
   
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [showCreditModal, setShowCreditModal] = useState(false);
+
+  const { data: walletRes } = useQuery<{
+    success: boolean;
+    data: {
+      plan: string;
+      reconCredits: number;
+      creditCostPerRecon: number;
+    };
+  }>({
+    queryKey: ["payments", "credit-wallet"],
+    queryFn: async () => {
+      const res = await api.get(`${API_URL}/api/payments/credit-wallet`);
+      return res.data;
+    },
+  });
+
+  const wallet = walletRes?.data;
+  const reconCredits = wallet?.reconCredits ?? 0;
+  const minCreditsToConnect = 20;
+  const connectCostCredits = 10;
+  const isPaygInsufficient =
+    (!wallet || wallet.plan === "payg") && reconCredits < minCreditsToConnect;
 
   // 1. Fetch GSTIN list
   const { data: gstinsRes, isLoading } = useQuery({
@@ -100,9 +124,11 @@ export default function GstinPortfolioTab() {
       return res.data;
     },
     onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["payments", "credit-wallet"] });
+      queryClient.invalidateQueries({ queryKey: ["settings", "firm"] });
       setOtpSent(true);
       setOtpRequestId(data.data.requestId);
-      setSuccessMsg("OTP dispatched to the tax officer's registered mobile number.");
+      setSuccessMsg("OTP dispatched to the tax officer's registered mobile number (10 credits deducted).");
       setErrorMsg(null);
     },
     onError: (err: any) => {
@@ -433,6 +459,33 @@ export default function GstinPortfolioTab() {
             {/* Step 1: Request OTP username form */}
             {!otpSent ? (
               <form onSubmit={handleConnectRequest} className="space-y-4">
+                <div className={`p-3 rounded border text-[11px] space-y-2 ${
+                  isPaygInsufficient
+                    ? "bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-300"
+                    : "bg-muted/40 border-border text-muted-foreground"
+                }`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span>
+                      GSP OTP connect deducts <strong className="text-foreground font-mono">{connectCostCredits} credits</strong> (min <strong className="text-foreground font-mono">{minCreditsToConnect} credits</strong> required).
+                    </span>
+                    <span className="font-mono font-semibold text-foreground shrink-0">
+                      Bal: {reconCredits}
+                    </span>
+                  </div>
+                  {isPaygInsufficient && (
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-amber-500/20">
+                      <span>Insufficient credits to call GSP API.</span>
+                      <button
+                        type="button"
+                        onClick={() => setShowCreditModal(true)}
+                        className="px-2.5 py-1 bg-foreground text-background text-[10px] font-semibold rounded cursor-pointer shrink-0"
+                      >
+                        Add Credits
+                      </button>
+                    </div>
+                  )}
+                </div>
+
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     GSTN portal username
@@ -452,8 +505,8 @@ export default function GstinPortfolioTab() {
 
                 <button
                   type="submit"
-                  disabled={requestOtpMutation.isPending}
-                  className="w-full flex items-center justify-center gap-1.5 h-10 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-md shadow transition-colors cursor-pointer disabled:opacity-50"
+                  disabled={requestOtpMutation.isPending || isPaygInsufficient}
+                  className="w-full flex items-center justify-center gap-1.5 h-10 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-md shadow transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {requestOtpMutation.isPending ? (
                     <>
@@ -515,6 +568,13 @@ export default function GstinPortfolioTab() {
           </div>
         </div>
       )}
+      <DirectPaymentModal
+        open={showCreditModal}
+        onClose={() => setShowCreditModal(false)}
+        initialMode="credits"
+        initialCreditsQty={Math.max(minCreditsToConnect, wallet?.creditCostPerRecon ?? 20)}
+        creditCostPerRecon={wallet?.creditCostPerRecon ?? 20}
+      />
     </div>
   );
 }
