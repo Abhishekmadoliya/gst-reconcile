@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { useAuthStore } from '@/store/useAuthStore';
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -30,8 +31,12 @@ api.interceptors.response.use(
 
     // Check if error is 401 and we haven't already retried this request
     if (error.response?.status === 401 && !originalRequest._retry) {
-      // If the refresh or login endpoint itself returns a 401, don't try to refresh again
-      if (originalRequest.url?.includes('/auth/refresh') || originalRequest.url?.includes('/auth/login')) {
+      // If the refresh, login, or logout endpoint itself returns a 401, don't try to refresh again
+      if (
+        originalRequest.url?.includes('/auth/refresh') ||
+        originalRequest.url?.includes('/auth/login') ||
+        originalRequest.url?.includes('/auth/logout')
+      ) {
         return Promise.reject(error);
       }
 
@@ -53,17 +58,18 @@ api.interceptors.response.use(
 
       try {
         // Call the refresh endpoint. The browser will automatically attach the refreshToken cookie.
-        await api.post('/auth/refresh');
+        await api.post('/api/auth/refresh');
 
         // Once refreshed, process the queued requests and retry the original failed request
         processQueue(null);
         return api(originalRequest);
       } catch (refreshError) {
-        // If refresh fails (e.g., refresh token expired), clear the queue and redirect
+        // If refresh fails (e.g., refresh token expired), clear auth state & queue and redirect
         processQueue(refreshError);
+        useAuthStore.getState().setAuth(null);
 
         // Client-side redirect to login page
-        if (typeof window !== 'undefined') {
+        if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/login')) {
           window.location.href = '/login';
         }
 
