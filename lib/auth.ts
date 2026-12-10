@@ -6,7 +6,9 @@ export async function getServerUser(): Promise<UserProfile | null> {
   try {
     const cookieStore = await cookies();
     const accessToken = cookieStore.get("accessToken")?.value;
-    const sessionToken = cookieStore.get("better-auth.session_token")?.value;
+    const sessionToken =
+      cookieStore.get("better-auth.session_token")?.value ||
+      cookieStore.get("__Secure-better-auth.session_token")?.value;
 
     if (!accessToken && !sessionToken) {
       return null;
