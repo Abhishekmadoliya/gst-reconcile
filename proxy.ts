@@ -100,8 +100,8 @@ export async function proxy(request: NextRequest) {
       console.error("Better Auth session verification failed in proxy:", err);
     }
   }
-  // 3. Token Rotation: Access token missing/expired but refresh token is present
-  else if (refreshToken) {
+  // 3. Token Rotation: If still not authed and refresh token is present, rotate tokens
+  if (!isAuthed && refreshToken) {
     try {
       const refreshResponse = await fetch(`${API_URL}/api/auth/refresh`, {
         method: "POST",
@@ -135,13 +135,22 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  const isSessionExpiredRedirect =
+    isAuthRoute && request.nextUrl.searchParams.get("session_expired") === "1";
+
+  if (isSessionExpiredRedirect) {
+    isAuthed = false;
+    newAccessToken = null;
+    newRefreshToken = null;
+  }
+
   // 4. Handle Route Guards & Redirects
   let response = NextResponse.next();
 
   if (isProtectedRoute && !isAuthed) {
     // Redirect unauthenticated requests attempting to access protected routes
     response = NextResponse.redirect(new URL("/login", request.url));
-  } else if (isAuthRoute && isAuthed) {
+  } else if (isAuthRoute && isAuthed && !isSessionExpiredRedirect) {
     // Redirect authenticated users trying to visit login/register
     if (userOnboardingCompleted === false && !hasSkippedOnboarding) {
       response = NextResponse.redirect(new URL("/onboarding", request.url));
@@ -160,11 +169,18 @@ export async function proxy(request: NextRequest) {
   }
 
   // 5. Inject Updated Cookies to Response
+  const cookieDomain =
+    process.env.NODE_ENV === "production" &&
+    request.nextUrl.hostname.endsWith("taxsolver.in")
+      ? ".taxsolver.in"
+      : undefined;
+
   if (newAccessToken) {
     response.cookies.set("accessToken", newAccessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+      ...(cookieDomain ? { domain: cookieDomain } : {}),
       maxAge: 15 * 60, // 15 mins
     });
   }
@@ -174,14 +190,32 @@ export async function proxy(request: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+      ...(cookieDomain ? { domain: cookieDomain } : {}),
       maxAge: 7 * 24 * 60 * 60, // 7 days
     });
   }
 
-  // If credentials are completely invalid, clear cookies on response to ensure clean state
-  if (!isAuthed && !sessionToken && (accessToken || refreshToken)) {
-    response.cookies.delete("accessToken");
-    response.cookies.delete("refreshToken");
+  // If credentials are completely invalid or session_expired=1, clear all auth cookies to break any redirect loop
+  if ((!isAuthed || isSessionExpiredRedirect) && (accessToken || refreshToken || sessionToken)) {
+    const authCookieNames = [
+      "accessToken",
+      "refreshToken",
+      "better-auth.session_token",
+      "__Secure-better-auth.session_token",
+    ];
+    for (const cookieName of authCookieNames) {
+      response.cookies.delete(cookieName);
+      if (cookieDomain) {
+        response.cookies.set(cookieName, "", {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          domain: cookieDomain,
+          path: "/",
+          maxAge: 0,
+        });
+      }
+    }
   }
 
   return response;

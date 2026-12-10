@@ -68,9 +68,9 @@ api.interceptors.response.use(
         processQueue(refreshError);
         useAuthStore.getState().setAuth(null);
 
-        // Client-side redirect to login page
+        // Client-side redirect to login page with session_expired=1 so proxy.ts clears stale cookies instead of bouncing back
         if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/login')) {
-          window.location.href = '/login';
+          window.location.href = '/login?session_expired=1';
         }
 
         return Promise.reject(refreshError);
