@@ -65,8 +65,7 @@ export default function GstinPortfolioTab() {
   const reconCredits = wallet?.reconCredits ?? 0;
   const minCreditsToConnect = 20;
   const connectCostCredits = 10;
-  const isPaygInsufficient =
-    (!wallet || wallet.plan === "payg") && reconCredits < minCreditsToConnect;
+  const isPaygInsufficient = reconCredits < minCreditsToConnect;
 
   // 1. Fetch GSTIN list
   const { data: gstinsRes, isLoading } = useQuery({
