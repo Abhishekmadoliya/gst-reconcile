@@ -153,7 +153,7 @@ export default function ErpGuideTemplate({ config }: { config: ErpGuideConfig })
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-6">
+            <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-6">
               {config.h1}
             </h1>
             <p className="text-base md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
@@ -162,13 +162,13 @@ export default function ErpGuideTemplate({ config }: { config: ErpGuideConfig })
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 href="/register"
-                className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2"
+                className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2"
               >
                 {config.ctaLabel} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href={config.secondaryCtaHref || "/free-tools/offline-reconciliation"}
-                className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-8 text-sm font-bold hover:bg-muted transition-all"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-8 text-sm font-bold hover:bg-muted transition-colors"
               >
                 {config.secondaryCtaLabel || `Test ${config.erpShortLabel} Export Free`}
               </Link>

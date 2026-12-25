@@ -255,7 +255,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
       },
     }),
     columnHelper.accessor("purchaseRegister", {
-      header: () => <span className="font-extrabold text-right block uppercase text-[8px] tracking-widest text-muted-foreground">Ledger Books</span>,
+      header: () => <span className="font-semibold text-right block uppercase text-[8px] tracking-widest text-muted-foreground">Ledger Books</span>,
       cell: (info) => {
         const val = info.getValue();
         return val ? (
@@ -273,7 +273,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
       },
     }),
     columnHelper.accessor("gstr2b", {
-      header: () => <span className="font-extrabold text-right block uppercase text-[8px] tracking-widest text-muted-foreground">Portal 2B</span>,
+      header: () => <span className="font-semibold text-right block uppercase text-[8px] tracking-widest text-muted-foreground">Portal 2B</span>,
       cell: (info) => {
         const val = info.getValue();
         return val ? (
@@ -291,7 +291,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
       },
     }),
     columnHelper.accessor("diff", {
-      header: () => <span className="font-extrabold text-right block uppercase text-[8px] tracking-widest text-muted-foreground">Diff</span>,
+      header: () => <span className="font-semibold text-right block uppercase text-[8px] tracking-widest text-muted-foreground">Diff</span>,
       cell: (info) => {
         const val = info.getValue();
         if (!val || val.total === 0) return <span className="text-success text-[11px] font-mono font-bold block text-right">₹0.00</span>;
@@ -470,7 +470,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
               <TrendingUp className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-[8px] text-muted-foreground font-extrabold uppercase tracking-wider leading-none">Matched ITC</p>
+              <p className="text-[8px] text-muted-foreground font-semibold uppercase tracking-wider leading-none">Matched ITC</p>
               <h4 className="text-xs font-bold text-success mt-1">{formatINR(job.summary?.itcMatched)}</h4>
             </div>
           </div>
@@ -480,7 +480,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
               <AlertTriangle className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-[8px] text-muted-foreground font-extrabold uppercase tracking-wider leading-none">Tax Mismatch</p>
+              <p className="text-[8px] text-muted-foreground font-semibold uppercase tracking-wider leading-none">Tax Mismatch</p>
               <h4 className="text-xs font-bold text-warn mt-1">{job.summary?.amountMismatchCount || 0} rows</h4>
             </div>
           </div>
@@ -490,7 +490,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
               <AlertCircle className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-[8px] text-muted-foreground font-extrabold uppercase tracking-wider leading-none">Books Only</p>
+              <p className="text-[8px] text-muted-foreground font-semibold uppercase tracking-wider leading-none">Books Only</p>
               <h4 className="text-xs font-bold text-alert mt-1">{job.summary?.inBooksNot2bCount || 0} rows</h4>
             </div>
           </div>
@@ -500,7 +500,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
               <ArrowRightLeft className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-[8px] text-muted-foreground font-extrabold uppercase tracking-wider leading-none">RCM / 2B Only</p>
+              <p className="text-[8px] text-muted-foreground font-semibold uppercase tracking-wider leading-none">RCM / 2B Only</p>
               <h4 className="text-xs font-bold text-info mt-1">
                 {job.summary?.rcmCount || 0} RCM · {job.summary?.in2bNotBooksCount || 0} 2B Only
               </h4>
@@ -543,7 +543,7 @@ export default function ReconcileDetailsViewer({ jobId }: ReconcileDetailsViewer
                       setSelectedCategory(c.value);
                       setPage(1);
                     }}
-                    className={`px-2.5 py-1 rounded-sm text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-sm text-[9px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                       selectedCategory === c.value
                         ? "bg-primary text-primary-foreground shadow-sm"
                         : "text-muted-foreground hover:text-foreground hover:bg-accent"

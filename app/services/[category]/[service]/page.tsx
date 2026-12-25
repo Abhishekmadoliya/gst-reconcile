@@ -8,6 +8,7 @@ import {
   getRelatedServices,
   getServiceBySlug,
 } from "@/lib/services";
+import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return ALL_SERVICES.map((service) => ({
@@ -36,13 +37,15 @@ export async function generateMetadata({
       description: service.metaDescription,
       type: "website",
       url,
-      images: ["/og-image.jpg"],
+      siteName: "TaxSolver",
+      locale: "en_IN",
+      images: [buildOgImage(service.title)],
     },
     twitter: {
       card: "summary_large_image",
       title: service.metaTitle,
       description: service.metaDescription,
-      images: ["/og-image.jpg"],
+      images: [DEFAULT_OG_IMAGE_URL],
     },
   };
 }
@@ -69,17 +72,37 @@ export default async function ServiceDetailPage({
     name: service.title,
     description: service.metaDescription,
     serviceType: service.shortTitle,
+    category: category.name,
     areaServed: {
       "@type": "Country",
       name: "India",
+    },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: pageUrl,
+      servicePhone: "+91-9310069214",
+      availableLanguage: ["English", "Hindi"],
     },
     provider: {
       "@type": "Organization",
       name: "TaxSolver",
       url: "https://taxsolver.in",
+      logo: "https://taxsolver.in/logo.png",
       telephone: "+91-9310069214",
-      email: "support@taxsolver.in",
+      email: "contact@taxsolver.in",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Badarpur",
+        addressLocality: "New Delhi",
+        postalCode: "110044",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://twitter.com/taxsolver_in",
+        "https://www.linkedin.com/company/taxsolver",
+      ],
     },
+    termsOfService: "https://taxsolver.in/terms-of-service",
     url: pageUrl,
   };
 

@@ -104,7 +104,7 @@ export default function GSTR2BGuidePage() {
             <BookOpen className="h-3.5 w-3.5" />
             Compliance Mastery Guide
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black font-sans tracking-tight mb-6 leading-tight text-foreground">
+          <h1 className="text-3xl sm:text-5xl font-semibold font-sans tracking-tight mb-6 leading-tight text-foreground">
             What is GSTR-2B Reconciliation? The Complete Guide (2026–27)
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -117,7 +117,7 @@ export default function GSTR2BGuidePage() {
           {/* Section 1 */}
           <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">1</span>
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">1</span>
               Understanding GSTR-2B
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -131,7 +131,7 @@ export default function GSTR2BGuidePage() {
           {/* Section 2 */}
           <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">2</span>
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">2</span>
               Why is GSTR-2B Reconciliation Important?
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -177,7 +177,7 @@ export default function GSTR2BGuidePage() {
             </div>
             <Link
               href="/free-tools/offline-reconciliation"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-bold text-xs rounded-lg shadow hover:bg-primary/90 transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-bold text-xs rounded-lg shadow hover:bg-primary/90 transition-colors shrink-0"
             >
               Try Free 2B Matcher <ArrowRight className="h-4 w-4" />
             </Link>
@@ -186,7 +186,7 @@ export default function GSTR2BGuidePage() {
           {/* Section 3 */}
           <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">3</span>
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">3</span>
               Common GSTR-2B vs Purchase Register Mismatches
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -231,7 +231,7 @@ export default function GSTR2BGuidePage() {
           {/* Section 4 */}
           <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">4</span>
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">4</span>
               The Problem with Manual Excel VLOOKUP Matching
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -247,7 +247,7 @@ export default function GSTR2BGuidePage() {
           {/* Section 5 */}
           <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">5</span>
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">5</span>
               Automating GSTR-2B Reconciliation with TaxSolver
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">

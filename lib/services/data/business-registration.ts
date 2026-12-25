@@ -15,8 +15,10 @@ export const BUSINESS_REGISTRATION_SERVICES: ServiceItem[] = [
       "Start your sole proprietorship in India with guided support for Udyam registration, GST registration, current bank account documents, and compliance setup.",
     keywords: [
       "proprietorship registration",
+      "sole proprietorship registration online",
       "sole proprietorship India",
       "start small business India",
+      "Udyam GST for proprietorship",
       "current account for proprietorship",
     ],
     overview: {
@@ -147,9 +149,11 @@ export const BUSINESS_REGISTRATION_SERVICES: ServiceItem[] = [
       "Register your partnership firm in India with professionally drafted Partnership Deed, stamp duty guidance, firm PAN, and RoF registration assistance.",
     keywords: [
       "partnership firm registration",
+      "partnership firm registration online",
       "partnership deed drafting",
-      "register of firms India",
+      "Registrar of Firms India",
       "firm PAN card",
+      "partnership vs LLP India",
     ],
     overview: {
       heading: "What is Partnership Firm Registration?",
@@ -277,9 +281,11 @@ export const BUSINESS_REGISTRATION_SERVICES: ServiceItem[] = [
       "Register a Limited Liability Partnership (LLP) in India. Complete support for DSC, name reservation, FiLLiP incorporation, PAN/TAN, and Form 3 LLP Agreement.",
     keywords: [
       "LLP registration",
+      "LLP registration online India",
       "Limited Liability Partnership India",
-      "FiLLiP filing",
+      "FiLLiP filing MCA",
       "LLP agreement Form 3",
+      "cost of LLP registration India",
     ],
     overview: {
       heading: "What is LLP Registration?",
@@ -408,8 +414,10 @@ export const BUSINESS_REGISTRATION_SERVICES: ServiceItem[] = [
     keywords: [
       "private limited company registration",
       "Pvt Ltd incorporation India",
-      "SPICe+ filing",
+      "SPICe+ filing MCA",
       "startup company registration",
+      "cost of private limited company registration",
+      "company registration documents India",
     ],
     overview: {
       heading: "What is Private Limited Company Registration?",
@@ -547,12 +555,14 @@ export const BUSINESS_REGISTRATION_SERVICES: ServiceItem[] = [
       "Guidance for drafting Memorandum of Association, rules & regulations, and registering a society under the Societies Registration Act.",
     metaTitle: "Society Registration Services in India | TaxSolver",
     metaDescription:
-      "Register a charitable, educational, cultural, or welfare society in India. Complete assistance with MOA drafting, rules & regulations, and Registrar of Societies filing.",
+      "Register a charitable, educational, or welfare society in India. Complete support for MOA drafting, rules & regulations, and Registrar of Societies filing.",
     keywords: [
       "society registration",
+      "society registration online India",
       "NGO society registration India",
       "Societies Registration Act 1860",
       "MOA drafting for society",
+      "Registrar of Societies documents",
     ],
     overview: {
       heading: "What is Society Registration?",
@@ -678,12 +688,14 @@ export const BUSINESS_REGISTRATION_SERVICES: ServiceItem[] = [
       "Fast online Udyam Registration assistance for micro, small, and medium enterprises in India.",
     metaTitle: "MSME / Udyam Registration Services Online | TaxSolver",
     metaDescription:
-      "Get your official MSME / Udyam Registration certificate online. Unlock priority sector lending, tender benefits, delayed payment protection, and government subsidies.",
+      "Apply for MSME / Udyam registration online to get your official Udyam certificate, priority lending, tender benefits, and delayed payment protection.",
     keywords: [
-      "MSME registration",
+      "MSME registration online",
       "Udyam registration online",
-      "Udyam certificate",
+      "Udyam certificate download",
       "small business MSME India",
+      "MSME registration documents",
+      "Udyam NIC code selection",
     ],
     overview: {
       heading: "What is MSME / Udyam Registration?",

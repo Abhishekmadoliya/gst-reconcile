@@ -68,12 +68,12 @@ export default function ComplianceStatsSection() {
           {stats.map((stat, idx) => (
             <div
               key={idx}
-              className="flex flex-col p-6 border border-border bg-card rounded-xl hover:border-primary/40 transition-all hover:shadow-sm"
+              className="flex flex-col p-6 border border-border bg-card rounded-xl hover:border-primary/40 transition-colors hover:shadow-sm"
             >
               <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center mb-4">
                 {stat.icon}
               </div>
-              <h3 className="text-2xl font-black text-foreground tracking-tight mb-1">
+              <h3 className="text-2xl font-semibold text-foreground tracking-tight mb-1">
                 {stat.value}
               </h3>
               <p className="font-bold text-xs uppercase tracking-wider text-muted-foreground mb-2">

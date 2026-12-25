@@ -86,7 +86,7 @@ export default function SetupChecklist({
       {/* Progress Bar */}
       <div className="w-full bg-muted rounded-full h-1.5 mb-5 overflow-hidden">
         <div
-          className="bg-primary h-1.5 rounded-full transition-all duration-500 ease-out"
+          className="bg-primary h-1.5 rounded-full transition-colors duration-500 ease-out"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
@@ -96,7 +96,7 @@ export default function SetupChecklist({
         {steps.map((step) => (
           <div
             key={step.id}
-            className={`p-3.5 rounded-lg border transition-all ${
+            className={`p-3.5 rounded-lg border transition-colors ${
               step.done
                 ? "bg-success-bg/10 border-success/20 text-foreground"
                 : "bg-background/80 border-border hover:border-primary/40 text-foreground"

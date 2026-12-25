@@ -105,7 +105,7 @@ export default function InvoiceGeneratorPage() {
       <section className="border-t border-border bg-muted/20 py-16 text-left no-print">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           <div>
-            <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight mb-3">
+            <h2 className="text-2xl md:text-3xl font-semibold font-sans tracking-tight mb-3">
               Rule 46 GST Tax Invoice Requirements in India
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">

@@ -106,7 +106,7 @@ export default function ExpressGSTComparePage() {
             <Scale className="h-3.5 w-3.5" />
             ExpressGST Alternative &amp; Benchmark
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black font-sans tracking-tight mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold font-sans tracking-tight mb-6 leading-tight">
             ExpressGST vs TaxSolver
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -115,13 +115,13 @@ export default function ExpressGSTComparePage() {
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <Link
               href="/register"
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2"
             >
               Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/free-tools/offline-reconciliation"
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-card px-6 text-xs font-bold text-foreground hover:bg-muted transition-all"
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-card px-6 text-xs font-bold text-foreground hover:bg-muted transition-colors"
             >
               Try Free Reconciliation Tool
             </Link>
@@ -248,7 +248,7 @@ export default function ExpressGSTComparePage() {
             </p>
             <Link
               href="/register"
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-8 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-8 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2"
             >
               Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />
             </Link>

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getBlogBySlug, getPublishedBlogs, processBlogContentWithToc } from "@/lib/blog";
 import BlogViewTracker from "@/components/blog/BlogViewTracker";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 import {
   Calendar,
   User,
@@ -67,13 +68,15 @@ export async function generateMetadata({
       description,
       type: "article",
       url: canonicalUrl,
+      siteName: "TaxSolver",
+      locale: "en_IN",
       publishedTime: post.publishDate,
       authors: [post.author],
       images: post.ogImage
-        ? [{ url: post.ogImage, alt: post.title }]
+        ? [buildOgImage(post.title, post.ogImage)]
         : post.featuredImage
-          ? [{ url: post.featuredImage, alt: post.title }]
-          : [{ url: "/og-image.jpg", alt: post.title }],
+          ? [buildOgImage(post.title, post.featuredImage)]
+          : [buildOgImage(post.title)],
     },
     twitter: {
       card: "summary_large_image",
@@ -83,7 +86,7 @@ export async function generateMetadata({
         ? [post.ogImage]
         : post.featuredImage
           ? [post.featuredImage]
-          : ["/og-image.jpg"],
+          : [DEFAULT_OG_IMAGE_URL],
     },
   };
 }
@@ -215,11 +218,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Article Header */}
         <header className="max-w-3xl text-left mb-8">
           {post.category && (
-            <span className="inline-block bg-primary/5 border border-primary/20 text-[9px] uppercase tracking-widest font-black px-2.5 py-1 rounded text-primary mb-3">
+            <span className="inline-block bg-primary/5 border border-primary/20 text-[9px] uppercase tracking-widest font-semibold px-2.5 py-1 rounded text-primary mb-3">
               {post.category}
             </span>
           )}
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight leading-tight mb-4 text-foreground">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight leading-tight mb-4 text-foreground">
             {post.title}
           </h1>
 
@@ -258,7 +261,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Mobile Collapsible Table of Contents */}
         {post.tableOfContentsToggle !== false && headings.length > 0 && (
           <details className="lg:hidden mb-8 border border-border/80 bg-card/40 rounded-xl p-4 text-left group">
-            <summary className="text-xs font-black uppercase tracking-wider text-foreground flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <summary className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <span>Table of Contents</span>
               <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
             </summary>
@@ -305,7 +308,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </p>
                   <Link
                     href={post.ctaButtonLink || "/register"}
-                    className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/95 transition-all"
+                    className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/95 transition-colors"
                   >
                     {post.ctaButtonText || "Get Started"}
                     <ArrowUpRight className="h-3.5 w-3.5 ml-1.5" />
@@ -346,7 +349,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             {/* Mobile Free Tools Card */}
             <div className="lg:hidden mt-8 border border-border/80 bg-card/40 rounded-xl p-5 text-left space-y-3">
-              <h2 className="text-xs font-black uppercase tracking-wider text-foreground flex items-center gap-1.5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
                 Free GST Compliance Tools
               </h2>
@@ -403,7 +406,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       key={`faq-${index}`}
                       className="border border-border/80 bg-card/30 rounded-lg p-5 shadow-sm"
                     >
-                      <h3 className="text-xs uppercase font-extrabold text-foreground mb-2 flex gap-1.5">
+                      <h3 className="text-xs uppercase font-semibold text-foreground mb-2 flex gap-1.5">
                         <span>Q:</span>
                         <span>{faq.question}</span>
                       </h3>
@@ -427,7 +430,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <Link
                       key={rel.id}
                       href={`/blog/${rel.slug}`}
-                      className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-all flex flex-col justify-between group"
+                      className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex flex-col justify-between group"
                     >
                       <div>
                         {rel.category && (
@@ -456,7 +459,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <aside className="sticky top-24 space-y-8 hidden lg:block text-left">
             {post.tableOfContentsToggle !== false && headings.length > 0 && (
               <div className="border border-border/80 bg-card/30 rounded-xl p-5 shadow-sm">
-                <h2 className="text-[10px] font-black uppercase tracking-wider text-foreground border-b border-border/40 pb-2 mb-4">
+                <h2 className="text-[10px] font-semibold uppercase tracking-wider text-foreground border-b border-border/40 pb-2 mb-4">
                   Table of Contents
                 </h2>
                 <nav aria-label="Table of Contents" className="space-y-2">
@@ -464,7 +467,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <a
                       key={heading.id}
                       href={`#${heading.id}`}
-                      className="block text-[11px] text-muted-foreground hover:text-primary leading-normal hover:translate-x-0.5 transition-all"
+                      className="block text-[11px] text-muted-foreground hover:text-primary leading-normal hover:translate-x-0.5 transition-colors"
                     >
                       {heading.text}
                     </a>
@@ -475,7 +478,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             {post.socialShareToggle !== false && (
               <div className="border border-border/80 bg-card/30 rounded-xl p-5 shadow-sm">
-                <h2 className="text-[10px] font-black uppercase tracking-wider text-foreground border-b border-border/40 pb-2 mb-4 flex items-center gap-1.5">
+                <h2 className="text-[10px] font-semibold uppercase tracking-wider text-foreground border-b border-border/40 pb-2 mb-4 flex items-center gap-1.5">
                   <Share2 className="h-3.5 w-3.5" />
                   Share This Article
                 </h2>
@@ -535,7 +538,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="border border-border/80 bg-card/40 rounded-xl p-5 shadow-sm space-y-4">
               <div className="flex items-center gap-1.5 border-b border-border/40 pb-2">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <h2 className="text-[10px] font-black uppercase tracking-wider text-foreground">
+                <h2 className="text-[10px] font-semibold uppercase tracking-wider text-foreground">
                   Free GST Compliance Tools
                 </h2>
               </div>
@@ -605,7 +608,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div className="pt-2 border-t border-border/40">
                 <Link
                   href="/register"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold transition-all shadow-xs"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold transition-colors shadow-xs"
                 >
                   <span>Start 14-Day Free Trial</span>
                   <ArrowUpRight className="h-3 w-3" />

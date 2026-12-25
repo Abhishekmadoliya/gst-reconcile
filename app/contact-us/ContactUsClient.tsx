@@ -15,7 +15,7 @@ import {
   AlertCircle,
   RefreshCw,
   ShieldCheck,
-  Bookmark
+  Bookmark,
 } from "lucide-react";
 
 export default function ContactUsClient() {
@@ -70,7 +70,9 @@ export default function ContactUsClient() {
       setMessage("");
     } catch (err: any) {
       console.error("Error submitting contact form to Firestore:", err);
-      setError("Failed to deliver your message. Please check your internet connection and try again.");
+      setError(
+        "Failed to deliver your message. Please check your internet connection and try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -84,7 +86,6 @@ export default function ContactUsClient() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-[1fr_500px] gap-12 items-start">
-
           {/* Left Column: Direct Info & Support */}
           <div className="text-left space-y-8 lg:pr-8">
             <div>
@@ -92,12 +93,14 @@ export default function ContactUsClient() {
                 <Bookmark className="h-3 w-3" />
                 Contact Support & Sales
               </div>
-              <h1 className="text-4xl md:text-5xl font-black font-sans tracking-tight leading-tight text-foreground">
+              <h1 className="text-4xl md:text-5xl font-semibold font-sans tracking-tight leading-tight text-foreground">
                 Let&apos;s build a compliant future together
               </h1>
               <p className="text-sm md:text-base text-muted-foreground mt-4 leading-relaxed max-w-xl">
-                Have questions about automated GSTR-2B reconciliation, custom GSP APIs, CA firm packages,
-                or preventing Input Tax Credit (ITC) leakage? Speak to our team of product and compliance specialists.
+                Have questions about automated GSTR-2B reconciliation, custom
+                GSP APIs, CA firm packages, or preventing Input Tax Credit (ITC)
+                leakage? Speak to our team of product and compliance
+                specialists.
               </p>
             </div>
 
@@ -108,11 +111,18 @@ export default function ContactUsClient() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">General & Technical Support</h2>
-                  <a href="mailto:support@taxsolver.in" className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block">
-                    support@taxsolver.in
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    General & Technical Support
+                  </h2>
+                  <a
+                    href="mailto:contact@taxsolver.in"
+                    className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block"
+                  >
+                    contact@taxsolver.in
                   </a>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">Direct line to product engineering & compliance team.</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    Direct line to product engineering & compliance team.
+                  </p>
                 </div>
               </div>
 
@@ -121,11 +131,18 @@ export default function ContactUsClient() {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">CA & Enterprise Helpline</h2>
-                  <a href="tel:+919310069214" className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block font-mono">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    CA & Enterprise Helpline
+                  </h2>
+                  <a
+                    href="tel:+919310069214"
+                    className="text-sm font-semibold mt-1 text-foreground hover:text-primary transition-colors block font-mono"
+                  >
                     +91 93100 69214
                   </a>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">Mon–Sat, 9:00 AM to 7:00 PM IST (WhatsApp enabled).</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    Mon–Sat, 9:00 AM to 7:00 PM IST (WhatsApp enabled).
+                  </p>
                 </div>
               </div>
 
@@ -134,9 +151,15 @@ export default function ContactUsClient() {
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Headquarters</h2>
-                  <p className="text-sm font-semibold mt-1">Badarpur, New Delhi, 110044</p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">New Delhi National Capital Region, India.</p>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Headquarters
+                  </h2>
+                  <p className="text-sm font-semibold mt-1">
+                    Badarpur, New Delhi, 110044
+                  </p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    New Delhi National Capital Region, India.
+                  </p>
                 </div>
               </div>
             </div>
@@ -146,9 +169,13 @@ export default function ContactUsClient() {
               <div className="flex items-start gap-3 p-4 rounded-xl border border-success/15 bg-success-bg/10">
                 <ShieldCheck className="h-5 w-5 text-success shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-xs font-bold text-foreground">Data Security &amp; Encryption</h3>
+                  <h3 className="text-xs font-bold text-foreground">
+                    Data Security &amp; Encryption
+                  </h3>
                   <p className="text-[11px] text-muted-foreground leading-normal mt-1">
-                    Traffic is protected over HTTPS/TLS with AES-256 encryption at rest for workspace tokens, while free offline-mode reconciliation files are discarded without database storage.
+                    Traffic is protected over HTTPS/TLS with AES-256 encryption
+                    at rest for workspace tokens, while free offline-mode
+                    reconciliation files are discarded without database storage.
                   </p>
                 </div>
               </div>
@@ -162,9 +189,12 @@ export default function ContactUsClient() {
                 <div className="h-12 w-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mb-4">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h2 className="text-lg font-bold text-foreground">Message Sent Successfully!</h2>
+                <h2 className="text-lg font-bold text-foreground">
+                  Message Sent Successfully!
+                </h2>
                 <p className="text-xs text-muted-foreground mt-2 leading-relaxed max-w-xs mx-auto">
-                  Thank you for reaching out. Our product support team will review your query and follow up shortly.
+                  Thank you for reaching out. Our product support team will
+                  review your query and follow up shortly.
                 </p>
                 <button
                   onClick={() => setIsSuccess(false)}
@@ -176,8 +206,12 @@ export default function ContactUsClient() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <h2 className="text-lg font-bold text-foreground">Write to Us</h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">Please provide your details below and we will follow up.</p>
+                  <h2 className="text-lg font-bold text-foreground">
+                    Write to Us
+                  </h2>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Please provide your details below and we will follow up.
+                  </p>
                 </div>
 
                 {error && (
@@ -274,9 +308,15 @@ export default function ContactUsClient() {
                     className="w-full px-3 py-2 border border-border bg-background text-sm rounded-md focus:outline-none focus:ring-1 focus:ring-primary text-foreground disabled:opacity-50"
                   >
                     <option value="General Inquiry">General Inquiry</option>
-                    <option value="CA Firm / Enterprise Licensing">CA Firm / Enterprise Licensing</option>
-                    <option value="GSP API Integration Support">GSP API Integration Support</option>
-                    <option value="Technical Bug / Issue Reporting">Technical Bug / Issue Reporting</option>
+                    <option value="CA Firm / Enterprise Licensing">
+                      CA Firm / Enterprise Licensing
+                    </option>
+                    <option value="GSP API Integration Support">
+                      GSP API Integration Support
+                    </option>
+                    <option value="Technical Bug / Issue Reporting">
+                      Technical Bug / Issue Reporting
+                    </option>
                   </select>
                 </div>
 
@@ -320,7 +360,6 @@ export default function ContactUsClient() {
               </form>
             )}
           </div>
-
         </div>
       </div>
     </section>

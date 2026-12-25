@@ -14,7 +14,7 @@ const faqs: FAQItem[] = [
   {
     question: "How to reconcile GSTR-2B with purchase register?",
     answer:
-      "To reconcile GSTR-2B with your purchase register, you need to match each invoice's GSTIN, invoice number, date, and tax amounts. TaxSolver automates this by directly fetching GSTR-2B from the GST portal and comparing it against your ERP data (like Tally or Zoho) using advanced matching algorithms, eliminating manual VLOOKUPs.",
+      "To reconcile GSTR-2B with your purchase register, you need to match each invoice's GSTIN, invoice number, date, and tax amounts. TaxSolver automates this by directly fetching GSTR-2B from the GST portal and comparing it against your ERP data (like Tally or Zoho) using structured matching rules, eliminating manual VLOOKUPs.",
   },
   {
     question: "What happens if ITC in 3B exceeds 2B?",
@@ -22,52 +22,49 @@ const faqs: FAQItem[] = [
       "If the Input Tax Credit claimed in GSTR-3B exceeds the eligible ITC available in GSTR-2B by more than the allowed margin, the GST portal will automatically issue a DRC-01C notice. You must reply within 7 days and either explain the difference or pay the excess ITC along with Section 50 interest.",
   },
   {
-    question:
-      "How does the connection to the GST portal work, and is it secure?",
+    question: "How does the connection to the GST portal work, and is it secure?",
     answer:
       "We integrate through government-certified GST Suvidha Providers (GSPs) including Sandbox.co.in. The connection uses standard two-factor OTP authentication. Access tokens generated from the OTP handshake are AES-256-GCM encrypted and automatically expire in compliance with GSTN security mandates.",
   },
   {
-    question:
-      "Which accounting ERP formats are supported for the Purchase Register upload?",
+    question: "Which accounting ERP formats are supported for the Purchase Register upload?",
     answer:
-      "Our parser handles Excel (.xlsx, .xls) and CSV files. It automatically maps over 30 common accounting column header configurations (including standard exports from Tally Prime, Zoho Books, Busy, SAP, and QuickBooks).",
+      "Our parser handles Excel (.xlsx, .xls) and CSV files. It automatically maps over 30 common accounting column header configurations, including standard exports from Tally Prime, Zoho Books, Busy, SAP, and QuickBooks.",
   },
   {
     question: "What is the accuracy rate of the matching algorithm?",
     answer:
-      "Our primary reconciliation matching is 100% deterministic (GSTIN + Invoice Number + Financial Period). For records with typos, the engine drops back to a configured fuzzy string matching algorithm on the vendor's trade name. Fuzzy matches are highlighted for human approval.",
+      "Primary reconciliation matching is deterministic (GSTIN + Invoice Number + Financial Period). For records with typos or delimiter variations, the engine falls back to fuzzy string matching on normalized keys and highlights those matches for human review.",
   },
   {
-    question:
-      "How does the system handle invoices filed by suppliers in subsequent months?",
+    question: "How does the system handle invoices filed by suppliers in subsequent months?",
     answer:
-      "The reconciliation worker automatically queries historical GSTR-2B data. If a supplier files an invoice late, the system flags it as 'Matched (Cross-Period)' and suggests appropriate adjustments to prevent double-claiming.",
+      "The reconciliation worker queries historical GSTR-2B data. If a supplier files an invoice late, the system flags it as Matched (Cross-Period) and suggests adjustments to prevent double-claiming.",
   },
   {
     question: "How does the GSTR-3B Table 4 pre-fill work?",
     answer:
-      "After you approve the reconciliation job, the system compiles the final compliance figures into the exact schema required for GSTR-3B Table 4 (Eligible ITC, Ineligible ITC, ITC Reversals). You can review the totals and upload the finalized draft to the GST portal in one click.",
+      "After you approve a reconciliation job, the system compiles figures into the structure required for GSTR-3B Table 4 (Eligible ITC, Ineligible ITC, ITC Reversals) so you can review totals before filing.",
   },
   {
     question: "Can TaxSolver handle more than 10,000 invoices at once?",
     answer:
-      "Yes. TaxSolver is built on a high-performance backend that can process and match over 100,000 invoices in under 3 minutes without crashing your browser.",
+      "Yes. TaxSolver processes large purchase registers in the background, handling 100,000+ invoice rows without slowing down your browser.",
   },
   {
-    question: "How do I follow up with suppliers who haven't filed?",
+    question: "How do I follow up with suppliers who have not filed?",
     answer:
-      "TaxSolver includes an automated follow-up module. With one click, it groups all missing invoices by supplier and drafts personalized WhatsApp messages or emails for you to send, reminding them to file their returns.",
+      "TaxSolver includes a follow-up module that groups missing invoices by supplier GSTIN and drafts WhatsApp messages or emails reminding vendors to file their returns.",
   },
   {
-    question: "Is there a free trial available?",
+    question: "Is there a pay-as-you-use option?",
     answer:
-      "Yes, we offer a 14-day free trial for CA firms and businesses to test the platform with their real data and experience the time savings firsthand.",
+      "Yes. You can purchase prepaid reconciliation credits (1 credit = ₹1) and pay only when you run a reconciliation, with no monthly subscription lock-in.",
   },
   {
     question: "Do I need to install any software on my computer?",
     answer:
-      "No, TaxSolver is a 100% cloud-based SaaS platform. You can access it from any web browser on Windows, Mac, or Linux without installing any desktop software.",
+      "No. TaxSolver is a cloud-based web platform accessible from any modern browser on Windows, macOS, Linux, tablet, or mobile.",
   },
 ];
 
@@ -88,40 +85,38 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-16 border-b border-border bg-background transition-colors duration-200"
+      className="py-16 lg:py-20 border-b border-border bg-surface-subtle transition-colors duration-150"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          {/* <span className="text-[11px] font-semibold text-primary/80 uppercase tracking-widest bg-secondary px-2.5 py-1 rounded">
-            Compliance Help
-          </span> */}
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-3 tracking-tight">
-            Frequently Asked Technical & Compliance Questions
+        <div className="mb-10">
+          <p className="text-xs font-mono text-muted-foreground mb-2">
+            Compliance reference
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-[-0.02em]">
+            Frequently asked technical questions
           </h2>
-          <p className="text-sm text-muted-foreground mt-2">
-            Have questions about GSP integrations, security, or matching rules?
-            Read our detailed responses.
+          <p className="text-sm sm:text-base text-text-secondary mt-3 leading-relaxed">
+            Answers about GSP integrations, data security, matching rules, and
+            billing.
           </p>
         </div>
 
-        {/* FAQs list */}
-        <div className="space-y-6">
-          {faqs.map((faq, index) => (
+        <div className="grid grid-cols-1 gap-3">
+          {faqs.map((faq) => (
             <div
-              key={index}
-              className="p-5 border border-border bg-card rounded-lg flex gap-4 transition-all hover:border-muted-foreground/20"
+              key={faq.question}
+              className="p-5 sm:p-6 border border-border bg-card rounded-xl flex gap-4 hover:border-border-strong transition-colors duration-150"
             >
-              <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5 stroke-[1.5]" />
-              <div className="space-y-2 text-left">
-                <h3 className="text-xs sm:text-sm font-bold text-foreground leading-snug">
+              <HelpCircle className="h-4 w-4 text-muted-foreground shrink-0 mt-1 stroke-[1.5]" />
+              <div className="space-y-1.5">
+                <h3 className="text-sm sm:text-[15px] font-medium text-foreground leading-snug">
                   {faq.question}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-text-secondary leading-relaxed">
                   {faq.answer}
                 </p>
               </div>

@@ -253,7 +253,7 @@ export default function CalenderClient() {
         ].map(({ label, value, color }) => (
           <div key={label} className="border border-border bg-card rounded-lg p-3">
             <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block mb-1">{label}</span>
-            <span className={cn("text-2xl font-black", color)}>{value}</span>
+            <span className={cn("text-2xl font-semibold", color)}>{value}</span>
           </div>
         ))}
       </div>

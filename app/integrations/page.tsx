@@ -79,7 +79,7 @@ export default function IntegrationsHubPage() {
             <span className="text-foreground">Integrations</span>
           </nav>
 
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             ERP &amp; Accounting Integrations
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -92,7 +92,7 @@ export default function IntegrationsHubPage() {
             <Link
               key={item.href}
               href={item.href}
-              className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-all flex flex-col justify-between text-left"
+              className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-colors flex flex-col justify-between text-left"
             >
               <div>
                 <div className="h-11 w-11 rounded-lg bg-muted border border-border/60 flex items-center justify-center mb-4">

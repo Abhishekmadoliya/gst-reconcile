@@ -121,7 +121,7 @@ export default function GstDueDateCalendarPage() {
             <Calendar className="h-3.5 w-3.5" />
             FY 2026–27 Compliance Calendar
           </div>
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             GST Due Date Calendar (FY 2026–27)
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -137,7 +137,7 @@ export default function GstDueDateCalendarPage() {
         <section className="border-t border-border bg-muted/20 py-16 text-left">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div>
-              <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight mb-3">
+              <h2 className="text-2xl md:text-3xl font-semibold font-sans tracking-tight mb-3">
                 Standard Statutory GST Return Schedule in India
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">

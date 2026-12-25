@@ -15,8 +15,10 @@ export const LICENCES_SERVICES: ServiceItem[] = [
       "Protect your brand in India with trademark registration services. Comprehensive public search, Nice class selection, Form TM-A filing, and objection support.",
     keywords: [
       "trademark registration India",
+      "trademark registration online",
       "brand name registration",
-      "TM-A filing",
+      "Form TM-A filing",
+      "Nice class trademark search",
       "logo trademark registration",
     ],
     overview: {
@@ -149,7 +151,9 @@ export const LICENCES_SERVICES: ServiceItem[] = [
       "FSSAI licence",
       "FSSAI registration online",
       "FoSCoS food licence",
+      "FSSAI Basic State Central licence",
       "cloud kitchen FSSAI",
+      "FSSAI documents required",
     ],
     overview: {
       heading: "What is FSSAI Licence / Registration?",
@@ -281,8 +285,10 @@ export const LICENCES_SERVICES: ServiceItem[] = [
     keywords: [
       "PAN card services",
       "apply PAN card online",
-      "entity PAN card",
-      "PAN correction service",
+      "entity PAN card company LLP",
+      "PAN correction service Protean",
+      "UTIITSL PAN application",
+      "Form 49A PAN documents",
     ],
     overview: {
       heading: "What is a PAN Card?",
@@ -407,7 +413,9 @@ export const LICENCES_SERVICES: ServiceItem[] = [
       "TAN registration",
       "apply for TAN online",
       "Form 49B filing",
-      "TAN number for TDS",
+      "TAN number for TDS TCS",
+      "Protean NSDL TAN application",
+      "TAN documents required India",
     ],
     overview: {
       heading: "What is TAN Registration?",
@@ -524,7 +532,9 @@ export const LICENCES_SERVICES: ServiceItem[] = [
       "IEC registration",
       "Import Export Code DGFT",
       "apply IEC online",
-      "IEC annual update",
+      "IEC annual update April June",
+      "DGFT IEC documents required",
+      "export import code India",
     ],
     overview: {
       heading: "What is IEC Registration?",
@@ -649,7 +659,9 @@ export const LICENCES_SERVICES: ServiceItem[] = [
       "Class 3 DSC online",
       "digital signature certificate India",
       "DSC for GST and MCA",
-      "DSC USB token",
+      "DSC USB token validity",
+      "e-tender Class 3 DSC",
+      "DGFT DSC signing encryption",
     ],
     overview: {
       heading: "What is a Digital Signature Certificate (DSC)?",

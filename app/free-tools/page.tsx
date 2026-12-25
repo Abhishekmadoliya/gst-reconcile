@@ -105,7 +105,7 @@ export default function FreeToolsHubPage() {
             <span className="text-foreground">Free Tools</span>
           </nav>
 
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             Free GST Compliance Tools for Indian CAs
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -118,7 +118,7 @@ export default function FreeToolsHubPage() {
             <Link
               key={tool.href}
               href={tool.href}
-              className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-all flex flex-col justify-between text-left"
+              className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-colors flex flex-col justify-between text-left"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

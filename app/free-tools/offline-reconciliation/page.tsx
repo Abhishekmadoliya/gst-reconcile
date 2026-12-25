@@ -113,7 +113,7 @@ export default function OfflineReconciliationPage() {
             </span>
             Stateless Encrypted Processing • Zero Ledger Database Storage
           </div>
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             Free Offline GSTR-2B Reconciliation Tool
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -143,7 +143,7 @@ export default function OfflineReconciliationPage() {
         {/* SEO ARTICLE SECTION */}
         <section className="border-t border-border bg-muted/20 py-16 print:hidden">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight mb-6">
+            <h2 className="text-2xl md:text-3xl font-semibold font-sans tracking-tight mb-6">
               Why CAs and Corporate Tax Teams Reconcile Without Portal OTPs
             </h2>
 
@@ -253,7 +253,7 @@ export default function OfflineReconciliationPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <Link
                     href="/drc-01c-notice"
-                    className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 hover:bg-muted/40 transition-all group"
+                    className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 hover:bg-muted/40 transition-colors group"
                   >
                     <p className="text-xs font-bold text-foreground group-hover:text-primary">DRC-01C Notice Guide &rarr;</p>
                     <p className="text-[11px] text-muted-foreground mt-1">Rule 88D 7-day reply procedure &amp; DRC-03</p>
@@ -261,7 +261,7 @@ export default function OfflineReconciliationPage() {
 
                   <Link
                     href="/free-tools/itc-calculator"
-                    className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 hover:bg-muted/40 transition-all group"
+                    className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 hover:bg-muted/40 transition-colors group"
                   >
                     <p className="text-xs font-bold text-foreground group-hover:text-primary">ITC Interest Calculator &rarr;</p>
                     <p className="text-[11px] text-muted-foreground mt-1">Section 50(3) 18% p.a. exposure matrix</p>
@@ -269,7 +269,7 @@ export default function OfflineReconciliationPage() {
 
                   <Link
                     href="/pricing"
-                    className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 hover:bg-muted/40 transition-all group"
+                    className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 hover:bg-muted/40 transition-colors group"
                   >
                     <p className="text-xs font-bold text-foreground group-hover:text-primary">Automated GSP Cloud &rarr;</p>
                     <p className="text-[11px] text-muted-foreground mt-1">14-day free trial on Practitioner tier</p>

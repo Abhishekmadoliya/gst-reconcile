@@ -524,7 +524,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {queueMode === "single" ? (
                 <div className="space-y-1">
-                  <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                  <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
                     Active Client (Scope)
                   </label>
                   <div className="h-9 px-3 border border-border bg-muted/30 text-[11px] rounded-sm flex items-center font-bold text-foreground truncate">
@@ -533,7 +533,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                  <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
                     Batch Mode Scope
                   </label>
                   <div className="h-9 px-3 border border-border bg-muted/30 text-[11px] rounded-sm flex items-center font-bold text-foreground">
@@ -544,7 +544,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
 
               {/* Filing period selectors */}
               <div className="space-y-1">
-                <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Audit Filing Period
                 </label>
                 <div className="flex gap-2">
@@ -580,7 +580,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
             {/* ERP Source Preset Selector */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+                <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
                   <Sliders className="h-3 w-3 text-primary" /> ERP Source Preset
                 </label>
                 <span className="text-[9px] text-muted-foreground font-mono">
@@ -595,9 +595,9 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                       key={p.id}
                       type="button"
                       onClick={() => setSelectedErpPreset(p.id)}
-                      className={`px-2 py-1.5 text-[9px] font-bold uppercase rounded-xs border transition-all truncate text-center cursor-pointer ${
+                      className={`px-2 py-1.5 text-[9px] font-bold uppercase rounded-xs border transition-colors truncate text-center cursor-pointer ${
                         isSelected
-                          ? "border-primary bg-primary/10 text-primary font-extrabold shadow-2xs"
+                          ? "border-primary bg-primary/10 text-primary font-semibold shadow-2xs"
                           : "border-border bg-card text-muted-foreground hover:border-foreground/30"
                       }`}
                       title={p.description}
@@ -714,7 +714,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
             {/* Single Upload vs Batch Upload */}
             {queueMode === "single" ? (
               <div className="space-y-1">
-                <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Purchase Register Ledger Ingestion
                 </label>
 
@@ -723,7 +723,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className="border border-dashed border-border hover:border-primary/50 rounded-sm p-6 text-center bg-muted/20 hover:bg-muted/30 cursor-pointer transition-all"
+                    className="border border-dashed border-border hover:border-primary/50 rounded-sm p-6 text-center bg-muted/20 hover:bg-muted/30 cursor-pointer transition-colors"
                   >
                     <Upload className="h-6 w-6 text-muted-foreground/60 mx-auto mb-2" />
                     <p className="text-[10px] font-bold text-foreground">
@@ -764,7 +764,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                 {/* Optional GSTR-2B Upload (or Cached Period indicator) */}
                 <div className="pt-2 border-t border-border/60">
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                    <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
                       GSTR-2B Source (Optional Upload if GSP OTP Not Connected)
                     </label>
                     {currentCachedPeriod ? (
@@ -781,7 +781,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                   {!gstr2bFile ? (
                     <div
                       onClick={() => gstr2bInputRef.current?.click()}
-                      className="border border-dashed border-border hover:border-primary/40 rounded-sm p-3 text-center bg-muted/10 hover:bg-muted/25 cursor-pointer transition-all flex items-center justify-center gap-2"
+                      className="border border-dashed border-border hover:border-primary/40 rounded-sm p-3 text-center bg-muted/10 hover:bg-muted/25 cursor-pointer transition-colors flex items-center justify-center gap-2"
                     >
                       <FileSpreadsheet className="h-4 w-4 text-muted-foreground" />
                       <span className="text-[10px] font-semibold text-foreground">
@@ -817,7 +817,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
             ) : (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[8px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                  <label className="text-[8px] font-semibold uppercase tracking-widest text-muted-foreground">
                     Pair Client GSTINs with Purchase Registers (Max 25)
                   </label>
                   <button
@@ -902,7 +902,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                   ? !activeGstinId || !selectedFile || !!(activePollJob && activePollJob.status !== "done" && activePollJob.status !== "failed")
                   : batchEntries.filter((b) => b.gstinId && b.file).length === 0)
               }
-              className="w-full flex items-center justify-center gap-1.5 h-9 bg-primary hover:bg-primary/95 text-primary-foreground text-[10px] font-extrabold uppercase tracking-wider rounded-sm shadow-md transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-1.5 h-9 bg-primary hover:bg-primary/95 text-primary-foreground text-[10px] font-semibold uppercase tracking-wider rounded-sm shadow-md transition-colors cursor-pointer disabled:opacity-50"
             >
               {isUploading ? (
                 <>
@@ -969,7 +969,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
           <div className="p-4 bg-card border border-border rounded-sm text-left space-y-3 animate-in fade-in duration-200">
             <div className="flex justify-between items-start gap-4">
               <div>
-                <span className="text-[8px] uppercase tracking-widest font-extrabold text-muted-foreground leading-none">
+                <span className="text-[8px] uppercase tracking-widest font-semibold text-muted-foreground leading-none">
                   Active Audit Session
                 </span>
                 <h4 className="text-[10px] font-bold text-foreground font-mono mt-1">
@@ -979,7 +979,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                   Client: {activePollJob.gstin} | Period: {formatPeriod(activePollJob.period)}
                 </p>
               </div>
-              <span className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[8px] font-extrabold uppercase tracking-wider border ${
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[8px] font-semibold uppercase tracking-wider border ${
                 activePollJob.status === "done"
                   ? "bg-compliance-success-bg text-compliance-success border-success/15"
                   : activePollJob.status === "failed"
@@ -1009,7 +1009,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                 <div className="p-2.5 bg-compliance-success-bg border border-success/15 rounded-sm text-[10px] text-success flex items-start gap-1.5 leading-normal">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-success mt-0.5" />
                   <div>
-                    <h4 className="font-extrabold uppercase tracking-wide">Audit complete</h4>
+                    <h4 className="font-semibold uppercase tracking-wide">Audit complete</h4>
                     <p className="text-[9px] text-success/90 mt-0.5">
                       Matched GSTR-2B against books.
                       {activePollJob.summary?.rolloverResolvedCount
@@ -1057,7 +1057,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
               <div className="p-2.5 bg-compliance-alert-bg border border-alert/20 rounded-sm text-[10px] text-alert flex items-start gap-1.5">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-extrabold uppercase">Worker process failed</h4>
+                  <h4 className="font-semibold uppercase">Worker process failed</h4>
                   <p className="text-[9px] text-alert/90 mt-0.5 leading-normal">
                     {activePollJob.error || "An unexpected parser error occurred."}
                   </p>
@@ -1074,7 +1074,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
           <div className="flex flex-col flex-1">
             <div className="flex items-center gap-1.5 pb-2 border-b border-border mb-3">
               <History className="h-3.5 w-3.5 text-muted-foreground" />
-              <h3 className="text-[9px] font-extrabold uppercase tracking-wider text-muted-foreground">
+              <h3 className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Client Runs history
               </h3>
             </div>
@@ -1100,7 +1100,7 @@ export default function ReconcileQueueTab({ setSelectedJobId, selectedGstinId }:
                         router.push(`/dashboard/reconcile/${job.id}`);
                       }
                     }}
-                    className={`p-2 rounded-sm border text-left transition-all select-none ${
+                    className={`p-2 rounded-sm border text-left transition-colors select-none ${
                       job.status === "done"
                         ? "border-border hover:border-primary bg-muted/10 hover:bg-muted/30 cursor-pointer"
                         : "border-border/60 bg-muted/5"

@@ -22,6 +22,7 @@ import {
   Check,
 } from "lucide-react";
 import { ERP_PRESETS, getErpPresetById, type ErpPreset } from "@/lib/erp-presets";
+import PrivacyControlsTab from "@/components/dashboard/PrivacyControlsTab";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -81,7 +82,7 @@ function Toast({
 /* ------------------------------------------------------------------ */
 
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState<"firm" | "team" | "tolerances" | "erp">("firm");
+  const [activeTab, setActiveTab] = useState<"firm" | "team" | "tolerances" | "erp" | "privacy">("firm");
   const [presetsSaved, setPresetsSaved] = useState(false);
 
   return (
@@ -108,6 +109,7 @@ export default function SettingsPage() {
               { key: "team", label: "Team Members", icon: Users },
               { key: "tolerances", label: "Matching & Tolerances", icon: Sparkles },
               { key: "erp", label: "ERP Preset Mappings", icon: Sliders },
+              { key: "privacy", label: "Privacy & DPDP", icon: ShieldCheck },
             ] as const
           ).map(({ key, label, icon: Icon }) => (
             <button
@@ -136,6 +138,7 @@ export default function SettingsPage() {
               setPresetsSaved={setPresetsSaved}
             />
           )}
+          {activeTab === "privacy" && <PrivacyControlsTab />}
         </div>
       </div>
     </div>
@@ -689,7 +692,7 @@ function ErpPresetsTab({
                 type="button"
                 key={preset.id}
                 onClick={() => handleSelectPreset(preset.id)}
-                className={`p-3 text-left border rounded-sm transition-all cursor-pointer relative ${
+                className={`p-3 text-left border rounded-sm transition-colors cursor-pointer relative ${
                   isSelected
                     ? "border-primary bg-primary/5 shadow-xs"
                     : "border-border bg-card hover:bg-muted/30"

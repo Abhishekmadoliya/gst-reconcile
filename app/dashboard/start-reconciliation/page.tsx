@@ -381,7 +381,7 @@ export default function OfflineReconciliationClient() {
                                         <div className="mt-4 flex flex-wrap items-center gap-3">
                                             <button
                                                 onClick={() => setShowMappingModal(true)}
-                                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition-all cursor-pointer hover:scale-[1.02]"
+                                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-bold shadow-md shadow-primary/20 hover:bg-primary/90 transition-colors cursor-pointer hover:scale-[1.02]"
                                             >
                                                 <Sliders className="h-3.5 w-3.5" />
                                                 Fix Format & Map Columns
@@ -492,7 +492,7 @@ export default function OfflineReconciliationClient() {
                             <button
                                 onClick={() => handleReconcile()}
                                 disabled={!purchaseFile || !gstr2bFile}
-                                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:bg-primary/95 disabled:opacity-50 disabled:shadow-none hover:translate-y-[-1px] transition-all cursor-pointer animate-pulse"
+                                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:bg-primary/95 disabled:opacity-50 disabled:shadow-none hover:translate-y-[-1px] transition-colors cursor-pointer animate-pulse"
                             >
                                 <ArrowRightLeft className="h-4 w-4" />
                                 Start Free Auto-Reconciliation
@@ -551,14 +551,14 @@ export default function OfflineReconciliationClient() {
                             <button
                                 onClick={handleExportExcel}
                                 disabled={isExportingExcel}
-                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-emerald-500/20 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 text-xs font-semibold rounded-lg transition-all disabled:opacity-50 cursor-pointer"
+                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-emerald-500/20 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 text-xs font-semibold rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
                             >
                                 <FileDown className="h-3.5 w-3.5" />
                                 {isExportingExcel ? "Generating Excel..." : "Excel Report"}
                             </button>
                             <button
                                 onClick={() => window.print()}
-                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary text-xs font-semibold rounded-lg transition-all cursor-pointer"
+                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                             >
                                 <FileText className="h-3.5 w-3.5" />
                                 PDF Summary
@@ -607,7 +607,7 @@ export default function OfflineReconciliationClient() {
                             <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block mb-1">
                                 Books Purchase Invoices
                             </span>
-                            <span className="text-2xl font-black">{totalPurchaseInvoices}</span>
+                            <span className="text-2xl font-semibold">{totalPurchaseInvoices}</span>
                             <div className="flex items-center gap-1 mt-2 text-[10px] text-muted-foreground">
                                 <Info className="h-3 w-3" />
                                 <span>Found in Books Ledger</span>
@@ -619,7 +619,7 @@ export default function OfflineReconciliationClient() {
                             <span className="text-[10px] uppercase font-bold text-emerald-500 tracking-wider block mb-1">
                                 Fully Matched Invoices
                             </span>
-                            <span className="text-2xl font-black text-emerald-500">
+                            <span className="text-2xl font-semibold text-emerald-500">
                                 {reconData.summary.matchedCount}
                             </span>
                             <div className="flex items-center gap-1 mt-2 text-[10px] text-emerald-500/80">
@@ -662,7 +662,7 @@ export default function OfflineReconciliationClient() {
                         {/* All */}
                         <button
                             onClick={() => { setFilterCategory(""); setCurrentPage(1); }}
-                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === ""
+                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === ""
                                     ? "border-primary bg-primary/10 text-primary"
                                     : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                 }`}
@@ -673,7 +673,7 @@ export default function OfflineReconciliationClient() {
                         {/* Matched */}
                         <button
                             onClick={() => { setFilterCategory("MATCHED"); setCurrentPage(1); }}
-                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === "MATCHED"
+                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === "MATCHED"
                                     ? "border-emerald-500 bg-emerald-500/10 text-emerald-500"
                                     : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                 }`}
@@ -685,7 +685,7 @@ export default function OfflineReconciliationClient() {
                         {(reconData.summary.headMismatchCount || 0) > 0 && (
                             <button
                                 onClick={() => { setFilterCategory("HEAD_MISMATCH"); setCurrentPage(1); }}
-                                className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === "HEAD_MISMATCH"
+                                className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === "HEAD_MISMATCH"
                                         ? "border-indigo-500 bg-indigo-500/10 text-indigo-500"
                                         : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                     }`}
@@ -698,7 +698,7 @@ export default function OfflineReconciliationClient() {
                         {(reconData.summary.ineligibleItcCount || 0) > 0 && (
                             <button
                                 onClick={() => { setFilterCategory("INELIGIBLE"); setCurrentPage(1); }}
-                                className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === "INELIGIBLE"
+                                className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === "INELIGIBLE"
                                         ? "border-rose-500 bg-rose-500/10 text-rose-500"
                                         : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                     }`}
@@ -710,7 +710,7 @@ export default function OfflineReconciliationClient() {
                         {/* Amount Mismatch */}
                         <button
                             onClick={() => { setFilterCategory("AMOUNT_MISMATCH"); setCurrentPage(1); }}
-                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === "AMOUNT_MISMATCH"
+                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === "AMOUNT_MISMATCH"
                                     ? "border-amber-500 bg-amber-500/10 text-amber-500"
                                     : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                 }`}
@@ -721,7 +721,7 @@ export default function OfflineReconciliationClient() {
                         {/* Missing in GSTR-2B */}
                         <button
                             onClick={() => { setFilterCategory("IN_BOOKS_NOT_2B"); setCurrentPage(1); }}
-                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === "IN_BOOKS_NOT_2B"
+                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === "IN_BOOKS_NOT_2B"
                                     ? "border-rose-500 bg-rose-500/10 text-rose-500"
                                     : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                 }`}
@@ -732,7 +732,7 @@ export default function OfflineReconciliationClient() {
                         {/* Unclaimed GSTR-2B */}
                         <button
                             onClick={() => { setFilterCategory("IN_2B_NOT_BOOKS"); setCurrentPage(1); }}
-                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-all cursor-pointer ${filterCategory === "IN_2B_NOT_BOOKS"
+                            className={`px-4 py-3 rounded-lg border text-xs font-semibold text-center transition-colors cursor-pointer ${filterCategory === "IN_2B_NOT_BOOKS"
                                     ? "border-blue-500 bg-blue-500/10 text-blue-500"
                                     : "border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground"
                                 }`}
@@ -916,7 +916,7 @@ export default function OfflineReconciliationClient() {
                                 <div className="text-xs space-y-1">
                                     <div>Total ITC as per Books: <strong>{formatINR(totalBooksItc)}</strong></div>
                                     <div>Total ITC as per GSTR-2B: <strong>{formatINR(totalGstr2bItc)}</strong></div>
-                                    <div className="border-t border-gray-300 pt-1 mt-1 text-sm font-black">
+                                    <div className="border-t border-gray-300 pt-1 mt-1 text-sm font-semibold">
                                         Discrepancy / Difference: {formatINR(itcDifference)}
                                     </div>
                                 </div>
@@ -1074,7 +1074,7 @@ export default function OfflineReconciliationClient() {
                             </div>
 
                             {/* Total */}
-                            <div className="grid grid-cols-4 gap-2 text-xs text-right font-black border-t border-border pt-2 text-foreground">
+                            <div className="grid grid-cols-4 gap-2 text-xs text-right font-semibold border-t border-border pt-2 text-foreground">
                                 <div className="text-left">TOTAL</div>
                                 <div>{selectedRow.purchaseRegister ? formatINR(selectedRow.purchaseRegister.total) : "—"}</div>
                                 <div>{selectedRow.gstr2b ? formatINR(selectedRow.gstr2b.total) : "—"}</div>
@@ -1241,7 +1241,7 @@ export default function OfflineReconciliationClient() {
                                         return (
                                             <div
                                                 key={`tpl-field-${idx}`}
-                                                className={`p-3 rounded-xl border transition-all ${
+                                                className={`p-3 rounded-xl border transition-colors ${
                                                     selected
                                                         ? "border-border bg-card"
                                                         : isMissingFromUpload
@@ -1311,7 +1311,7 @@ export default function OfflineReconciliationClient() {
                                         setShowMappingModal(false);
                                         handleReconcile(columnMapping);
                                     }}
-                                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs font-bold rounded-lg bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/95 transition-all cursor-pointer"
+                                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs font-bold rounded-lg bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/95 transition-colors cursor-pointer"
                                 >
                                     <Sparkles className="h-3.5 w-3.5" />
                                     Fix Purchase Register & Reconcile

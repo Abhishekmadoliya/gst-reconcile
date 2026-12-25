@@ -1,156 +1,124 @@
-import ReconSandbox from "./ReconSandbox";
+import HeroAuditSheet from "./HeroAuditSheet";
 import Link from "next/link";
 import {
   ShieldCheck,
   Zap,
   Database,
   ArrowRight,
-  Sparkles,
-  CheckCircle2,
+  Check,
 } from "lucide-react";
 
 export default function HeroSection() {
-  return (
-    <section className="relative w-full py-14 lg:py-16 border-b border-border bg-gradient-to-b from-muted/20 via-background to-background transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            {/* Value Proposition Badge */}
-            {/* <div className="inline-flex items-center gap-2 px-3 py-1 border border-primary/25 bg-primary/10 rounded-full text-[11px] font-bold text-primary tracking-wide w-fit">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span>GSTR-2B Reconciliation Software &bull; 14-Day Free Evaluation</span>
-            </div> */}
+  const infraBadges = [
+    "Sandbox.co.in API",
+    "MasterGST Node",
+    "AES-256-GCM",
+    "GSTIN Validation",
+  ];
 
-            {/* Main Product Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-sans text-foreground mt-4 tracking-tight leading-[1.12]">
-              GSTR-2B Reconciliation Software Built for Indian CA Firms
+  return (
+    <section className="relative w-full py-12 sm:py-16 lg:py-20 border-b border-border bg-background ledger-grid-bg transition-colors duration-150">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-5 flex flex-col justify-center ts-enter">
+            {/* Quiet context line */}
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand shrink-0" />
+              <span>GSTR-2B reconciliation engine &middot; FY 2026-27</span>
+            </div>
+
+            {/* Headline: calm weight, tight display tracking */}
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-medium font-sans text-foreground tracking-[-0.03em] leading-[1.08]">
+              GSTR-2B reconciliation built for Indian CA firms
             </h1>
 
-            {/* Value description */}
-            <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">
-              Match purchase registers against GST portal GSTR-2B data cleanly
-              without VLOOKUP errors. Spot ITC mismatches, assess Rule 88D
-              DRC-01C &amp; Section 50 exposure, and streamline supplier
-              follow-ups.
+            {/* Subhead */}
+            <p className="text-sm sm:text-base text-text-secondary mt-5 leading-relaxed max-w-xl">
+              Match purchase registers against GST portal GSTR-2B data without
+              VLOOKUP errors. Spot ITC mismatches, estimate Rule 88D DRC-01C
+              and Section 50 exposure, and coordinate supplier follow-ups.
             </p>
 
-            {/* Free Trial Callout Banner */}
-            {/* <div className="mt-5 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-medium flex items-start gap-2.5">
-              <Sparkles className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span>
-                <strong>14-Day Free Trial:</strong> Full{" "}
-                <strong>Practitioner Tier</strong> access included at ₹0.
-                Reconcile up to 5 Client GSTINs and 3,000 monthly invoices with
-                zero upfront commitment.
-              </span>
-            </div> */}
-
-            {/* Core benefits checklist */}
-            <ul className="mt-6 space-y-3">
-              <li className="flex items-start gap-2.5 text-xs text-foreground/85">
-                <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+            {/* Core capabilities list */}
+            <ul className="mt-7 space-y-3 border-t border-border pt-6">
+              <li className="flex items-start gap-3 text-[13px] text-text-secondary leading-snug">
+                <ShieldCheck className="h-4 w-4 stroke-[1.5] text-brand shrink-0 mt-0.5" />
                 <span>
-                  <strong>Authorized GSP Portal Fetch:</strong> Live OTP &amp;
-                  direct JSON return handshake via licensed GSP pipelines
-                  (Sandbox.co.in &amp; MasterGST).
+                  <span className="font-medium text-foreground">Authorized GSP fetch:</span>{" "}
+                  Live OTP and direct JSON return handshake via Sandbox.co.in and MasterGST
                 </span>
               </li>
-              <li className="flex items-start gap-2.5 text-xs text-foreground/85">
-                <Database className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+              <li className="flex items-start gap-3 text-[13px] text-text-secondary leading-snug">
+                <Database className="h-4 w-4 stroke-[1.5] text-brand shrink-0 mt-0.5" />
                 <span>
-                  <strong>Seamless ERP Normalization:</strong> One-click import
-                  for Tally Prime, Busy, Zoho Books, SAP, and custom Excel
-                  purchase registers.
+                  <span className="font-medium text-foreground">ERP normalization:</span>{" "}
+                  Import Tally Prime, Busy, Zoho Books, SAP, and Excel purchase registers
                 </span>
               </li>
-              <li className="flex items-start gap-2.5 text-xs text-foreground/85">
-                <Zap className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+              <li className="flex items-start gap-3 text-[13px] text-text-secondary leading-snug">
+                <Zap className="h-4 w-4 stroke-[1.5] text-brand shrink-0 mt-0.5" />
                 <span>
-                  <strong>Section 16(2)(aa) Vendor Follow-ups:</strong>{" "}
-                  Auto-draft statutory discrepancy schedules and dispatch
-                  email/WhatsApp recovery notices in 1 click.
+                  <span className="font-medium text-foreground">Section 16(2)(aa) follow-ups:</span>{" "}
+                  Draft discrepancy schedules and dispatch email or WhatsApp reminders
                 </span>
               </li>
             </ul>
 
-            {/* High-Converting CTA Buttons */}
+            {/* Actions: one primary, one secondary */}
             <div className="mt-8 space-y-3">
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/register"
-                  className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold text-primary-foreground shadow-md hover:bg-primary/90 transition-all cursor-pointer gap-2"
+                  className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity duration-150 gap-2"
                 >
-                  <span>Start 14-Day Free Trial</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Start reconciling</span>
+                  <ArrowRight className="h-4 w-4 stroke-[1.5]" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground hover:bg-muted transition-all cursor-pointer"
+                  className="inline-flex h-11 items-center justify-center rounded-lg border border-border-strong bg-card px-5 text-sm font-medium text-foreground hover:bg-muted transition-colors duration-150"
                 >
-                  View Plan Pricing
+                  View pricing
                 </Link>
               </div>
-              <div className="flex items-center gap-4 text-[11px] text-muted-foreground font-medium">
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> No
-                  credit card required
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground pt-1">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 stroke-[1.5] text-brand" />
+                  Pay-as-you-use credits
                 </span>
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />{" "}
-                  Instant activation
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 stroke-[1.5] text-brand" />
+                  No monthly lock-in
                 </span>
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />{" "}
-                  Cancel anytime
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 stroke-[1.5] text-brand" />
+                  Instant setup
                 </span>
               </div>
             </div>
 
-            {/* Trust and Technical Infrastructure */}
+            {/* Technical Infrastructure strip */}
             <div className="mt-8 pt-5 border-t border-border">
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                Government Certified GSP Network &bull; Bank-Grade Security
+              <p className="text-xs text-muted-foreground mb-2.5">
+                Licensed GSP network and security infrastructure
               </p>
-              <div className="flex flex-wrap items-center gap-2 mt-2.5">
-                <div className="text-[11px] font-mono border border-border/80 px-2.5 py-1 rounded-lg bg-card text-foreground/80 shadow-xs">
-                  Sandbox.co.in API
-                </div>
-                <div className="text-[11px] font-mono border border-border/80 px-2.5 py-1 rounded-lg bg-card text-foreground/80 shadow-xs">
-                  MasterGST Node
-                </div>
-                <div className="text-[11px] font-mono border border-border/80 px-2.5 py-1 rounded-lg bg-card text-foreground/80 shadow-xs">
-                  AES-256-GCM Encrypted
-                </div>
-                <div className="text-[11px] font-mono border border-border/80 px-2.5 py-1 rounded-lg bg-card text-foreground/80 shadow-xs">
-                  GSTIN Validation API
-                </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {infraBadges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="text-xs font-mono border border-border px-2.5 py-1 rounded-md bg-card text-text-secondary"
+                  >
+                    {badge}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Right Product Sandbox Column */}
-          <div className="lg:col-span-7 w-full lg:sticky lg:top-24">
-            <div
-              id="demo"
-              className="rounded-2xl overflow-hidden border border-border shadow-2xl bg-card"
-            >
-              {/* Windows Window frame for layout aesthetics */}
-              <div className="bg-muted px-4 py-2.5 border-b border-border flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-red-400"></span>
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
-                  <span className="h-2.5 w-2.5 rounded-full bg-green-400"></span>
-                  <span className="text-[10px] font-mono text-muted-foreground ml-2">
-                    taxsolver // gstr-2b-reconcile-engine
-                  </span>
-                </div>
-                <span className="text-[9px] font-mono uppercase tracking-wider font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                  Live Sandbox Mode
-                </span>
-              </div>
-              <ReconSandbox />
-            </div>
+          {/* Right Editorial Audit Sheet Column (Hero Moment) */}
+          <div className="lg:col-span-7 w-full min-w-0 lg:pt-2">
+            <HeroAuditSheet />
           </div>
         </div>
       </div>

@@ -154,7 +154,7 @@ export default function Gstr1OutwardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div
           onClick={() => salesInputRef.current?.click()}
-          className="p-5 bg-card border border-dashed border-border hover:border-primary/50 rounded-sm cursor-pointer transition-all text-center"
+          className="p-5 bg-card border border-dashed border-border hover:border-primary/50 rounded-sm cursor-pointer transition-colors text-center"
         >
           <FileSpreadsheet className="h-6 w-6 text-primary mx-auto mb-2" />
           <p className="text-xs font-bold text-foreground">
@@ -174,7 +174,7 @@ export default function Gstr1OutwardPage() {
 
         <div
           onClick={() => gstr1InputRef.current?.click()}
-          className="p-5 bg-card border border-dashed border-border hover:border-primary/50 rounded-sm cursor-pointer transition-all text-center"
+          className="p-5 bg-card border border-dashed border-border hover:border-primary/50 rounded-sm cursor-pointer transition-colors text-center"
         >
           <FileJson className="h-6 w-6 text-primary mx-auto mb-2" />
           <p className="text-xs font-bold text-foreground">

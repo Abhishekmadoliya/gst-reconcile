@@ -10,7 +10,7 @@ export const INCOME_TAX_SERVICES: ServiceItem[] = [
     icon: "Calculator",
     tagline:
       "Accurate ITR-1 to ITR-6 filing with Form 26AS, AIS, and TIS reconciliation for individuals, professionals, and businesses.",
-    metaTitle: "Income Tax Return (ITR) Filing Services in India | TaxSolver",
+    metaTitle: "ITR Filing Services India — Online FY 2026-27 | TaxSolver",
     metaDescription:
       "Expert ITR filing services for salaried employees, freelancers, capital gains earners, firms, LLPs, and companies. Accurate AIS/TIS reconciliation included.",
     keywords: [

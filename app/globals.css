@@ -1,117 +1,179 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   TAXSOLVER THEME VARIABLES — EDIT THESE TO RE-SKIN THE ENTIRE SITE
+   --------------------------------------------------------------------------
+   Changing the values in :root (Light) and .dark (Dark) updates every page,
+   component, card, header, footer, button, border, and badge automatically.
+   ========================================================================== */
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  
+  /* ── 1. Brand & Accent ─────────────────────────────────────────────────── */
+  --ts-brand: #0f6e56;              /* Primary emerald ink (high contrast on light) */
+  --ts-brand-hover: #0a5442;        /* Darker emerald for hover/active */
+  --ts-brand-foreground: #f8faf9;   /* Text placed on top of --ts-brand */
+  --ts-brand-soft: #e6f2ee;         /* Soft tinted wash for subtle highlights */
+  --ts-brand-border: rgba(15, 110, 86, 0.22);
+
+  /* ── 2. Page & Surface Ramp (Warm archival paper / ledger palette) ─────── */
+  --background: #f8f7f4;            /* Global page background */
+  --surface-subtle: #f1efe9;        /* Alternating section & band background */
+  --surface-deep: #eae6dd;          /* Deep inset band / table header / frame */
+  --card: #ffffff;                  /* Elevated cards & panels */
+  --card-foreground: #141715;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  
-  --primary: #0f172a;
-  --primary-foreground: #f8fafc;
-  
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
-  
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #0f172a;
-  
-  /* Compliance colors */
-  --compliance-success: #059669;
-  --compliance-success-bg: #ecfdf5;
-  --compliance-warn: #d97706;
-  --compliance-warn-bg: #fffbeb;
-  --compliance-alert: #dc2626;
-  --compliance-alert-bg: #fef2f2;
-  --compliance-info: #2563eb;
-  --compliance-info-bg: #eff6ff;
-  
-  --radius: 0.5rem;
+  --popover-foreground: #141715;
+
+  /* ── 3. Text Roles (3 disciplined roles from the ramp) ─────────────────── */
+  --foreground: #141715;            /* Primary text */
+  --text-secondary: #434945;        /* Secondary / body copy */
+  --muted-foreground: #626a65;      /* Muted meta, labels & icons (>=4.5:1) */
+
+  /* ── 4. Action & Control Tokens ────────────────────────────────────────── */
+  --primary: #141715;               /* Primary button fill (crisp ink on light) */
+  --primary-foreground: #f8f7f4;
+  --secondary: #efede6;             /* Secondary surface / raised row */
+  --secondary-foreground: #141715;
+  --muted: #f1efe9;
+  --accent: #efede6;
+  --accent-foreground: #141715;
+  --destructive: #b42318;
+  --destructive-foreground: #fdf2f2;
+
+  /* ── 5. Borders, Dividers & Focus ──────────────────────────────────────── */
+  --border: rgba(20, 23, 21, 0.10);
+  --border-strong: rgba(20, 23, 21, 0.18);
+  --input: rgba(20, 23, 21, 0.14);
+  --ring: var(--ts-brand);
+
+  /* ── 6. Semantic Compliance Colors (toned to match the palette) ────────── */
+  --compliance-success: #0f6e56;
+  --compliance-success-bg: #e7f4ef;
+  --compliance-warn: #9a5b13;
+  --compliance-warn-bg: #faf1e4;
+  --compliance-alert: #b42318;
+  --compliance-alert-bg: #fceceb;
+  --compliance-info: #1d4e89;
+  --compliance-info-bg: #eaf1f8;
+
+  /* ── 7. Radii & Motion ─────────────────────────────────────────────────── */
+  --radius: 0.75rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── 8. Neutral Elevation ──────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(20, 23, 21, 0.04);
+  --shadow-sm: 0 2px 6px rgba(20, 23, 21, 0.05), 0 1px 2px rgba(20, 23, 21, 0.03);
+  --shadow-md: 0 10px 28px rgba(20, 23, 21, 0.07), 0 2px 6px rgba(20, 23, 21, 0.04);
+  --shadow-lg: 0 20px 48px rgba(20, 23, 21, 0.10), 0 4px 12px rgba(20, 23, 21, 0.05);
+
+  /* ── 9. Subtle Ledger Grid Texture (optional editorial depth) ──────────── */
+  --ledger-line: rgba(20, 23, 21, 0.045);
 }
 
 .dark {
-  --background: #090d16;
-  --foreground: #f8fafc;
-  
-  --card: #111625;
-  --card-foreground: #f8fafc;
-  
-  --popover: #090d16;
-  --popover-foreground: #f8fafc;
-  
-  --primary: #f8fafc;
-  --primary-foreground: #0f172a;
-  
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  
-  --muted: #111827;
-  --muted-foreground: #94a3b8;
-  
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
-  
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
-  
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #cbd5e1;
-  
-  /* Compliance colors - Dark mode */
-  --compliance-success: #10b981;
-  --compliance-success-bg: #064e3b;
-  --compliance-warn: #fbbf24;
-  --compliance-warn-bg: #78350f;
-  --compliance-alert: #f87171;
-  --compliance-alert-bg: #7f1d1d;
-  --compliance-info: #60a5fa;
-  --compliance-info-bg: #1e3a8a;
+  /* ── 1. Brand & Accent (Dark) ──────────────────────────────────────────── */
+  --ts-brand: #34a889;
+  --ts-brand-hover: #47bc9d;
+  --ts-brand-foreground: #09120f;
+  --ts-brand-soft: rgba(52, 168, 137, 0.12);
+  --ts-brand-border: rgba(52, 168, 137, 0.28);
+
+  /* ── 2. Page & Surface Ramp (Graphite ledger desk) ─────────────────────── */
+  --background: #101211;            /* Global page background */
+  --surface-subtle: #141715;        /* Alternating section & band background */
+  --surface-deep: #0b0d0c;          /* Sidebar / deep inset band */
+  --card: #171a18;                  /* Elevated cards & panels */
+  --card-foreground: #eceee9;
+  --popover: #171a18;
+  --popover-foreground: #eceee9;
+
+  /* ── 3. Text Roles ─────────────────────────────────────────────────────── */
+  --foreground: #eceee9;            /* Primary text */
+  --text-secondary: #b4bab5;        /* Secondary / body copy */
+  --muted-foreground: #8a928d;      /* Muted meta, labels & icons */
+
+  /* ── 4. Action & Control Tokens ────────────────────────────────────────── */
+  --primary: #eceee9;               /* Off-white primary button on dark */
+  --primary-foreground: #101211;
+  --secondary: #202421;
+  --secondary-foreground: #eceee9;
+  --muted: #1b1f1d;
+  --accent: #222623;
+  --accent-foreground: #eceee9;
+  --destructive: #d95a52;
+  --destructive-foreground: #1a0c0b;
+
+  /* ── 5. Borders, Dividers & Focus ──────────────────────────────────────── */
+  --border: rgba(236, 238, 233, 0.09);
+  --border-strong: rgba(236, 238, 233, 0.16);
+  --input: rgba(236, 238, 233, 0.14);
+  --ring: var(--ts-brand);
+
+  /* ── 6. Semantic Compliance Colors (Dark) ──────────────────────────────── */
+  --compliance-success: #46be95;
+  --compliance-success-bg: rgba(70, 190, 149, 0.12);
+  --compliance-warn: #d89b44;
+  --compliance-warn-bg: rgba(216, 155, 68, 0.12);
+  --compliance-alert: #e06c65;
+  --compliance-alert-bg: rgba(224, 108, 101, 0.12);
+  --compliance-info: #6aa1dc;
+  --compliance-info-bg: rgba(106, 161, 220, 0.12);
+
+  /* ── 8. Neutral Elevation (surface steps + hairlines in dark mode) ─────── */
+  --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 56px rgba(0, 0, 0, 0.45);
+
+  /* ── 9. Subtle Ledger Grid Texture ─────────────────────────────────────── */
+  --ledger-line: rgba(236, 238, 233, 0.035);
 }
 
-@theme {
+@theme inline {
+  /* Core Surfaces & Text */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-deep: var(--surface-deep);
+  --color-text-secondary: var(--text-secondary);
+
+  /* Brand Accent */
+  --color-brand: var(--ts-brand);
+  --color-brand-hover: var(--ts-brand-hover);
+  --color-brand-foreground: var(--ts-brand-foreground);
+  --color-brand-soft: var(--ts-brand-soft);
+  --color-brand-border: var(--ts-brand-border);
+
+  /* Cards & Popovers */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  
+
+  /* Actions & Neutrals */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  
+
+  /* Borders & Inputs */
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
-  /* Compliance Colors */
+
+  /* Compliance Semantics */
   --color-success: var(--compliance-success);
   --color-success-bg: var(--compliance-success-bg);
   --color-warn: var(--compliance-warn);
@@ -120,25 +182,102 @@
   --color-alert-bg: var(--compliance-alert-bg);
   --color-info: var(--compliance-info);
   --color-info-bg: var(--compliance-info-bg);
-  
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular;
-  
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-lg: var(--radius-lg);
+  --radius-md: var(--radius-md);
+  --radius-sm: var(--radius-sm);
+  --radius-xl: var(--radius-xl);
+}
+
+/* ==========================================================================
+   BASE LAYER & SIGNATURE LEDGER UTILITIES
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tiptap Blog Content Styles */
+/* Consistent accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Quiet editorial ledger grid for hero / feature showcase bands */
+.ledger-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--ledger-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ledger-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Surface elevation helpers tied to CSS variables */
+.ts-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.ts-surface-elevated {
+  background-color: var(--card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tabular figures helper for all INR / invoice / GSTIN numbers */
+.ts-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth single-curve entrance (unslop motion token) */
+@keyframes ts-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ts-enter {
+  animation: ts-enter 420ms var(--ease-ui) both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ts-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   TIPTAP BLOG CONTENT STYLES (uses CSS variables)
+   ========================================================================== */
+
 .blog-content {
   line-height: 1.75;
-  font-size: 0.95rem;
+  font-size: 0.975rem;
+  color: var(--text-secondary);
 }
 
 .blog-content p {
@@ -148,100 +287,100 @@ body {
 
 .blog-content h2 {
   font-size: 1.5rem;
-  font-weight: 800;
-  margin-top: 2rem;
+  font-weight: 600;
+  margin-top: 2.25rem;
   margin-bottom: 1rem;
   color: var(--foreground);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   font-family: var(--font-sans);
 }
 
 .blog-content h3 {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
   color: var(--foreground);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .blog-content h4 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   color: var(--foreground);
 }
 
-/* Link Styles */
 .blog-content a {
-  color: #3b82f6;
+  color: var(--ts-brand);
   text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 500;
 }
+
 .blog-content a:hover {
-  color: #2563eb;
+  color: var(--ts-brand-hover);
 }
 
-/* Highlight Styles */
 .blog-content mark {
-  background-color: rgba(250, 204, 21, 0.25);
+  background-color: var(--compliance-warn-bg);
   border-radius: 4px;
   padding: 0.1rem 0.3rem;
-  color: inherit;
+  color: var(--foreground);
 }
 
-/* Lists */
 .blog-content ul {
   list-style-type: disc;
   padding-left: 1.5rem;
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
+
 .blog-content ol {
   list-style-type: decimal;
   padding-left: 1.5rem;
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
+
 .blog-content li {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
 }
 
-/* Blockquotes */
 .blog-content blockquote {
-  border-left: 4px solid var(--border);
+  border-left: 2px solid var(--ts-brand);
   padding-left: 1.25rem;
-  font-style: italic;
   margin: 1.5rem 0;
   color: var(--muted-foreground);
 }
 
-/* Code and Pre */
 .blog-content code {
   font-family: var(--font-mono);
   font-size: 0.85em;
   background-color: var(--secondary);
   color: var(--foreground);
-  padding: 0.2rem 0.4rem;
+  padding: 0.15rem 0.4rem;
   border-radius: 4px;
 }
+
 .blog-content pre {
-  background-color: var(--secondary);
+  background-color: var(--surface-deep);
+  border: 1px solid var(--border);
   padding: 1rem;
   border-radius: 8px;
   overflow-x: auto;
   margin: 1.5rem 0;
 }
+
 .blog-content pre code {
   background-color: transparent;
   padding: 0;
   border-radius: 0;
-  font-size: 0.9em;
+  font-size: 0.875em;
 }
 
-/* Table Styles */
 .blog-content table {
   border-collapse: collapse;
   width: 100%;
@@ -250,27 +389,30 @@ body {
   overflow-x: auto;
   display: block;
 }
+
 @media (min-width: 640px) {
   .blog-content table {
     display: table;
   }
 }
+
 .blog-content td,
 .blog-content th {
   border: 1px solid var(--border);
   padding: 0.75rem 1rem;
   text-align: left;
 }
+
 .blog-content th {
   background-color: var(--secondary);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--foreground);
 }
+
 .blog-content tr:nth-child(even) {
-  background-color: rgba(241, 245, 249, 0.03);
+  background-color: var(--surface-subtle);
 }
 
-/* Images */
 .blog-content img {
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -283,8 +425,8 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-

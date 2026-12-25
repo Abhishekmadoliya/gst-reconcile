@@ -106,7 +106,7 @@ export default function LedgersComparePage() {
             <Scale className="h-3.5 w-3.5" />
             LEDGERS Alternative &amp; Benchmark
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black font-sans tracking-tight mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold font-sans tracking-tight mb-6 leading-tight">
             LEDGERS vs TaxSolver
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -115,13 +115,13 @@ export default function LedgersComparePage() {
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <Link
               href="/register"
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2"
             >
               Start Free 14-Day Trial <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/free-tools/offline-reconciliation"
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-card px-6 text-xs font-bold text-foreground hover:bg-muted transition-all"
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-border bg-card px-6 text-xs font-bold text-foreground hover:bg-muted transition-colors"
             >
               Try Free Reconciliation Tool
             </Link>
@@ -234,7 +234,7 @@ export default function LedgersComparePage() {
 
         {/* Why Switch Highlights */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-20 text-left">
-          <h2 className="text-2xl sm:text-3xl font-black font-sans mb-8">Why CA Firms Prefer TaxSolver Over All-in-One Suites</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold font-sans mb-8">Why CA Firms Prefer TaxSolver Over All-in-One Suites</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="p-6 border border-border bg-card rounded-xl">
               <div className="h-10 w-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4">
@@ -293,7 +293,7 @@ export default function LedgersComparePage() {
             </p>
             <Link
               href="/register"
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-8 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-8 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2"
             >
               Get Started for Free <ArrowRight className="h-4 w-4" />
             </Link>

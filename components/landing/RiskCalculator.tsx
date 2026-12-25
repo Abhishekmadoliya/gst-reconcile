@@ -2,39 +2,37 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ShieldAlert, IndianRupee, Calculator, Info } from "lucide-react";
+import { ShieldAlert, IndianRupee, Calculator, Info, ArrowRight } from "lucide-react";
 
 export default function RiskCalculator() {
-  const [itcVolume, setItcVolume] = useState<number>(2500000); // 25 Lakhs default
-  const [mismatchRate, setMismatchRate] = useState<number>(8); // 8% default
-  const [daysDelayed, setDaysDelayed] = useState<number>(90); // 90 days delay default
+  const [itcVolume, setItcVolume] = useState<number>(2500000);
+  const [mismatchRate, setMismatchRate] = useState<number>(8);
+  const [daysDelayed, setDaysDelayed] = useState<number>(90);
 
   const itcAtRisk = (itcVolume * mismatchRate) / 100;
-  // Interest under Section 50 of CGST Act is 18% p.a.
   const interestPenalty = (itcAtRisk * 0.18 * daysDelayed) / 365;
 
   const getRiskStatus = () => {
-    // GST portal triggers DRC-01C if mismatch is >10% or absolute difference exceeds ₹1,00,000
     if (mismatchRate >= 10 || itcAtRisk >= 100000) {
       return {
-        label: "CRITICAL RISK",
-        color: "text-alert bg-alert-bg border-alert/20",
+        label: "Critical risk",
+        color: "text-alert bg-alert-bg border-alert/25",
         message:
-          "GSTN system automatically triggers a DRC-01C compliance notice for this discrepancy. Reply required within 7 days or GSTIN suspension will occur.",
+          "GSTN triggers an automated DRC-01C notice for this discrepancy. Reply within 7 days to avoid restrictions on filing or GSTIN action.",
       };
     } else if (mismatchRate >= 5 || itcAtRisk >= 50000) {
       return {
-        label: "ELEVATED RISK",
-        color: "text-warn bg-warn-bg border-warn/20",
+        label: "Elevated risk",
+        color: "text-warn bg-warn-bg border-warn/25",
         message:
-          "Close to automated notice triggers. Scrutiny probability is high during annual GST 9/9C filings.",
+          "Close to automated notice thresholds. Scrutiny risk rises during annual GSTR-9/9C reviews.",
       };
     } else {
       return {
-        label: "LOW RISK",
-        color: "text-success bg-success-bg border-success/20",
+        label: "Low risk",
+        color: "text-success bg-success-bg border-success/25",
         message:
-          "Discrepancy is within safe marginal thresholds. Standard monitoring recommended.",
+          "Discrepancy sits within typical tolerance limits. Standard monthly monitoring recommended.",
       };
     }
   };
@@ -44,44 +42,42 @@ export default function RiskCalculator() {
   return (
     <section
       id="risk-calculator"
-      className="py-16 border-b border-border bg-background transition-colors duration-200"
+      className="py-16 lg:py-20 border-b border-border bg-surface-subtle transition-colors duration-150"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center mb-10">
-          {/* <span className="text-[11px] font-semibold text-primary/80 uppercase tracking-widest bg-secondary px-2.5 py-1 rounded">
-            Compliance Diagnostic
-          </span> */}
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-3 tracking-tight">
-            DRC-01C Notice Risk & Penalty Calculator
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-mono text-muted-foreground mb-2">
+            Section 50 CGST Act &middot; Rule 88D
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-[-0.02em]">
+            DRC-01C notice risk and penalty calculator
           </h2>
-          <p className="text-sm text-muted-foreground mt-2">
-            Calculate your exposure to Section 50 interest penalties and
-            automated GSTN compliance notices.
+          <p className="text-sm sm:text-base text-text-secondary mt-3 leading-relaxed">
+            Estimate exposure to Section 50 interest penalties and automated
+            GSTN compliance intimations.
           </p>
         </div>
 
-        {/* Calculator Widget Card */}
-        <div className="border border-border bg-card rounded-xl shadow-lg overflow-hidden">
-          <div className="bg-muted px-4 py-3 border-b border-border flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-              <Calculator className="h-4 w-4" /> Compliance Risk Matrix
+        <div className="border border-border-strong bg-card rounded-2xl shadow-[var(--shadow-md)] overflow-hidden">
+          <div className="bg-surface-deep px-5 py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <Calculator className="h-4 w-4 stroke-[1.5] text-muted-foreground" />
+              <span>Compliance risk diagnostic</span>
             </div>
-            <div className="text-[10px] font-mono text-muted-foreground">
-              Section 50 CGST Act // DRC-01C rules
+            <div className="text-xs font-mono text-muted-foreground">
+              18% p.a. interest basis
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Left Input Sliders Column */}
-            <div className="md:col-span-7 p-6 border-b md:border-b-0 md:border-r border-border space-y-6">
-              {/* Slider 1: Monthly ITC */}
+            {/* Inputs */}
+            <div className="md:col-span-7 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-border space-y-7">
               <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold text-foreground flex items-center gap-1">
-                    Client's Monthly ITC Volume
+                <div className="flex justify-between items-baseline mb-2.5 gap-2">
+                  <label className="text-sm font-medium text-foreground">
+                    Monthly ITC volume
                   </label>
-                  <span className="text-xs font-mono font-bold text-primary">
+                  <span className="text-sm font-mono font-medium text-brand ts-num">
                     ₹{itcVolume.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -92,22 +88,21 @@ export default function RiskCalculator() {
                   step="100000"
                   value={itcVolume}
                   onChange={(e) => setItcVolume(Number(e.target.value))}
-                  className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                  className="w-full h-1.5 bg-surface-deep rounded-full appearance-none cursor-pointer accent-brand"
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
-                  <span>₹1 Lakh</span>
-                  <span>₹50 Lakhs</span>
-                  <span>₹1 Crore</span>
+                <div className="flex justify-between text-xs font-mono text-muted-foreground mt-2 ts-num">
+                  <span>₹1L</span>
+                  <span>₹50L</span>
+                  <span>₹1Cr</span>
                 </div>
               </div>
 
-              {/* Slider 2: Estimated Mismatch */}
               <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold text-foreground">
-                    Estimated Supplier Mismatch Rate
+                <div className="flex justify-between items-baseline mb-2.5 gap-2">
+                  <label className="text-sm font-medium text-foreground">
+                    Estimated supplier mismatch rate
                   </label>
-                  <span className="text-xs font-mono font-bold text-primary">
+                  <span className="text-sm font-mono font-medium text-brand ts-num">
                     {mismatchRate}%
                   </span>
                 </div>
@@ -118,23 +113,22 @@ export default function RiskCalculator() {
                   step="1"
                   value={mismatchRate}
                   onChange={(e) => setMismatchRate(Number(e.target.value))}
-                  className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                  className="w-full h-1.5 bg-surface-deep rounded-full appearance-none cursor-pointer accent-brand"
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
-                  <span>1% (Optimized)</span>
-                  <span>10% (Trigger threshold)</span>
-                  <span>25% (Extreme risk)</span>
+                <div className="flex justify-between text-xs font-mono text-muted-foreground mt-2 ts-num">
+                  <span>1% low</span>
+                  <span>10% trigger</span>
+                  <span>25% severe</span>
                 </div>
               </div>
 
-              {/* Slider 3: Days Delay */}
               <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-bold text-foreground">
-                    Avg. Resolution Delay (Days)
+                <div className="flex justify-between items-baseline mb-2.5 gap-2">
+                  <label className="text-sm font-medium text-foreground">
+                    Average resolution delay
                   </label>
-                  <span className="text-xs font-mono font-bold text-primary">
-                    {daysDelayed} Days
+                  <span className="text-sm font-mono font-medium text-brand ts-num">
+                    {daysDelayed} days
                   </span>
                 </div>
                 <input
@@ -144,97 +138,90 @@ export default function RiskCalculator() {
                   step="15"
                   value={daysDelayed}
                   onChange={(e) => setDaysDelayed(Number(e.target.value))}
-                  className="w-full h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                  className="w-full h-1.5 bg-surface-deep rounded-full appearance-none cursor-pointer accent-brand"
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
-                  <span>15 Days</span>
-                  <span>90 Days (1 Qtr)</span>
-                  <span>365 Days (1 Yr)</span>
+                <div className="flex justify-between text-xs font-mono text-muted-foreground mt-2 ts-num">
+                  <span>15d</span>
+                  <span>90d (1 qtr)</span>
+                  <span>365d (1 yr)</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Output Calculations Column */}
-            <div className="md:col-span-5 p-6 bg-muted/20 flex flex-col justify-between">
-              <div className="space-y-4">
-                {/* Metric 1 */}
-                <div>
-                  <div className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
-                    Total ITC at Risk
+            {/* Outputs */}
+            <div className="md:col-span-5 p-6 sm:p-8 bg-surface-subtle flex flex-col justify-between gap-6">
+              <div className="space-y-5">
+                <div className="pb-4 border-b border-border">
+                  <div className="text-xs text-muted-foreground">
+                    Total ITC at risk
                   </div>
-                  <div className="text-xl font-bold text-foreground mt-1 flex items-center">
-                    <IndianRupee className="h-4.5 w-4.5 text-muted-foreground shrink-0" />
+                  <div className="text-3xl font-medium text-foreground mt-1.5 flex items-center ts-num tracking-tight">
+                    <IndianRupee className="h-5 w-5 stroke-[1.75] text-muted-foreground shrink-0 mr-0.5" />
                     {itcAtRisk.toLocaleString("en-IN", {
                       maximumFractionDigits: 0,
                     })}
                   </div>
                 </div>
 
-                {/* Metric 2 */}
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider flex items-center gap-1">
-                    Sec 50 Interest Penalty (18% p.a.)
-                    <span
-                      className="cursor-help"
-                      title="Interest under Section 50 of CGST Act on wrongful ITC utilization is 18% per annum."
-                    >
-                      <Info className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+                  <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+                    <span>Section 50 interest penalty (18% p.a.)</span>
+                    <span title="Interest under Section 50 of the CGST Act on wrongly availed and utilized ITC is calculated at 18% per annum.">
+                      <Info className="h-3.5 w-3.5 stroke-[1.5] text-muted-foreground" />
                     </span>
                   </div>
-                  <div className="text-base font-bold text-alert mt-1 flex items-center">
-                    <IndianRupee className="h-4 w-4 text-alert/70 shrink-0" />
+                  <div className="text-2xl font-medium text-alert mt-1 flex items-center ts-num tracking-tight">
+                    <IndianRupee className="h-4 w-4 stroke-[1.75] text-alert/80 shrink-0 mr-0.5" />
                     {interestPenalty.toLocaleString("en-IN", {
                       maximumFractionDigits: 0,
                     })}
                   </div>
                 </div>
 
-                {/* Risk Level Alert */}
-                <div
-                  className={`p-3 rounded-lg border flex flex-col gap-1 ${riskStatus.color}`}
-                >
-                  <div className="flex items-center gap-1.5 text-xs font-bold">
-                    <ShieldAlert className="h-4 w-4 shrink-0" />
-                    {riskStatus.label}
+                <div className={`p-4 rounded-xl border ${riskStatus.color}`}>
+                  <div className="flex items-center gap-2 text-xs font-medium">
+                    <ShieldAlert className="h-4 w-4 stroke-[1.5] shrink-0" />
+                    <span>{riskStatus.label}</span>
                   </div>
-                  <p className="text-[10px] leading-normal opacity-90 mt-0.5">
+                  <p className="text-xs leading-relaxed mt-1.5 opacity-95">
                     {riskStatus.message}
                   </p>
                 </div>
               </div>
 
-              {/* Bottom Notice explanation & Contextual Internal Links */}
-              <div className="text-[10px] text-muted-foreground leading-relaxed mt-4 pt-3 border-t border-border">
-                * GST Portal triggers automated Form <strong>DRC-01C</strong>{" "}
-                intimations under Rule 88D when GSTR-3B ITC claims exceed
-                GSTR-2B by <strong>&gt;10% and ₹1,00,000</strong>.
-              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed pt-4 border-t border-border">
+                GST Portal triggers automated Form DRC-01C intimations under
+                Rule 88D when GSTR-3B claims exceed GSTR-2B by more than 10%
+                and ₹1,00,000.
+              </p>
             </div>
           </div>
 
-          {/* Contextual Legal Guides Footer */}
-          <div className="bg-muted/40 px-6 py-3 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-            <span className="text-muted-foreground font-medium">
-              Related Statutory Compliance Guides:
+          <div className="bg-surface-deep px-5 sm:px-8 py-3.5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <span className="text-muted-foreground">
+              Related compliance guides
             </span>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link
                 href="/drc-01c-notice"
-                className="font-semibold text-primary hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-brand hover:underline underline-offset-4"
               >
-                DRC-01C 7-Day Reply Guide &rarr;
+                <span>DRC-01C reply guide</span>
+                <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
               </Link>
               <Link
                 href="/gst-late-fee-calculator"
-                className="font-semibold text-primary hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-brand hover:underline underline-offset-4"
               >
-                Late Fee Calculator &rarr;
+                <span>Late fee calculator</span>
+                <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
               </Link>
               <Link
                 href="/free-tools/offline-reconciliation"
-                className="font-semibold text-primary hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-brand hover:underline underline-offset-4"
               >
-                Test Free Matcher &rarr;
+                <span>Free offline matcher</span>
+                <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
               </Link>
             </div>
           </div>

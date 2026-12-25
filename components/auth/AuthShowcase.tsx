@@ -1,106 +1,82 @@
-import {
-  ShieldCheck,
-  Database,
-  Layers,
-  Lock,
-} from "lucide-react";
 import Link from "next/link";
 import TaxSolverLogo from "../logos/v1";
 
 export default function AuthShowcase() {
+  const cycleMarks = [
+    { day: "11th", label: "GSTR-1 filed" },
+    { day: "14th", label: "GSTR-2B issued" },
+    { day: "20th", label: "GSTR-3B closed" },
+  ];
+
   return (
-    <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-12 bg-muted/30 border-r border-border h-full relative transition-colors duration-200">
-      {/* 1. Header Area with Logo */}
-      <div className="space-y-4">
+    <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-12 xl:p-16 bg-[#0d1c18] dark:bg-[#090d0c] text-[#f4f2ec] border-r border-white/10 h-full relative overflow-hidden">
+      {/* Subtle archival ledger lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(244,242,236,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,242,236,0.045) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+        }}
+      />
+
+      {/* Quiet vertical brass/emerald margin rule like a printed ledger */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-10 xl:left-12 inset-y-0 w-px bg-[#34a889]/25"
+      />
+
+      {/* Top Brand Wordmark */}
+      <div className="relative z-10 flex items-center justify-between pl-4">
         <Link
           href="/"
-          className="flex items-center gap-2 font-mono font-semibold tracking-tight text-lg text-foreground hover:opacity-90 transition-opacity w-fit"
+          className="inline-flex items-center hover:opacity-85 transition-opacity duration-150 w-fit"
         >
-          <TaxSolverLogo size={28} />
+          <TaxSolverLogo size={26} color="#f4f2ec" />
         </Link>
-        <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-          GSTR-2B reconciliation workspace for Indian Chartered Accountants,
-          corporate finance leads, and tax practitioners.
-        </p>
+        <span className="text-xs font-mono text-[#f4f2ec]/55 ts-num">
+          FY 2026-27
+        </span>
       </div>
 
-      {/* 2. Architecture & Compliance Overview Card */}
-      <div className="my-8 max-w-md border border-border bg-card rounded-xl p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-border">
-          <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-foreground/75" />
-            <span className="text-xs font-bold text-foreground">
-              Workspace Architecture Overview
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border bg-muted/40 text-[9px] font-semibold text-foreground/80">
-            <span className="h-1 w-1 rounded-full bg-emerald-500 shrink-0" />
-            GSP Ready
-          </span>
-        </div>
+      {/* Center Editorial Quote */}
+      <div className="relative z-10 pl-4 max-w-lg my-auto py-12">
+        <div
+          aria-hidden="true"
+          className="h-px w-10 bg-[#34a889] mb-8"
+        />
 
-        <div className="grid grid-cols-3 gap-2">
-          <div className="p-2.5 border border-border bg-muted/20 rounded-lg text-center">
-            <div className="text-[10px] text-muted-foreground uppercase font-semibold">
-              Matching
-            </div>
-            <div className="text-xs font-bold text-foreground mt-1">3-Tier Engine</div>
-          </div>
-          <div className="p-2.5 border border-border bg-muted/20 rounded-lg text-center">
-            <div className="text-[10px] text-muted-foreground uppercase font-semibold">
-              Compliance
-            </div>
-            <div className="text-xs font-bold text-foreground mt-1">Rule 88D</div>
-          </div>
-          <div className="p-2.5 border border-border bg-muted/20 rounded-lg text-center">
-            <div className="text-[10px] text-muted-foreground uppercase font-semibold">
-              Blocked ITC
-            </div>
-            <div className="text-xs font-bold text-foreground mt-1">Sec 17(5)</div>
-          </div>
-        </div>
+        <blockquote className="text-3xl xl:text-[2.35rem] font-normal tracking-[-0.025em] leading-[1.2] text-[#f4f2ec]">
+          Every rupee of unclaimed credit is working capital waiting for a cleaner ledger.
+        </blockquote>
 
-        <div className="space-y-2 pt-1">
-          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-              GSTR-2B Retrieval
-            </span>
-            <span className="font-mono text-foreground font-semibold">
-              Licensed GSP Handshake
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-primary" />
-              Credential Protection
-            </span>
-            <span className="font-mono text-foreground font-semibold">
-              AES-256 Encrypted
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <Database className="h-3.5 w-3.5 text-primary" />
-              ERP Formats
-            </span>
-            <span className="font-mono text-foreground font-semibold">
-              Tally / Zoho / Busy / SAP
-            </span>
-          </div>
+        <p className="mt-6 text-sm text-[#f4f2ec]/65 leading-relaxed max-w-md">
+          Reconcile purchase registers against GSTR-2B with calm precision — before the 20th deadline, without brittle spreadsheets.
+        </p>
+
+        {/* Quiet Filing Cycle Rule (pure editorial typography, not a card) */}
+        <div className="mt-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-4">
+          {cycleMarks.map((mark, index) => (
+            <div key={mark.day} className="space-y-1">
+              <p className="text-sm font-mono font-medium text-[#46be95] ts-num">
+                {mark.day}
+              </p>
+              <p className="text-xs text-[#f4f2ec]/60 leading-snug">
+                {mark.label}
+              </p>
+              {index < cycleMarks.length - 1 && (
+                <span className="sr-only">then</span>
+              )}
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* 3. Statutory Scope Note */}
-      <div className="space-y-2 max-w-md border-l-2 border-primary/30 pl-4">
-        <p className="text-xs font-semibold text-foreground">
-          Built Around CGST Statutory Filing Cycles
-        </p>
-        <p className="text-[11px] text-muted-foreground leading-relaxed">
-          Reconcile monthly GSTR-2B statements generated after the 14th against
-          purchase registers, track supplier GSTR-1 non-filers, and review GSTR-3B
-          Table 4 schedules prior to the 20th deadline.
-        </p>
+      {/* Bottom Statutory Attribution */}
+      <div className="relative z-10 pl-4 flex items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs font-mono text-[#f4f2ec]/50">
+        <span>CGST Rule 88D &middot; Section 16(2)(aa)</span>
+        <span>Licensed GSP pipeline</span>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ export default function NotFound() {
         <span className="inline-block px-3 py-1 rounded-full border border-border bg-muted text-xs font-mono font-bold text-muted-foreground">
           404 • Page Not Found
         </span>
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">
           We couldn&apos;t find that compliance page
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground max-w-lg mx-auto leading-relaxed">
@@ -28,7 +28,7 @@ export default function NotFound() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left pt-4">
           <Link
             href="/free-tools/offline-reconciliation"
-            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-all flex items-start gap-3"
+            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-start gap-3"
           >
             <FileSpreadsheet className="h-5 w-5 text-primary shrink-0 mt-0.5" />
             <div>
@@ -38,7 +38,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/drc-01c-notice"
-            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-all flex items-start gap-3"
+            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-start gap-3"
           >
             <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
             <div>
@@ -48,7 +48,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/gst-due-date-calendar"
-            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-all flex items-start gap-3"
+            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-start gap-3"
           >
             <Calculator className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
             <div>
@@ -58,7 +58,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/blog"
-            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-all flex items-start gap-3"
+            className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-start gap-3"
           >
             <BookOpen className="h-5 w-5 text-indigo-500 shrink-0 mt-0.5" />
             <div>

@@ -238,7 +238,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setRole("ca_firm")}
-                className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative ${
+                className={`p-4 rounded-xl border text-left transition-colors cursor-pointer relative ${
                   role === "ca_firm"
                     ? "border-primary bg-primary/5 ring-1 ring-primary shadow-xs"
                     : "border-border bg-card hover:bg-muted/40"
@@ -260,7 +260,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setRole("in_house_accountant")}
-                className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative ${
+                className={`p-4 rounded-xl border text-left transition-colors cursor-pointer relative ${
                   role === "in_house_accountant"
                     ? "border-primary bg-primary/5 ring-1 ring-primary shadow-xs"
                     : "border-border bg-card hover:bg-muted/40"
@@ -282,7 +282,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setRole("business_owner")}
-                className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative ${
+                className={`p-4 rounded-xl border text-left transition-colors cursor-pointer relative ${
                   role === "business_owner"
                     ? "border-primary bg-primary/5 ring-1 ring-primary shadow-xs"
                     : "border-border bg-card hover:bg-muted/40"
@@ -314,7 +314,7 @@ export default function OnboardingPage() {
                         key={tier}
                         type="button"
                         onClick={() => setGstinCountRange(tier)}
-                        className={`py-2 px-3 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                        className={`py-2 px-3 text-xs font-bold rounded-lg border transition-colors cursor-pointer ${
                           gstinCountRange === tier
                             ? "bg-primary text-primary-foreground border-primary"
                             : "bg-background border-border text-foreground hover:bg-muted"
@@ -381,7 +381,7 @@ export default function OnboardingPage() {
                   key={sw.id}
                   type="button"
                   onClick={() => setBooksSoftware(sw.id as BooksSoftwareType)}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative ${
+                  className={`p-4 rounded-xl border text-left transition-colors cursor-pointer relative ${
                     booksSoftware === sw.id
                       ? "border-primary bg-primary/5 ring-1 ring-primary shadow-xs"
                       : "border-border bg-card hover:bg-muted/40"
@@ -584,7 +584,7 @@ export default function OnboardingPage() {
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-bold mb-1">
                 <Check className="h-3.5 w-3.5" /> Workspace Initialized Successfully
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 Get your first reconciliation result
               </h1>
               <p className="text-xs text-muted-foreground max-w-lg mx-auto">
@@ -622,7 +622,7 @@ export default function OnboardingPage() {
                   type="button"
                   disabled={isLoading}
                   onClick={handleRunDemoRecon}
-                  className="w-full flex items-center justify-center gap-2 h-11 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-lg shadow-md transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 h-11 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-lg shadow-md transition-colors cursor-pointer"
                 >
                   {isLoading ? (
                     <>

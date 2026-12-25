@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getPublishedBlogs, BlogPost } from "@/lib/blog";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 import { Calendar, User, Clock, ChevronRight, FileText } from "lucide-react";
 
 export const revalidate = 300;
@@ -20,7 +21,16 @@ export const metadata: Metadata = {
       "Read expert guides, tax compliance insights, and industry updates on GSTR-2B reconciliation, input tax credit optimization, and CGST rules.",
     type: "website",
     url: "https://taxsolver.in/blog",
-    images: ["/og-image.jpg"],
+    siteName: "TaxSolver",
+    locale: "en_IN",
+    images: [buildOgImage("GST Reconciliation & Tax Compliance Blog | TaxSolver")],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GST Reconciliation & Tax Compliance Blog | TaxSolver",
+    description:
+      "Expert guides on GSTR-2B reconciliation, ITC protection, DRC-01C notices, and CGST compliance rules.",
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 
@@ -99,7 +109,7 @@ export default async function BlogListingPage() {
             <FileText className="h-3.5 w-3.5" />
             Knowledge Hub &amp; Resources
           </div>
-          <h1 className="text-4xl md:text-6xl font-black font-sans tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground">
+          <h1 className="text-4xl md:text-6xl font-semibold font-sans tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground">
             TaxSolver Compliance Blog
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -116,7 +126,7 @@ export default async function BlogListingPage() {
             {posts.map((post: BlogPost) => (
               <article
                 key={post.id}
-                className="group flex flex-col bg-card border border-border/80 hover:border-primary/20 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200"
+                className="group flex flex-col bg-card border border-border/80 hover:border-primary/20 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-colors duration-200"
               >
                 {/* Card Image / Placeholder */}
                 <Link href={`/blog/${post.slug}`} className="block relative overflow-hidden aspect-video">
@@ -126,7 +136,7 @@ export default async function BlogListingPage() {
                       alt={post.featuredImageAlt || post.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-102 transition-transform duration-300"
+                      className="object-cover group- transition-transform duration-300"
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-slate-900 via-zinc-900 to-indigo-950/60 flex items-center justify-center relative border-b border-border/30">
@@ -136,7 +146,7 @@ export default async function BlogListingPage() {
                     </div>
                   )}
                   {post.category && (
-                    <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-xs border border-border/50 text-[9px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded text-foreground">
+                    <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-xs border border-border/50 text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded text-foreground">
                       {post.category}
                     </span>
                   )}
@@ -180,7 +190,7 @@ export default async function BlogListingPage() {
 
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-0.5 text-[10px] font-black uppercase tracking-wider text-primary hover:gap-1.5 transition-all"
+                      className="inline-flex items-center gap-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary hover:gap-1.5 transition-colors"
                     >
                       Read Post
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -266,13 +276,13 @@ export default async function BlogListingPage() {
           <div className="shrink-0 flex gap-3">
             <Link
               href="/register"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/95 transition-all flex-1 md:flex-initial"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/95 transition-colors flex-1 md:flex-initial"
             >
               Get Free Trial
             </Link>
             <Link
               href="/free-tools/offline-reconciliation"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background hover:bg-muted px-5 text-xs font-semibold transition-all flex-1 md:flex-initial"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background hover:bg-muted px-5 text-xs font-semibold transition-colors flex-1 md:flex-initial"
             >
               Try Free Matcher
             </Link>

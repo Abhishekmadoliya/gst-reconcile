@@ -1,40 +1,40 @@
 import Link from "next/link";
-import { CheckCircle2, XCircle, ArrowRight, Scale } from "lucide-react";
+import { Check, Minus, ArrowRight } from "lucide-react";
 
 export default function CompetitorComparisonSection() {
   const features = [
     {
-      name: "Live GSTR-2B Fetch via GSP",
+      name: "Live GSTR-2B fetch via licensed GSP",
       taxsolver: true,
       others: true,
       excel: false,
     },
     {
-      name: "Direct ERP Import (Tally, Zoho)",
+      name: "Direct ERP import (Tally, Zoho, Busy)",
       taxsolver: true,
       others: true,
       excel: false,
     },
     {
-      name: "Fuzzy Delimiter & Typo Matching",
+      name: "Fuzzy delimiter and typo matching",
       taxsolver: true,
       others: false,
       excel: false,
     },
     {
-      name: "Automated Supplier Follow-up Drafts",
+      name: "Automated supplier follow-up drafts",
       taxsolver: true,
       others: false,
       excel: false,
     },
     {
-      name: "Section 50 Penalty Diagnostics",
+      name: "Section 50 penalty diagnostics",
       taxsolver: true,
       others: false,
       excel: false,
     },
     {
-      name: "Multi-Client Dashboard for CAs",
+      name: "Multi-client workspace for CA firms",
       taxsolver: true,
       others: true,
       excel: false,
@@ -44,87 +44,86 @@ export default function CompetitorComparisonSection() {
   const comparisonGuides = [
     {
       title: "ClearTax vs TaxSolver",
-      tag: "ClearTax Alternative",
+      tag: "Alternative guide",
       description:
-        "Compare workflow architecture, published INR subscription plans, and stateless offline mode.",
+        "Compare workflow architecture, published INR pricing, and stateless offline mode.",
       href: "/compare/cleartax-vs-taxsolver",
     },
     {
       title: "ExpressGST vs TaxSolver",
-      tag: "ExpressGST Alternative",
+      tag: "Alternative guide",
       description:
-        "Cloud-native autopilot vs legacy Windows desktop setups and manual portal sync.",
+        "Cloud-native reconciliation versus legacy Windows desktop setups and manual sync.",
       href: "/compare/expressgst-vs-taxsolver",
     },
     {
       title: "LEDGERS vs TaxSolver",
-      tag: "LEDGERS Alternative",
+      tag: "Alternative guide",
       description:
-        "Dedicated GSTR-2B reconciliation engine vs heavyweight all-in-one accounting software.",
+        "Dedicated GSTR-2B reconciliation engine versus heavyweight accounting suites.",
       href: "/compare/ledgers-vs-taxsolver",
     },
   ];
 
   return (
-    <section className="w-full py-16 border-b border-border bg-muted/20">
+    <section className="w-full py-16 lg:py-20 border-b border-border bg-background">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          {/* <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary mb-3">
-            <Scale className="h-3.5 w-3.5" />
-            <span>Market Benchmark Matrix</span>
-          </div> */}
-          <h2 className="text-2xl md:text-3xl font-bold font-sans text-foreground">
-            TaxSolver vs Legacy GST Tools
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-mono text-muted-foreground mb-2">
+            Market benchmark
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-medium font-sans text-foreground tracking-[-0.02em]">
+            TaxSolver compared with legacy tools
           </h2>
-          <p className="text-muted-foreground mt-3 text-sm md:text-base">
-            Why growing CA firms are switching from ClearTax, LEDGERS, and
-            error-prone Excel VLOOKUPs.
+          <p className="text-sm sm:text-base text-text-secondary mt-3 leading-relaxed">
+            Why growing CA firms move away from fragmented desktop utilities and
+            error-prone Excel VLOOKUP sheets.
           </p>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left border-collapse bg-card rounded-xl overflow-hidden shadow-sm border border-border">
-            <thead className="bg-muted text-xs uppercase text-muted-foreground font-semibold">
+        <div className="overflow-x-auto rounded-2xl border border-border-strong bg-card shadow-[var(--shadow-sm)]">
+          <table className="w-full min-w-[540px] text-sm text-left border-collapse">
+            <thead className="bg-surface-deep text-xs text-muted-foreground font-medium">
               <tr>
-                <th className="px-6 py-4 border-b border-border w-2/5">
+                <th className="px-6 py-3.5 border-b border-border w-2/5 font-medium">
                   Capability
                 </th>
-                <th className="px-6 py-4 border-b border-border w-1/5 text-center text-primary font-bold bg-primary/5">
+                <th className="px-6 py-3.5 border-b border-border w-1/5 text-center text-brand font-medium bg-brand-soft">
                   TaxSolver
                 </th>
-                <th className="px-6 py-4 border-b border-border w-1/5 text-center">
-                  Legacy Software
+                <th className="px-6 py-3.5 border-b border-border w-1/5 text-center font-medium">
+                  Legacy software
                 </th>
-                <th className="px-6 py-4 border-b border-border w-1/5 text-center">
+                <th className="px-6 py-3.5 border-b border-border w-1/5 text-center font-medium">
                   Excel VLOOKUP
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {features.map((row, idx) => (
-                <tr key={idx} className="hover:bg-muted/50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-foreground">
+              {features.map((row) => (
+                <tr key={row.name} className="hover:bg-surface-subtle transition-colors duration-150">
+                  <td className="px-6 py-4 font-medium text-foreground text-[13px]">
                     {row.name}
                   </td>
-                  <td className="px-6 py-4 text-center bg-primary/5">
+                  <td className="px-6 py-4 text-center bg-brand-soft/60">
                     {row.taxsolver ? (
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500 mx-auto" />
+                      <Check className="h-4 w-4 stroke-[2] text-brand mx-auto" aria-label="Included" />
                     ) : (
-                      <XCircle className="h-5 w-5 text-muted-foreground mx-auto" />
+                      <Minus className="h-4 w-4 stroke-[1.5] text-muted-foreground mx-auto" aria-label="Not included" />
                     )}
                   </td>
                   <td className="px-6 py-4 text-center">
                     {row.others ? (
-                      <CheckCircle2 className="h-5 w-5 text-muted-foreground mx-auto" />
+                      <Check className="h-4 w-4 stroke-[1.75] text-muted-foreground mx-auto" aria-label="Included" />
                     ) : (
-                      <XCircle className="h-5 w-5 text-muted-foreground mx-auto" />
+                      <Minus className="h-4 w-4 stroke-[1.5] text-muted-foreground/60 mx-auto" aria-label="Not included" />
                     )}
                   </td>
                   <td className="px-6 py-4 text-center">
                     {row.excel ? (
-                      <CheckCircle2 className="h-5 w-5 text-muted-foreground mx-auto" />
+                      <Check className="h-4 w-4 stroke-[1.75] text-muted-foreground mx-auto" aria-label="Included" />
                     ) : (
-                      <XCircle className="h-5 w-5 text-muted-foreground mx-auto" />
+                      <Minus className="h-4 w-4 stroke-[1.5] text-muted-foreground/60 mx-auto" aria-label="Not included" />
                     )}
                   </td>
                 </tr>
@@ -133,28 +132,28 @@ export default function CompetitorComparisonSection() {
           </table>
         </div>
 
-        {/* Detailed Competitor Breakdown Cards */}
+        {/* Comparison Guide Cards */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {comparisonGuides.map((guide, idx) => (
+          {comparisonGuides.map((guide) => (
             <Link
-              key={idx}
+              key={guide.href}
               href={guide.href}
-              className="p-5 rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-sm transition-all group flex flex-col justify-between"
+              className="p-5 rounded-xl border border-border bg-card hover:border-border-strong transition-colors duration-150 group flex flex-col justify-between shadow-[var(--shadow-xs)]"
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-mono text-muted-foreground">
                   {guide.tag}
                 </span>
-                <h3 className="text-sm font-bold text-foreground mt-3 group-hover:text-primary transition-colors">
+                <h3 className="text-sm font-medium text-foreground mt-2 group-hover:text-brand transition-colors duration-150">
                   {guide.title}
                 </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                <p className="text-[13px] text-muted-foreground mt-1.5 leading-relaxed">
                   {guide.description}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-border/60 flex items-center text-xs font-semibold text-primary group-hover:underline">
-                Read full comparison{" "}
-                <ArrowRight className="h-3.5 w-3.5 ml-1 group-hover:translate-x-0.5 transition-transform" />
+              <div className="mt-4 pt-3 border-t border-border flex items-center gap-1 text-xs font-medium text-brand">
+                <span>Read comparison</span>
+                <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-150 group-hover:translate-x-0.5" />
               </div>
             </Link>
           ))}

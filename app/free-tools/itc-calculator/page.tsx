@@ -106,7 +106,7 @@ export default function ITCCalculatorPage() {
             <Calculator className="h-3.5 w-3.5" />
             Compliance Diagnostic Utility
           </div>
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             Free GST ITC Mismatch & Interest Calculator
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -122,7 +122,7 @@ export default function ITCCalculatorPage() {
         {/* SEO In-Depth Article Content */}
         <section className="border-t border-border bg-muted/20 py-16 text-left">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight mb-6">
+            <h2 className="text-2xl md:text-3xl font-semibold font-sans tracking-tight mb-6">
               Understanding ITC Leakage, Rule 88D & Section 50 Penalties
             </h2>
             

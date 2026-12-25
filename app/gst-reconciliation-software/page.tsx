@@ -109,7 +109,7 @@ export default function SoftwareLandingPage() {
               <span className="text-foreground">GST Reconciliation Software</span>
             </nav>
 
-            <h1 className="text-4xl md:text-6xl font-black font-sans tracking-tight mb-6">
+            <h1 className="text-4xl md:text-6xl font-semibold font-sans tracking-tight mb-6">
               The Best GST Reconciliation Software for CA Firms
             </h1>
             <p className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto">
@@ -118,13 +118,13 @@ export default function SoftwareLandingPage() {
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 href="/register"
-                className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all cursor-pointer"
+                className="inline-flex h-12 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors cursor-pointer"
               >
                 Start Free 14-Day Trial
               </Link>
               <Link
                 href="/#demo"
-                className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-card px-8 text-sm font-bold text-foreground hover:bg-muted transition-all cursor-pointer gap-2"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-card px-8 text-sm font-bold text-foreground hover:bg-muted transition-colors cursor-pointer gap-2"
               >
                 Try Live Sandbox Demo <ArrowRight className="h-4 w-4" />
               </Link>
@@ -154,13 +154,13 @@ export default function SoftwareLandingPage() {
                       Large Excel workbooks often stall under multi-column VLOOKUP formulas. TaxSolver processes structured purchase sheets server-side and isolates discrepancies systematically.
                     </p>
                   </div>
-                  <div className="border-l-2 border-border pl-4 opacity-85 hover:opacity-100 hover:border-primary transition-all">
+                  <div className="border-l-2 border-border pl-4 opacity-85 hover:opacity-100 hover:border-primary transition-colors">
                     <h3 className="font-bold text-lg mb-2">Smart Fuzzy Matching</h3>
                     <p className="text-muted-foreground text-sm">
                       Invoice number typos? &quot;INV-001&quot; vs &quot;INV/001&quot;? Our Levenshtein fuzzy matching algorithm catches formatting variations that VLOOKUP misses, recovering more eligible ITC.
                     </p>
                   </div>
-                  <div className="border-l-2 border-border pl-4 opacity-85 hover:opacity-100 hover:border-primary transition-all">
+                  <div className="border-l-2 border-border pl-4 opacity-85 hover:opacity-100 hover:border-primary transition-colors">
                     <h3 className="font-bold text-lg mb-2">Automated Supplier Follow-ups</h3>
                     <p className="text-muted-foreground text-sm">
                       Stop manually emailing suppliers for missing invoices. TaxSolver groups missing 2B entries by vendor and drafts Section 16(2)(aa) email and WhatsApp notices automatically.
@@ -190,7 +190,7 @@ export default function SoftwareLandingPage() {
                       </p>
                       <p className="text-[11px] text-muted-foreground mt-0.5">GSTIN + Invoice No + Taxable Value + Tax Head</p>
                     </div>
-                    <span className="font-mono font-black text-emerald-600">11,640</span>
+                    <span className="font-mono font-semibold text-emerald-600">11,640</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/5 flex items-center justify-between">
@@ -198,7 +198,7 @@ export default function SoftwareLandingPage() {
                       <p className="font-bold text-foreground">Fuzzy Typo &amp; Delimiter Matches</p>
                       <p className="text-[11px] text-muted-foreground mt-0.5">Matched INV/26/089 (Books) ↔ INV-089 (GSTR-2B)</p>
                     </div>
-                    <span className="font-mono font-black text-amber-600">412</span>
+                    <span className="font-mono font-semibold text-amber-600">412</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-destructive/30 bg-destructive/5 flex items-center justify-between">
@@ -209,7 +209,7 @@ export default function SoftwareLandingPage() {
                       </p>
                       <p className="text-[11px] text-muted-foreground mt-0.5">Grouped by supplier GSTIN with 1-click notice dispatch</p>
                     </div>
-                    <span className="font-mono font-black text-destructive">286</span>
+                    <span className="font-mono font-semibold text-destructive">286</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-primary/30 bg-primary/5 flex items-center justify-between">
@@ -217,7 +217,7 @@ export default function SoftwareLandingPage() {
                       <p className="font-bold text-foreground">In GSTR-2B, Not in Books (Unclaimed ITC)</p>
                       <p className="text-[11px] text-muted-foreground mt-0.5">Unrecorded supplier credits ready for purchase voucher check</p>
                     </div>
-                    <span className="font-mono font-black text-primary">142</span>
+                    <span className="font-mono font-semibold text-primary">142</span>
                   </div>
                 </div>
               </div>

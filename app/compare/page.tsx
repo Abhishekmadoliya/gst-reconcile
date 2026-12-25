@@ -69,7 +69,7 @@ export default function CompareHubPage() {
             <Scale className="h-3.5 w-3.5" />
             GST Software Benchmarks
           </div>
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             Compare GST Reconciliation Platforms
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -82,7 +82,7 @@ export default function CompareHubPage() {
             <Link
               key={item.href}
               href={item.href}
-              className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-all flex flex-col justify-between text-left"
+              className="group p-6 rounded-2xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-colors flex flex-col justify-between text-left"
             >
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary px-2.5 py-0.5 rounded-full">

@@ -163,7 +163,7 @@ export const GST_SERVICES: ServiceItem[] = [
     icon: "FileText",
     tagline:
       "Accurate, reconciliation-backed GSTR-1, GSTR-3B, and annual GST return filing to protect your ITC and avoid late fees.",
-    metaTitle: "GST Return Filing Services - GSTR-1, GSTR-3B & Annual Returns | TaxSolver",
+    metaTitle: "GST Return Filing — GSTR-1, GSTR-3B & GSTR-9 | TaxSolver",
     metaDescription:
       "Reliable GST return filing services for Indian businesses. Reconcile purchase registers with GSTR-2B before filing GSTR-1, GSTR-3B, CMP-08, and GSTR-9.",
     keywords: [

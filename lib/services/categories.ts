@@ -7,18 +7,23 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortName: "GST Services",
     icon: "IndianRupee",
     tagline:
-      "End-to-end GST registration, monthly/quarterly return filing, refunds, and notice reply assistance for Indian businesses and CAs.",
+      "End-to-end GST registration (Form REG-01), monthly/quarterly return filing, refunds, and DRC-01C/ASMT-10 notice reply assistance for Indian businesses and CAs.",
     description:
-      "From getting your new GSTIN to handling complex DRC-01/ASMT-10 notices and recovering blocked Input Tax Credit refunds.",
-    metaTitle: "GST Services - Registration, Filing, Refunds & Notice Reply | TaxSolver",
+      "From getting your new 15-digit GSTIN to handling complex DRC-01/ASMT-10 notices and recovering blocked Input Tax Credit refunds.",
+    metaTitle:
+      "GST Services Online India — Registration, Filing, Refunds & Notice Reply | TaxSolver",
     metaDescription:
-      "Professional GST services in India: GST registration, GSTR-1 & GSTR-3B return filing, GST refund claims, and expert GST notice reply drafting.",
+      "Expert GST services in India: online GST registration (Form GST REG-01), GSTR-1 & GSTR-3B return filing, GST refund claims, and DRC-01C/ASMT-10 notice reply drafting.",
     keywords: [
       "GST services India",
-      "GST registration consultant",
+      "GST registration online India",
+      "get GSTIN number",
+      "Form GST REG-01 filing",
       "GST return filing service",
-      "GST notice reply",
-      "GST refund assistance",
+      "GSTR-1 GSTR-3B filing consultant",
+      "GST notice reply DRC-01C ASMT-10",
+      "GST refund claim assistance",
+      "GST registration fees and documents",
     ],
     overview: [
       "Managing Goods and Services Tax (GST) compliance accurately is essential to protect your working capital, avoid Section 50 interest penalties, and keep your GSTIN active.",
@@ -38,18 +43,23 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortName: "Income Tax",
     icon: "Calculator",
     tagline:
-      "Accurate ITR filing, income tax refunds, notice responses, and TDS/TCS compliance for individuals, professionals, and businesses.",
+      "Accurate ITR filing (FY 2026-27), income tax refunds, notice responses, and quarterly TDS/TCS compliance for individuals, professionals, and businesses.",
     description:
-      "Stay compliant with Income Tax Act obligations with expert return preparation, TDS/TCS filings, and timely representation for notices.",
-    metaTitle: "Income Tax Services - ITR Filing, Refunds, TDS/TCS & Notices | TaxSolver",
+      "Stay compliant with Income Tax Act obligations with AIS/TIS-reconciled return preparation, TDS/TCS filings, and timely representation for notices.",
+    metaTitle:
+      "Income Tax Services India — ITR Filing, Refunds, TDS/TCS & Notices | TaxSolver",
     metaDescription:
-      "Income tax consultation services in India: ITR filing, income tax refund tracking, notice replies, TDS return filing, and TCS return filing.",
+      "CA-assisted income tax services in India: ITR e-filing (ITR-1 to ITR-6), Form 26AS/AIS/TIS reconciliation, income tax refund tracking, notice replies, and quarterly TDS/TCS returns.",
     keywords: [
       "income tax services India",
-      "ITR filing consultant",
-      "TDS return filing service",
-      "TCS return filing",
-      "income tax notice reply",
+      "ITR filing online FY 2026-27",
+      "CA assisted ITR filing",
+      "business ITR filing India",
+      "ITR-6 company tax return",
+      "Form 26AS AIS TIS reconciliation",
+      "TDS return filing 24Q 26Q 27Q",
+      "TCS return filing 27EQ",
+      "income tax notice reply 143(1) 139(9)",
     ],
     overview: [
       "Income tax compliance covers more than an annual return. Businesses and salaried professionals must reconcile AIS/TIS and Form 26AS, file quarterly TDS/TCS returns on time, and respond promptly to e-Verification or defective return notices.",
@@ -69,18 +79,23 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortName: "Business Registration",
     icon: "Building2",
     tagline:
-      "Register the right business structure — from Proprietorship and Udyam to LLP, Private Limited Company, and Society registration.",
+      "Register the right business structure — from Proprietorship and MSME Udyam to LLP, Private Limited Company (SPICe+), and Society registration.",
     description:
-      "Get guided assistance with entity selection, name approval, document preparation, and statutory incorporation filings across India.",
-    metaTitle: "Business Registration Services in India | TaxSolver",
+      "Get guided assistance with entity selection, name approval, document preparation, and MCA/statutory incorporation filings across India.",
+    metaTitle:
+      "Business Registration Services Online India — Pvt Ltd, LLP, Udyam | TaxSolver",
     metaDescription:
-      "Register your business in India: Proprietorship, Partnership Firm, LLP, Private Limited Company, Society, and MSME/Udyam registration support.",
+      "Register your business in India online: Private Limited Company (SPICe+), LLP (FiLLiP), Partnership Firm, Proprietorship, Society, and MSME Udyam registration with document checklists.",
     keywords: [
       "business registration India",
-      "private limited company registration",
-      "LLP registration",
-      "MSME Udyam registration",
-      "proprietorship registration",
+      "private limited company registration online",
+      "company incorporation India SPICe+",
+      "LLP registration online FiLLiP",
+      "MSME Udyam registration online",
+      "proprietorship registration India",
+      "partnership firm deed registration",
+      "cost of private limited company registration",
+      "startup registration India",
     ],
     overview: [
       "Choosing the right legal structure impacts your tax rate, liability protection, funding readiness, and annual compliance burden.",
@@ -100,19 +115,21 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortName: "Licences & Registrations",
     icon: "Award",
     tagline:
-      "Essential statutory licences and identifiers including Trademark, FSSAI, PAN, TAN, IEC, and Digital Signature Certificates (DSC).",
+      "Essential statutory licences and identifiers including Trademark, FSSAI, PAN, TAN, IEC, and Class 3 Digital Signature Certificates (DSC).",
     description:
       "Protect your brand, enable food or import/export operations, and obtain essential tax identities with guided documentation support.",
-    metaTitle: "Licences & Registrations - Trademark, FSSAI, PAN, TAN, IEC & DSC | TaxSolver",
+    metaTitle:
+      "Licences & Registrations India — Trademark, FSSAI, PAN, TAN, IEC & DSC | TaxSolver",
     metaDescription:
-      "Apply for essential Indian business licences and registrations: Trademark, FSSAI licence, PAN card, TAN registration, IEC code, and DSC.",
+      "Apply online for essential Indian business licences: Trademark registration, FSSAI food licence (Basic/State/Central), PAN, TAN, Import Export Code (IEC), and Class 3 DSC.",
     keywords: [
       "business licences India",
-      "trademark registration",
-      "FSSAI licence",
-      "IEC registration",
-      "TAN registration",
-      "DSC digital signature",
+      "trademark registration online India",
+      "FSSAI food licence registration",
+      "import export code IEC registration",
+      "TAN registration online",
+      "PAN card application business",
+      "Class 3 DSC digital signature certificate",
     ],
     overview: [
       "Beyond entity incorporation, operating legally in India often requires specific registrations — whether you are launching a food brand, protecting your logo, exporting goods, deducting TDS, or signing MCA/GST filings digitally.",
@@ -132,18 +149,21 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortName: "Accounting & Compliance",
     icon: "BookOpen",
     tagline:
-      "Ongoing bookkeeping, payroll statutory compliance, PF registration & returns, and ESI registration & returns for growing teams.",
+      "Ongoing bookkeeping, payroll statutory compliance, EPFO/PF registration & ECR returns, and ESIC registration & returns for growing teams.",
     description:
       "Keep your books audit-ready and maintain timely EPFO/ESIC labour law compliance month after month.",
-    metaTitle: "Accounting & Compliance - Bookkeeping, PF & ESI Services | TaxSolver",
+    metaTitle:
+      "Accounting & Compliance Services — Bookkeeping, PF & ESI Returns India | TaxSolver",
     metaDescription:
-      "Reliable accounting and statutory compliance services in India: bookkeeping, PF registration and return filing, ESI registration and return filing.",
+      "Reliable accounting and statutory compliance services in India: monthly bookkeeping, bank reconciliation, EPFO PF registration & ECR return filing, and ESIC registration & returns.",
     keywords: [
-      "bookkeeping services India",
-      "PF registration",
-      "PF return filing",
-      "ESI registration",
-      "ESI return filing",
+      "bookkeeping services India SME",
+      "accounting outsourcing India",
+      "PF registration online EPFO",
+      "PF ECR return filing service",
+      "ESI registration online ESIC",
+      "ESI return filing compliance",
+      "payroll statutory compliance India",
     ],
     overview: [
       "Clean accounting records and timely statutory filings form the backbone of any compliant business. Delayed bookkeeping causes tax mismatches, while missed PF or ESI deadlines trigger interest and damages.",

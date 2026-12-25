@@ -11,67 +11,133 @@ import {
   ArrowRight,
   Database,
   Award,
+  FileCheck2,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About TaxSolver - Smart GST Reconciliation Platform & E-E-A-T Advisory",
-  description: "Learn how TaxSolver helps Chartered Accountants, corporate finance teams, and SMEs automate GSTR-2B reconciliation, audit ITC discrepancies, and manage CGST compliance.",
-  keywords: ["about TaxSolver", "GST reconciliation engine", "CA audit tool history", "GSP tax compliance software", "Abhishek Madoliya"],
+  title: "About TaxSolver — GST Reconciliation & DPDP-Aligned Architecture",
+  description:
+    "Learn how TaxSolver helps Chartered Accountants, corporate finance teams, and SMEs automate GSTR-2B reconciliation with privacy-by-design and DPDP Act, 2023 alignment.",
+  keywords: [
+    "about TaxSolver",
+    "GST reconciliation engine",
+    "DPDP compliant GST software",
+    "GSP tax compliance software",
+    "Abhishek Madoliya",
+  ],
   alternates: {
     canonical: "https://taxsolver.in/about-us",
   },
   openGraph: {
-    title: "About TaxSolver - Smart GST Reconciliation Platform",
-    description: "Learn how TaxSolver helps Chartered Accountants, corporate finance teams, and SMEs automate GSTR-2B reconciliation, audit ITC discrepancies, and manage CGST compliance.",
+    title: "About TaxSolver — GST Reconciliation Platform",
+    description:
+      "Privacy-by-design GSTR-2B reconciliation platform for Indian Chartered Accountants and finance teams.",
     type: "website",
     url: "https://taxsolver.in/about-us",
     images: ["/og-image.jpg"],
-  }
+  },
 };
 
 export default function AboutUsPage() {
   const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About TaxSolver",
-    "description": "Learn about TaxSolver's mission, engineering architecture, and leadership team dedicated to automating GST compliance for Indian businesses and CA firms.",
-    "url": "https://taxsolver.in/about-us",
-    "mainEntity": {
+    name: "About TaxSolver",
+    description:
+      "Learn about TaxSolver's mission, engineering architecture, DPDP Act alignment, and leadership team.",
+    url: "https://taxsolver.in/about-us",
+    mainEntity: {
       "@type": "Organization",
-      "name": "TaxSolver",
-      "url": "https://taxsolver.in",
-      "logo": "https://taxsolver.in/logo.png",
-      "founder": {
+      name: "TaxSolver",
+      url: "https://taxsolver.in",
+      logo: "https://taxsolver.in/logo.png",
+      founder: {
         "@type": "Person",
-        "name": "Abhishek Madoliya",
-        "jobTitle": "Founder & Lead Software Architect",
-        "email": "support@taxsolver.in",
-        "knowsAbout": [
+        name: "Abhishek Madoliya",
+        jobTitle: "Founder & Lead Software Architect",
+        email: "contact@taxsolver.in",
+        knowsAbout: [
           "GST Compliance Systems",
           "GSTR-2B Ingestion Workflows",
           "Input Tax Credit Audit Tooling",
           "FinTech Architecture",
-          "Section 50 CGST Act"
-        ]
+          "Section 50 CGST Act",
+        ],
       },
-      "address": {
+      address: {
         "@type": "PostalAddress",
-        "streetAddress": "Badarpur",
-        "addressLocality": "New Delhi",
-        "postalCode": "110044",
-        "addressCountry": "IN"
+        streetAddress: "Badarpur",
+        addressLocality: "New Delhi",
+        postalCode: "110044",
+        addressCountry: "IN",
       },
-      "knowsAbout": [
+      knowsAbout: [
         "GSTR-2B Reconciliation",
         "Rule 88D CGST Compliance",
         "DRC-01C Automated Reply",
-        "Input Tax Credit Optimization"
-      ]
-    }
+        "Input Tax Credit Optimization",
+      ],
+    },
   };
 
+  const stats = [
+    {
+      value: "3-Tier",
+      label: "Matching pipeline",
+      desc: "Exact key, normalized delimiter, and rounding tolerance checks.",
+    },
+    {
+      value: "Zero DB",
+      label: "Stateless free tool",
+      desc: "Free tool uploads are matched in memory and discarded immediately.",
+    },
+    {
+      value: "₹0",
+      label: "Open GST utilities",
+      desc: "Offline matcher, Due Date Calendar, Late Fee, and Invoice Generator.",
+    },
+    {
+      value: "TLS + AES",
+      label: "Encryption standard",
+      desc: "TLS 1.2+ in transit and AES-256 encryption at rest for tokens.",
+    },
+  ];
+
+  const capabilities = [
+    {
+      icon: Search,
+      title: "Fuzzy matching engine",
+      desc: "Handles invoice numbering prefixes, slash/delimiter variations, and minor round-off differences using deterministic and normalized scoring.",
+    },
+    {
+      icon: Lock,
+      title: "Stateless zero-retention matcher",
+      desc: "Reconcile purchase registers against GSTR-2B JSON without database persistence. Files are processed in memory and immediately discarded.",
+    },
+    {
+      icon: Database,
+      title: "Licensed GSP core",
+      desc: "Integrates through government-authorized GST Suvidha Providers (Sandbox.co.in and MasterGST) for OTP-authorized return fetching.",
+    },
+    {
+      icon: Clock,
+      title: "Supplier filing discipline",
+      desc: "Group missing-in-2B invoices by vendor GSTIN to track recurring late filers and prepare early follow-up reminders.",
+    },
+    {
+      icon: Layers,
+      title: "Rule 88D risk diagnostics",
+      desc: "Evaluate GSTR-3B vs GSTR-2B variance thresholds before filing to reduce automated DRC-01C notice exposure.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Audit-ready workpapers",
+      desc: "Export itemized schedules grouped into exact matches, variances, missing invoices, and unclaimed ITC for review.",
+    },
+  ];
+
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200">
+    <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-150">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "https://taxsolver.in" },
@@ -82,243 +148,287 @@ export default function AboutUsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
       />
-      
+
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-card/30 to-background border-b border-border/50 py-20 md:py-28 text-left">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.06),transparent)]"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <section className="border-b border-border bg-surface-subtle ledger-grid-bg py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary mb-4">
-              <Cpu className="h-3 w-3" />
-              Our Core Technology
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-brand-border bg-brand-soft text-xs font-medium text-brand mb-5">
+              <Cpu className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>About TaxSolver</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black font-sans tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground">
-              Reconciling compliance with autopilot
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium font-sans tracking-[-0.03em] text-foreground leading-[1.08] mb-5">
+              Reconciling GST compliance with clarity and privacy by design
             </h1>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              TaxSolver is an enterprise-grade reconciliation and tax auditing utility built for Chartered Accountants, corporate tax teams, and growing businesses in India. We eliminate manual VLOOKUP errors, reduce repetitive reconciliation cycles, and help protect your Input Tax Credit (ITC) from mismatch exposure.
+            <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl">
+              TaxSolver is a GSTR-2B reconciliation and statutory tax compliance
+              platform built for Chartered Accountants, corporate finance teams,
+              and growing businesses in India — engineered with transparent data
+              handling aligned to the DPDP Act, 2023.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Philosophy & Mission Section */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          
-          <div className="space-y-6">
-            <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight">
+      {/* Mission & Stats */}
+      <section className="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="space-y-4">
+            <p className="text-xs font-mono text-muted-foreground">
+              Our mission
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
               Solving the complexity of GSTR-2B matching
             </h2>
-            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-              With the introduction of strict CGST rules, claiming Input Tax Credit (ITC) has become a compliance bottleneck. Claiming ITC on missing or incorrect supplier invoices leads to costly demand notices (like DRC-01C), while failing to reconcile registers results in unclaimed cash blockages.
+            <p className="text-sm text-text-secondary leading-relaxed">
+              Under strict CGST rules, claiming Input Tax Credit (ITC) without
+              clean reconciliation leads to automated DRC-01C notices, while
+              missing supplier filings quietly lock up working capital.
             </p>
-            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-              TaxSolver was engineered to bridge this gap. By offering a stateless, zero-database free reconciliation utility alongside a full-featured GSP-connected cloud dashboard, we enable tax teams of any size to perform audits securely and easily.
+            <p className="text-sm text-text-secondary leading-relaxed">
+              TaxSolver bridges that gap with a stateless, zero-database free
+              reconciliation tool alongside a GSP-connected cloud workspace for
+              firms managing multiple client GSTINs.
             </p>
           </div>
 
-          {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-primary block">3-Tier</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Matching Pipeline</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Runs exact key, fuzzy delimiter, and rounding tolerance checks cleanly.</p>
-            </div>
-            
-            <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-emerald-500 block">Zero DB</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Stateless Free Tool</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Free tool uploads are matched in volatile memory and immediately discarded.</p>
-            </div>
-
-            <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-primary block">₹0</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Free Compliance Suite</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">Open GSTR-2B matcher, Due Date Calendar, Late Fee, and Invoice Generator.</p>
-            </div>
-
-            <div className="border border-border bg-card/30 rounded-xl p-5 shadow-xs">
-              <span className="text-2xl md:text-3xl font-black text-indigo-500 block">TLS + AES</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Transport &amp; Storage</span>
-              <p className="text-[10px] text-muted-foreground mt-1 leading-normal">HTTPS encryption in transit and AES-256 encryption for workspace credentials.</p>
-            </div>
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="border border-border bg-card rounded-2xl p-5 shadow-[var(--shadow-xs)]"
+              >
+                <span className="text-2xl sm:text-3xl font-medium text-brand block font-mono ts-num">
+                  {stat.value}
+                </span>
+                <span className="text-xs font-medium text-foreground block mt-1.5">
+                  {stat.label}
+                </span>
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                  {stat.desc}
+                </p>
+              </div>
+            ))}
           </div>
-
         </div>
       </section>
 
-      {/* Editorial & Statutory Review Standards Section */}
-      <section className="py-20 bg-card/40 border-t border-b border-border text-left">
+      {/* DPDP Act & Data Governance Section */}
+      <section className="py-16 lg:py-20 bg-surface-subtle border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary mb-3">
-              <Award className="h-3.5 w-3.5" />
-              Editorial &amp; Engineering Standards
-            </span>
-            <h2 className="text-2xl md:text-4xl font-black font-sans tracking-tight mb-4">
-              Built for Transparent, Statute-Aligned GST Workflows
+          <div className="max-w-2xl mb-10">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-brand-border bg-brand-soft text-xs font-medium text-brand mb-4">
+              <FileCheck2 className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>Data Governance &amp; DPDP Act, 2023</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+              Transparent stewardship of financial and personal data
             </h2>
-            <p className="text-xs md:text-sm text-muted-foreground">
-              How TaxSolver builds reconciliation utilities and maintains accuracy across Indian CGST rules.
+            <p className="text-sm sm:text-base text-text-secondary mt-3 leading-relaxed">
+              TaxSolver is designed around data minimization, clear purpose
+              limitation, and user control in alignment with India&apos;s
+              Digital Personal Data Protection Act, 2023.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="border border-border bg-background rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-14 w-14 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary font-black text-xl">
-                    AM
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-foreground">Abhishek Madoliya</h3>
-                    <p className="text-xs text-primary font-semibold">Founder &amp; Lead Software Architect</p>
-                    <p className="text-[11px] text-muted-foreground">GST Reconciliation Engines &amp; GSP Pipelines</p>
-                  </div>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                  Abhishek leads product architecture and compliance tooling at TaxSolver, designing normalized ERP purchase register parsers (Tally Prime, Zoho Books, Busy, Marg ERP, SAP), fuzzy invoice matching pipelines, and open statutory GST calculators.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-                <a href="mailto:support@taxsolver.in" className="font-mono hover:text-primary transition-colors">support@taxsolver.in</a>
-                <span className="font-semibold text-foreground">New Delhi, India</span>
-              </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            <div className="rounded-2xl border border-border bg-card p-6 space-y-2 shadow-[var(--shadow-xs)]">
+              <h3 className="text-sm font-medium text-foreground">
+                Purpose limitation &amp; zero selling
+              </h3>
+              <p className="text-xs sm:text-[13px] text-text-secondary leading-relaxed">
+                Purchase registers, GSTR-2B JSONs, and supplier contact details
+                are processed solely for reconciliation, reporting, and
+                user-requested actions — never sold to data brokers.
+              </p>
             </div>
+            <div className="rounded-2xl border border-border bg-card p-6 space-y-2 shadow-[var(--shadow-xs)]">
+              <h3 className="text-sm font-medium text-foreground">
+                Data Principal rights
+              </h3>
+              <p className="text-xs sm:text-[13px] text-text-secondary leading-relaxed">
+                Account holders can request access/export, correction, consent
+                withdrawal, nomination, or erasure of their data through our
+                Grievance Officer at{" "}
+                <a
+                  href="mailto:contact@taxsolver.in"
+                  className="text-brand hover:underline underline-offset-4 font-mono"
+                >
+                  contact@taxsolver.in
+                </a>
+                .
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6 space-y-2 shadow-[var(--shadow-xs)]">
+              <h3 className="text-sm font-medium text-foreground">
+                Safeguards &amp; breach readiness
+              </h3>
+              <p className="text-xs sm:text-[13px] text-text-secondary leading-relaxed">
+                Workspaces use TLS 1.2+ in transit, AES-256 encryption at rest,
+                multi-tenant isolation, and incident notification procedures
+                consistent with DPDP Act Section 8(6).
+              </p>
+            </div>
+          </div>
 
-            <div className="border border-border bg-background rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-14 w-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 font-black text-xl">
-                    ST
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-foreground">Statutory Verification Policy</h3>
-                    <p className="text-xs text-emerald-600 font-semibold">CGST Act, Rules &amp; CBIC Notifications</p>
-                    <p className="text-[11px] text-muted-foreground">Educational &amp; Compliance Documentation</p>
-                  </div>
+          <div className="mt-6 flex flex-wrap gap-4 text-xs font-medium">
+            <Link
+              href="/privacy-policy"
+              className="inline-flex items-center gap-1 text-brand hover:underline underline-offset-4"
+            >
+              <span>Read Privacy Policy &amp; DPDP Notice</span>
+              <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+            </Link>
+            <Link
+              href="/terms-of-service"
+              className="inline-flex items-center gap-1 text-brand hover:underline underline-offset-4"
+            >
+              <span>Read Terms of Service</span>
+              <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial & Leadership Standards */}
+      <section className="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-2xl mb-10">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground mb-2">
+            <Award className="h-3.5 w-3.5 stroke-[1.5] text-brand" />
+            <span>Leadership &amp; editorial standards</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+            Built for transparent, statute-aligned GST workflows
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
+          <div className="border border-border bg-card rounded-2xl p-6 shadow-[var(--shadow-xs)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-4 mb-4">
+                <div className="h-12 w-12 rounded-full bg-brand-soft border border-brand-border flex items-center justify-center text-brand font-medium text-base shrink-0">
+                  AM
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                  Every statutory date table, Section 47 late-fee bracket, Section 50(3) interest formula, and Rule 88D (Form DRC-01C) guide is cross-referenced against official CBIC notifications and GSTN return schemas. Guides are educational and do not substitute formal CA or legal representation.
-                </p>
+                <div>
+                  <h3 className="text-base font-medium text-foreground">
+                    Abhishek Madoliya
+                  </h3>
+                  <p className="text-xs text-brand font-medium">
+                    Founder, Lead Architect &amp; Grievance Officer
+                  </p>
+                </div>
               </div>
-              <div className="pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>CBIC &amp; GSTN Reference Aligned</span>
-                <span className="font-semibold text-foreground">Educational Utility</span>
+              <p className="text-[13px] text-text-secondary leading-relaxed mb-5">
+                Leads product architecture and compliance tooling at TaxSolver,
+                including ERP purchase register parsers (Tally Prime, Zoho
+                Books, Busy, Marg ERP, SAP), fuzzy invoice matching pipelines,
+                and privacy governance.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+              <a
+                href="mailto:contact@taxsolver.in"
+                className="font-mono hover:text-foreground transition-colors"
+              >
+                contact@taxsolver.in
+              </a>
+              <span>New Delhi, India</span>
+            </div>
+          </div>
+
+          <div className="border border-border bg-card rounded-2xl p-6 shadow-[var(--shadow-xs)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-4 mb-4">
+                <div className="h-12 w-12 rounded-full bg-surface-subtle border border-border flex items-center justify-center text-foreground font-medium text-base shrink-0">
+                  ST
+                </div>
+                <div>
+                  <h3 className="text-base font-medium text-foreground">
+                    Statutory verification policy
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    CGST Act, Rules &amp; CBIC notifications
+                  </p>
+                </div>
               </div>
+              <p className="text-[13px] text-text-secondary leading-relaxed mb-5">
+                Every statutory date table, Section 47 late-fee bracket, Section
+                50(3) interest formula, and Rule 88D guide is cross-referenced
+                against official CBIC notifications and GSTN schemas. Guides are
+                educational and do not substitute formal CA or legal advice.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+              <span>CBIC &amp; GSTN aligned</span>
+              <span>Educational utility</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core Capabilities Grid */}
-      <section className="py-20 bg-muted/20 border-b border-border/50 text-left">
+      {/* Core Capabilities */}
+      <section className="py-16 lg:py-20 bg-surface-subtle border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center mb-16 max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-4xl font-black font-sans tracking-tight mb-4">
-              Engineered for absolute accuracy
+          <div className="max-w-2xl mb-12">
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+              Engineered for dependable accuracy
             </h2>
-            <p className="text-xs md:text-sm text-muted-foreground">
-              TaxSolver combines multiple algorithmic modules to deliver precise discrepancy detection.
+            <p className="text-sm sm:text-base text-text-secondary mt-2">
+              Modular reconciliation tooling built for Indian GST workflows.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="space-y-4">
-              <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
-                <Search className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold">Fuzzy Matching Engine</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Handles spelling differences in supplier names, invoice numbering prefixes, and round-off discrepancies automatically using multi-key scoring models.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
-                <Lock className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold">Stateless Zero-Retention Matcher</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Reconcile your books spreadsheet against GSTR-2B JSON without database persistence. Files are processed in volatile memory over encrypted TLS channels and immediately discarded.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
-                <Database className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold">Licensed GSP Core</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Integrates directly with government-authorized GST API networks (GSPs) to pull authentic live invoice details for GSTR-2B, GSTR-3B, and GSTR-1.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
-                <Clock className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold">Supplier Filing Grades</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Track supplier filing frequency and grade their reliability, giving you instant insight into which suppliers are lagging behind on tax compliance.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
-                <Layers className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold">Notice Risk Diagnostics</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Evaluate your books mismatch percentage against strict GSTR-3B filing margins to assess notice risks under CGST Rule 88C and Rule 88D.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-primary shadow-xs">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <h3 className="text-base font-bold">Compliance-Ready Reports</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Generate itemized reports categorized cleanly into amount mismatches, missing items, and unclaimed values, exportable directly to Excel or PDF.
-              </p>
-            </div>
+            {capabilities.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <div key={cap.title} className="space-y-3">
+                  <div className="h-10 w-10 border border-border bg-card rounded-lg flex items-center justify-center text-brand shadow-[var(--shadow-xs)]">
+                    <Icon className="h-4 w-4 stroke-[1.5]" />
+                  </div>
+                  <h3 className="text-base font-medium text-foreground">
+                    {cap.title}
+                  </h3>
+                  <p className="text-[13px] text-text-secondary leading-relaxed">
+                    {cap.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
-
         </div>
       </section>
 
-      {/* Safety and Infrastructure Reassurance */}
-      <section className="py-20 max-w-5xl mx-auto px-4 text-left">
-        <div className="border border-border/80 bg-card/40 backdrop-blur-md rounded-2xl p-8 md:p-10 shadow-lg relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_300px_at_right_bottom,rgba(16,185,129,0.03),transparent)]"></div>
-          
-          <div className="relative max-w-2xl">
-            <h2 className="text-lg md:text-xl font-bold mb-3">Enterprise-Grade Security Architecture</h2>
-            <p className="text-xs text-muted-foreground leading-relaxed mb-6">
-              TaxSolver is built using cloud configurations matching banking-level guidelines. We support multi-tenant CA client workspaces, dynamic audit tracking logs, and direct database queries that guarantee your business and supplier data is always secure, isolated, and private.
+      {/* Bottom CTA */}
+      <section className="py-16 lg:py-20 max-w-5xl mx-auto px-4 sm:px-6 w-full">
+        <div className="border border-border-strong bg-card rounded-2xl p-8 md:p-10 shadow-[var(--shadow-sm)]">
+          <div className="max-w-2xl space-y-4">
+            <h2 className="text-xl sm:text-2xl font-medium text-foreground">
+              Try the zero-retention matcher or talk to our team
+            </h2>
+            <p className="text-sm text-text-secondary leading-relaxed">
+              Test GSTR-2B reconciliation statelessly in memory without creating
+              an account, or reach out with questions about CA firm workspaces
+              and DPDP Act compliance.
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/free-tools/offline-reconciliation"
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/95 transition-all"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
               >
-                Use Offline Recon
-                <ArrowRight className="h-4 w-4 ml-1.5" />
+                <span>Open offline recon</span>
+                <ArrowRight className="h-4 w-4 stroke-[1.5]" />
               </Link>
               <Link
                 href="/contact-us"
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background hover:bg-muted px-5 text-xs font-semibold transition-all"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-border-strong bg-background hover:bg-muted px-5 text-sm font-medium transition-colors"
               >
-                Talk to Support
+                Contact support
               </Link>
             </div>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

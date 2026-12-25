@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -285,7 +285,7 @@ export default function SupplierHealthTab() {
       {/* Top Header & Overview */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h1 className="text-lg font-extrabold tracking-tight text-foreground flex items-center gap-2">
+          <h1 className="text-lg font-semibold tracking-tight text-foreground flex items-center gap-2">
             <ShieldAlert className="h-5 w-5 text-rose-600" />
             Vendor Follow-up & Compliance Command Center
           </h1>
@@ -298,7 +298,7 @@ export default function SupplierHealthTab() {
         <div className="flex items-center gap-1.5 p-1 bg-muted/50 rounded-lg border border-border">
           <button
             onClick={() => setActiveTab("suppliers")}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
               activeTab === "suppliers"
                 ? "bg-background text-foreground shadow-xs border border-border/80"
                 : "text-muted-foreground hover:text-foreground"
@@ -308,7 +308,7 @@ export default function SupplierHealthTab() {
           </button>
           <button
             onClick={() => setActiveTab("history")}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
               activeTab === "history"
                 ? "bg-background text-foreground shadow-xs border border-border/80"
                 : "text-muted-foreground hover:text-foreground"
@@ -326,7 +326,7 @@ export default function SupplierHealthTab() {
             <span>Blocked / At-Risk ITC</span>
             <AlertTriangle className="h-4 w-4 text-rose-600" />
           </div>
-          <div className="text-2xl font-black text-rose-600 mt-2 font-mono">
+          <div className="text-2xl font-semibold text-rose-600 mt-2 font-mono">
             {formatINR(summary.totalAtRiskTax)}
           </div>
           <div className="text-[10px] text-muted-foreground mt-1">
@@ -339,7 +339,7 @@ export default function SupplierHealthTab() {
             <span>Suppliers Requiring Action</span>
             <Building2 className="h-4 w-4 text-amber-600" />
           </div>
-          <div className="text-2xl font-black text-foreground mt-2 font-mono">
+          <div className="text-2xl font-semibold text-foreground mt-2 font-mono">
             {summary.totalSuppliersWithDiscrepancy}
           </div>
           <div className="text-[10px] text-muted-foreground mt-1">
@@ -352,7 +352,7 @@ export default function SupplierHealthTab() {
             <span>Notices Dispatched</span>
             <Mail className="h-4 w-4 text-blue-600" />
           </div>
-          <div className="text-2xl font-black text-foreground mt-2 font-mono">
+          <div className="text-2xl font-semibold text-foreground mt-2 font-mono">
             {summary.totalNoticesDispatched}
           </div>
           <div className="text-[10px] text-muted-foreground mt-1">
@@ -365,7 +365,7 @@ export default function SupplierHealthTab() {
             <span>Settled / Resolved</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
-          <div className="text-2xl font-black text-emerald-600 mt-2 font-mono">
+          <div className="text-2xl font-semibold text-emerald-600 mt-2 font-mono">
             {summary.totalResolved}
           </div>
           <div className="text-[10px] text-muted-foreground mt-1">
@@ -493,7 +493,7 @@ export default function SupplierHealthTab() {
                         <td className="p-3 text-right">
                           <button
                             onClick={() => handleOpenNoticeModal(row)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground font-bold text-xs rounded hover:bg-primary/90 transition-all cursor-pointer shadow-xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground font-bold text-xs rounded hover:bg-primary/90 transition-colors cursor-pointer shadow-xs"
                           >
                             <Mail className="h-3.5 w-3.5" /> Prepare Notice
                           </button>
@@ -614,7 +614,7 @@ export default function SupplierHealthTab() {
             {/* Modal Title */}
             <div className="flex items-center gap-2 mb-1">
               <Mail className="h-5 w-5 text-primary" />
-              <h2 className="text-sm font-black uppercase tracking-wider text-foreground">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
                 Issue Statutory ITC Discrepancy Notice
               </h2>
             </div>
@@ -652,13 +652,13 @@ export default function SupplierHealthTab() {
                   <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-md flex items-center justify-between">
                     <div>
                       <div className="text-[10px] font-bold text-rose-600 uppercase">Blocked / At-Risk Tax</div>
-                      <div className="text-lg font-black text-rose-600 font-mono">
+                      <div className="text-lg font-semibold text-rose-600 font-mono">
                         {formatINR(selectedSupplier.atRiskTax)}
                       </div>
                     </div>
                     <div className="text-right">
                       <div className="text-[10px] font-bold text-muted-foreground uppercase">Discrepancy Invoices</div>
-                      <div className="text-sm font-black text-foreground font-mono">
+                      <div className="text-sm font-semibold text-foreground font-mono">
                         {selectedSupplier.mismatchCount + selectedSupplier.missingCount} invoices
                       </div>
                     </div>
@@ -803,7 +803,7 @@ export default function SupplierHealthTab() {
                 type="submit"
                 form="notice-form"
                 disabled={sendNoticeMutation.isPending}
-                className="inline-flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground text-xs font-bold rounded-md hover:bg-primary/90 transition-all cursor-pointer shadow-xs disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground text-xs font-bold rounded-md hover:bg-primary/90 transition-colors cursor-pointer shadow-xs disabled:opacity-60"
               >
                 {sendNoticeMutation.isPending ? (
                   <>

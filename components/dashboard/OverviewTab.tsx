@@ -162,7 +162,7 @@ export default function OverviewTab({
         {/* Card 1: GSP status */}
         <div className="p-4 bg-card border border-border rounded-sm relative group select-none flex flex-col justify-between">
           <div>
-            <p className="text-[8px] font-extrabold text-muted-foreground uppercase tracking-widest leading-none">
+            <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-widest leading-none">
               GSP Link Status
             </p>
             <h3 className="text-base font-bold font-sans text-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
@@ -185,7 +185,7 @@ export default function OverviewTab({
         <div className="p-4 bg-card border border-border rounded-sm relative group select-none flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center">
-              <p className="text-[8px] font-extrabold text-muted-foreground uppercase tracking-widest leading-none">
+              <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-widest leading-none">
                 Matched ITC (Ready)
               </p>
               {latestJob && (
@@ -201,7 +201,7 @@ export default function OverviewTab({
           <div className="mt-3">
             <div className="w-full bg-muted rounded-none h-1 overflow-hidden">
               <div
-                className="bg-success h-full transition-all duration-300"
+                className="bg-success h-full transition-colors duration-300"
                 style={{ width: `${latestJob ? matchedPct : 0}%` }}
               ></div>
             </div>
@@ -217,7 +217,7 @@ export default function OverviewTab({
         <div className="p-4 bg-card border border-border rounded-sm relative group select-none flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center">
-              <p className="text-[8px] font-extrabold text-muted-foreground uppercase tracking-widest leading-none">
+              <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-widest leading-none">
                 At-Risk ITC (Errors)
               </p>
               {latestJob && (
@@ -233,7 +233,7 @@ export default function OverviewTab({
           <div className="mt-3">
             <div className="w-full bg-muted rounded-none h-1 overflow-hidden">
               <div
-                className="bg-warn h-full transition-all duration-300"
+                className="bg-warn h-full transition-colors duration-300"
                 style={{ width: `${latestJob ? atRiskPct : 0}%` }}
               ></div>
             </div>
@@ -249,7 +249,7 @@ export default function OverviewTab({
         <div className="p-4 bg-card border border-border rounded-sm relative group select-none flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-center">
-              <p className="text-[8px] font-extrabold text-muted-foreground uppercase tracking-widest leading-none">
+              <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-widest leading-none">
                 Unclaimed ITC (2B Only)
               </p>
               {latestJob && (
@@ -265,7 +265,7 @@ export default function OverviewTab({
           <div className="mt-3">
             <div className="w-full bg-muted rounded-none h-1 overflow-hidden">
               <div
-                className="bg-info h-full transition-all duration-300"
+                className="bg-info h-full transition-colors duration-300"
                 style={{ width: `${latestJob ? unclaimedPct : 0}%` }}
               ></div>
             </div>
@@ -400,7 +400,7 @@ export default function OverviewTab({
                           router.push(`/dashboard/reconcile/${job.id}`);
                         }
                       }}
-                      className={`p-2 border border-border rounded-sm text-left transition-all ${
+                      className={`p-2 border border-border rounded-sm text-left transition-colors ${
                         job.status === "done"
                           ? "hover:border-primary cursor-pointer bg-muted/10 hover:bg-muted/30"
                           : "bg-muted/5"

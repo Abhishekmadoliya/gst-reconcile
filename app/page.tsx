@@ -11,6 +11,7 @@ import SupplierMatrix from "@/components/landing/SupplierMatrix";
 import PricingSection from "@/components/landing/PricingSection";
 import LatestBlogsSection from "@/components/landing/LatestBlogsSection";
 import FAQSection from "@/components/landing/FAQSection";
+import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -27,7 +28,16 @@ export const metadata: Metadata = {
       "Automated GSTR-2B reconciliation software for CA firms. Match purchase registers against GSTR-2B, spot ITC mismatches, and prepare GSTR-3B schedules.",
     type: "website",
     url: "https://taxsolver.in",
-    images: ["/og-image.jpg"],
+    siteName: "TaxSolver",
+    locale: "en_IN",
+    images: [buildOgImage("GSTR-2B Reconciliation Software for CA Firms | TaxSolver")],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
+    description:
+      "Automated GSTR-2B reconciliation software for Indian CA firms. Match purchase registers against GSTR-2B, detect ITC mismatches, and prepare GSTR-3B schedules.",
+    images: [DEFAULT_OG_IMAGE_URL],
   },
 };
 
@@ -75,7 +85,7 @@ export default function Home() {
     description:
       "India's GST reconciliation and tax compliance platform for Chartered Accountants, corporate finance teams, and SMEs.",
     telephone: "+91-9310069214",
-    email: "support@taxsolver.in",
+    email: "contact@taxsolver.in",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Badarpur",
@@ -88,7 +98,7 @@ export default function Home() {
         "@type": "ContactPoint",
         telephone: "+91-9310069214",
         contactType: "customer support",
-        email: "support@taxsolver.in",
+        email: "contact@taxsolver.in",
         areaServed: "IN",
         availableLanguage: ["English", "Hindi"],
       },

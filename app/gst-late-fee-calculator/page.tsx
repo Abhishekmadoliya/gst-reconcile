@@ -110,7 +110,7 @@ export default function GstLateFeeCalculatorPage() {
             <Calculator className="h-3.5 w-3.5" />
             Free GST Tool
           </div>
-          <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4">
+          <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4">
             GST Late Fee &amp; Interest Calculator
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -125,7 +125,7 @@ export default function GstLateFeeCalculatorPage() {
         <section className="border-t border-border bg-muted/20 py-16 text-left">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div>
-              <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight mb-3">
+              <h2 className="text-2xl md:text-3xl font-semibold font-sans tracking-tight mb-3">
                 Understanding Section 47 Late Fees &amp; Section 50 Interest Caps
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">

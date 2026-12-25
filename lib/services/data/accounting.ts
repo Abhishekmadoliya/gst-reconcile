@@ -10,14 +10,16 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
     icon: "Wallet",
     tagline:
       "Monthly ledger maintenance, bank & vendor reconciliation, and audit-ready financial statements for Indian SMEs.",
-    metaTitle: "Bookkeeping & Accounting Services for SMEs in India | TaxSolver",
+    metaTitle: "Bookkeeping Services India — Monthly Accounting | TaxSolver",
     metaDescription:
-      "Outsource your monthly bookkeeping and accounting. Clean Tally/Zoho Books maintenance, bank reconciliations, GST-ready ledgers, and P&L/Balance Sheet reports.",
+      "Monthly bookkeeping services in India for SMEs and startups. Tally Prime and Zoho Books maintenance, bank reconciliation, GST-ready ledgers, and P&L reporting.",
     keywords: [
       "bookkeeping services India",
-      "outsourced accounting SME",
-      "Tally bookkeeping service",
-      "Zoho Books accounting",
+      "monthly accounting services SME",
+      "outsourced bookkeeping India",
+      "Tally Prime bookkeeping service",
+      "Zoho Books accounting service",
+      "GST ready ledger maintenance",
     ],
     overview: {
       heading: "What is Bookkeeping?",
@@ -122,6 +124,11 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
         answer:
           "Yes. Bookkeeping prepares clean, reconciled financial records. Statutory/tax audits are conducted separately by a practising Chartered Accountant where applicable.",
       },
+      {
+        question: "Do you handle GST and TDS reconciliation as part of monthly bookkeeping?",
+        answer:
+          "Yes. Monthly closes include purchase register matching against GSTR-2B, bank statement reconciliation, and checking TDS deduction ledgers before quarterly return deadlines.",
+      },
     ],
     related: [
       "gst/return-filing",
@@ -139,14 +146,16 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
     icon: "UserCheck",
     tagline:
       "EPFO establishment registration via Shram Suvidha portal to obtain your PF Code Number smoothly.",
-    metaTitle: "PF (EPFO) Registration Services Online in India | TaxSolver",
+    metaTitle: "PF Registration Online — EPFO Code Number India | TaxSolver",
     metaDescription:
-      "Register your business with EPFO for Provident Fund (PF) compliance. Guided support through the Shram Suvidha portal to obtain your Establishment PF Code.",
+      "Apply for PF registration online via the Shram Suvidha portal. Guided EPFO establishment registration to get your PF Code Number with documents checklist.",
     keywords: [
       "PF registration online",
       "EPFO registration India",
       "Shram Suvidha PF code",
-      "provident fund registration",
+      "provident fund registration documents",
+      "EPFO establishment code allotment",
+      "PF registration for private limited company",
     ],
     overview: {
       heading: "What is PF (EPFO) Registration?",
@@ -247,6 +256,16 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
         answer:
           "Yes. PF covers retirement savings (generally 20+ employees), while ESI covers medical/health insurance benefits (generally 10+ employees, subject to state rules and wage ceilings).",
       },
+      {
+        question: "What is the government fee for EPFO PF registration?",
+        answer:
+          "There is zero government fee for obtaining an EPFO Establishment Code through the Shram Suvidha portal. Only professional assistance fees apply if you engage a consultant.",
+      },
+      {
+        question: "Do directors need a DSC to register for PF online?",
+        answer:
+          "Yes, a valid Class 3 Digital Signature Certificate (DSC) of the authorised signatory is typically required on the EPFO Unified Employer Portal to approve employee KYC and file monthly ECR returns.",
+      },
     ],
     related: [
       "accounting/pf-returns",
@@ -269,9 +288,11 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
       "Stay compliant with monthly PF return filing (ECR) on the EPFO Unified Portal. Includes UAN mapping, wage sheet checks, and timely challan generation.",
     keywords: [
       "PF return filing",
-      "monthly ECR filing",
-      "EPFO return service",
-      "PF compliance monthly",
+      "monthly ECR filing EPFO",
+      "EPFO return service India",
+      "PF compliance monthly due date",
+      "TRRN challan generation",
+      "UAN onboarding support",
     ],
     overview: {
       heading: "What is PF Return Filing?",
@@ -370,6 +391,16 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
         answer:
           "Consult your advisor regarding Nil compliance and portal updates if your company received a PF code during incorporation and has not yet hired 20 employees.",
       },
+      {
+        question: "What is the penalty for late PF ECR filing or payment?",
+        answer:
+          "Late PF deposit attracts Section 7Q interest at 12% per annum on the overdue amount plus Section 14B damages depending on the duration of delay.",
+      },
+      {
+        question: "What is the difference between an ECR file and a TRRN challan?",
+        answer:
+          "The ECR (Electronic Challan cum Return) contains employee-wise wage and contribution data. Once validated on the EPFO portal, it generates a TRRN (Temporary Return Reference Number) used to make the online bank payment.",
+      },
     ],
     related: [
       "accounting/pf-registration",
@@ -387,20 +418,23 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
     icon: "HeartPulse",
     tagline:
       "ESIC establishment registration via Shram Suvidha / ESIC portal to obtain your 17-digit Employer Code.",
-    metaTitle: "ESI (ESIC) Registration Services Online in India | TaxSolver",
+    metaTitle: "ESI Registration Online — 17-Digit ESIC Code | TaxSolver",
     metaDescription:
-      "Get guided help for ESIC establishment registration in India. Obtain your 17-digit ESI Employer Code for employee medical and social security compliance.",
+      "Complete ESI registration online in India via Shram Suvidha and ESIC portals. Get your 17-digit Employer Code, C-11 letter, and e-Pehchan employee onboarding.",
     keywords: [
       "ESI registration online",
       "ESIC registration India",
-      "17-digit ESI code",
+      "17-digit ESI employer code",
       "employee state insurance registration",
+      "ESIC C-11 registration letter",
+      "e-Pehchan card employee registration",
     ],
     overview: {
       heading: "What is ESI Registration?",
       paragraphs: [
-        "Employees' State Insurance (ESI) is a social security and health insurance scheme managed by the Employees' State Insurance Corporation (ESIC) providing medical, sickness, maternity, and disability benefits to covered employees.",
-        "Eligible establishments must register online to obtain a unique 17-digit ESIC Employer Code and enrol covered employees with Insurance Numbers (e-Pehchan).",
+        "Employees' State Insurance (ESI) is a social security and health insurance scheme managed by the Employees' State Insurance Corporation (ESIC) providing medical, sickness, maternity, disablement, and dependent benefits to covered employees and their families.",
+        "Eligible establishments must complete ESI registration online to obtain a unique 17-digit ESIC Employer Code (C-11 letter) and enrol covered employees earning up to the statutory wage ceiling with Insurance Numbers (e-Pehchan cards).",
+        "Under current notified rates, the standard ESI contribution is 3.25% by the employer and 0.75% by the employee on gross monthly wages, payable through the ESIC Employer Portal.",
       ],
       highlights: [
         "Online filing via Shram Suvidha / ESIC portal",
@@ -494,6 +528,16 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
         answer:
           "Usually an employee continues to remain covered until the end of the ongoing 6-month contribution period (April–September or October–March).",
       },
+      {
+        question: "What are the current ESI contribution rates for employers and employees?",
+        answer:
+          "Under standard notified rates, employers contribute 3.25% of gross wages and employees contribute 0.75% of gross wages (total 4.0%). Employees earning up to the prescribed low-wage exemption threshold are exempt from the employee share.",
+      },
+      {
+        question: "What is the ESIC C-11 registration letter?",
+        answer:
+          "Form C-11 is the official registration confirmation issued by ESIC after approving an establishment application. It displays your 17-digit Employer Code and effective date of coverage.",
+      },
     ],
     related: [
       "accounting/esi-returns",
@@ -511,20 +555,22 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
     icon: "FileText",
     tagline:
       "Monthly ESIC contribution filing, employee IP number updates, challan generation, and compliance tracking.",
-    metaTitle: "ESI Return Filing & Monthly Contribution Services | TaxSolver",
+    metaTitle: "ESI Return Filing — Monthly ESIC Contributions | TaxSolver",
     metaDescription:
-      "Accurate monthly ESI contribution filing on the ESIC portal. Stay compliant with employee registrations, challan generation, and timely payments.",
+      "Monthly ESI return filing and ESIC contribution compliance in India. Employee IP number updates, wage sheet uploads, challan generation, and timely payments.",
     keywords: [
       "ESI return filing",
-      "monthly ESIC filing",
-      "ESIC challan generation",
-      "ESI compliance service",
+      "monthly ESIC contribution filing",
+      "ESIC challan generation online",
+      "ESI compliance service India",
+      "ESI due date 15th",
+      "IP number e-Pehchan update",
     ],
     overview: {
       heading: "What is ESI Return Filing?",
       paragraphs: [
-        "Employers registered under ESIC must file monthly contribution details reporting each covered employee's working days and gross wages, and deposit the combined employee and employer contribution online.",
-        "Timely filing keeps employees' medical benefits active and protects the employer from interest and statutory damages.",
+        "Employers registered under ESIC must file monthly contribution details reporting each covered employee's working days and gross wages, and deposit the combined employee (0.75%) and employer (3.25%) contribution online before the 15th of the following month.",
+        "Accurate monthly ESI filing keeps employees' cash and medical benefits uninterrupted, prevents double deductions, and protects the employer from statutory interest (12% p.a.) and damages under the ESI Act.",
       ],
       highlights: [
         "Monthly contribution calculation and Excel upload on ESIC portal",
@@ -616,6 +662,16 @@ export const ACCOUNTING_SERVICES: ServiceItem[] = [
         question: "Are the half-yearly ESI returns still filed separately?",
         answer:
           "ESIC transitioned to online monthly contribution filing; maintaining accurate monthly uploads ensures records are updated across both contribution periods (April–September and October–March).",
+      },
+      {
+        question: "What happens if an employer misses the 15th monthly ESI due date?",
+        answer:
+          "Delayed ESI contribution payments attract simple interest at 12% per annum for each day of delay, plus discretionary statutory damages depending on the length of default.",
+      },
+      {
+        question: "Can we file a Nil ESI return if no covered employee worked during a month?",
+        answer:
+          "Yes. If you hold an active ESIC code with zero covered employees or zero wages in a month, a Nil contribution record should be marked on the ESIC portal to avoid non-compliance notices.",
       },
     ],
     related: [

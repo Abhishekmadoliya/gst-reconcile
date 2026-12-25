@@ -7,6 +7,7 @@ import {
   getCategoryBySlug,
   getServicesByCategory,
 } from "@/lib/services";
+import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICE_CATEGORIES.map((category) => ({
@@ -34,7 +35,15 @@ export async function generateMetadata({
       description: category.metaDescription,
       type: "website",
       url,
-      images: ["/og-image.jpg"],
+      siteName: "TaxSolver",
+      locale: "en_IN",
+      images: [buildOgImage(category.metaTitle)],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.metaTitle,
+      description: category.metaDescription,
+      images: [DEFAULT_OG_IMAGE_URL],
     },
   };
 }
@@ -61,6 +70,7 @@ export default async function ServiceCategoryPage({
     name: category.name,
     description: category.metaDescription,
     url: `https://taxsolver.in/services/${category.slug}`,
+    numberOfItems: services.length,
     itemListElement: services.map((svc, idx) => ({
       "@type": "ListItem",
       position: idx + 1,

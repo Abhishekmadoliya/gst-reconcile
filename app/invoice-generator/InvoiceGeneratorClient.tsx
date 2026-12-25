@@ -370,7 +370,7 @@ export default function InvoiceGeneratorClient() {
           </svg>
         </div>
 
-        <h1 className="text-[36px] md:text-[44px] font-black text-[#111827] tracking-tight z-10 max-w-2xl leading-[1.15] mb-4">
+        <h1 className="text-[36px] md:text-[44px] font-semibold text-[#111827] tracking-tight z-10 max-w-2xl leading-[1.15] mb-4">
           Free GST Invoice Generator Online
         </h1>
         <p className="text-[13px] md:text-[14px] text-gray-600 z-10 max-w-[620px] leading-relaxed mx-auto font-medium">
@@ -868,7 +868,7 @@ export default function InvoiceGeneratorClient() {
                     <span>{fmt(totalCcess)}</span>
                   </div>
                   <div
-                    className="flex justify-between px-1.5 py-2.5 mt-1 border-t-2 text-[17px] font-extrabold text-gray-900"
+                    className="flex justify-between px-1.5 py-2.5 mt-1 border-t-2 text-[17px] font-semibold text-gray-900"
                     style={{ borderColor: theme }}
                   >
                     <span>Total</span>
@@ -903,7 +903,7 @@ export default function InvoiceGeneratorClient() {
                   <button
                     key={c}
                     onClick={() => setTheme(c)}
-                    className={`w-5 h-5 rounded-full border-2 border-white transition-all outline outline-2 ${theme === c ? "scale-110" : "outline-transparent"}`}
+                    className={`w-5 h-5 rounded-full border-2 border-white transition-colors outline outline-2 ${theme === c ? "scale-110" : "outline-transparent"}`}
                     style={{
                       backgroundColor: c,
                       outlineColor: theme === c ? c : "transparent",
@@ -974,7 +974,7 @@ export default function InvoiceGeneratorClient() {
 
           <button
             onClick={() => saveDraft(false)}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2.5 font-bold text-sm shadow-md transition-all active:translate-y-px"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2.5 font-bold text-sm shadow-md transition-colors active:translate-y-px"
           >
             Save Invoice
           </button>
@@ -997,7 +997,7 @@ export default function InvoiceGeneratorClient() {
 
       {/* Toast */}
       <div
-        className={`fixed bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-[13px] font-semibold z-[99] transition-all duration-300 no-print ${toastMsg ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"}`}
+        className={`fixed bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2 rounded-lg text-[13px] font-semibold z-[99] transition-colors duration-300 no-print ${toastMsg ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"}`}
       >
         {toastMsg}
       </div>

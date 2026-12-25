@@ -155,7 +155,7 @@ export default function DRC01CNoticePage() {
             <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-destructive/20 text-destructive mb-6">
               <AlertTriangle className="h-8 w-8" />
             </div>
-            <h1 className="text-3xl md:text-5xl font-black font-sans tracking-tight mb-4 text-destructive">
+            <h1 className="text-3xl md:text-5xl font-semibold font-sans tracking-tight mb-4 text-destructive">
               DRC-01C Notice Guide & Compliance Autopilot
             </h1>
             <p className="text-base md:text-lg text-foreground/80 max-w-2xl mx-auto leading-relaxed">
@@ -171,7 +171,7 @@ export default function DRC01CNoticePage() {
             {/* Section 1 */}
             <div className="space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-destructive/10 text-destructive text-xs font-black shrink-0">1</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-destructive/10 text-destructive text-xs font-semibold shrink-0">1</span>
                 What is Form GST DRC-01C and Rule 88D?
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -197,7 +197,7 @@ export default function DRC01CNoticePage() {
             {/* Section 2 */}
             <div className="space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">2</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">2</span>
                 Two Resolution Pathways in Part B of DRC-01C
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -226,7 +226,7 @@ export default function DRC01CNoticePage() {
             {/* Section 3 */}
             <div className="space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">3</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">3</span>
                 Pre-Approved Valid Justification Reasons in Part B
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -263,7 +263,7 @@ export default function DRC01CNoticePage() {
             {/* Section 4 */}
             <div className="space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-3 border-b border-border pb-3">
-                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-black shrink-0">4</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold shrink-0">4</span>
                 Calculating Section 50 Interest Exposure
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -288,7 +288,7 @@ export default function DRC01CNoticePage() {
 
         {/* Step-by-Step Resolution Guide */}
         <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 text-left">
-          <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight mb-8">
+          <h2 className="text-2xl md:text-3xl font-semibold font-sans tracking-tight mb-8">
             How to File DRC-01C Part B: Step-by-Step
           </h2>
           <div className="space-y-4">
@@ -351,7 +351,7 @@ export default function DRC01CNoticePage() {
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-sm leading-relaxed">
             The best defense against Rule 88D mismatch intimations is pre-filing reconciliation. TaxSolver matches GSTR-2B against purchase registers so your GSTR-3B Table 4 claims stay aligned prior to submission.
           </p>
-          <Link href="/register" className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-2">
+          <Link href="/register" className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-xs font-bold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-2">
             Automate Reconciliation with TaxSolver <ArrowRight className="h-4 w-4" />
           </Link>
         </section>

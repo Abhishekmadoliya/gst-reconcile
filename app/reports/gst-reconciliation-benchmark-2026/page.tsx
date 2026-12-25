@@ -78,7 +78,7 @@ export default function BenchmarkReportPage() {
             <FileText className="h-3.5 w-3.5" />
             Statutory Compliance & Technical Audit Framework
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black font-sans tracking-tight mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-semibold font-sans tracking-tight mb-4 leading-tight">
             GST Reconciliation & ITC Mismatch Compliance Framework
           </h1>
           <p className="text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6">
@@ -91,19 +91,19 @@ export default function BenchmarkReportPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/free-tools/offline-reconciliation"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-all gap-1.5"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors gap-1.5"
             >
               Run Free Offline Recon <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/drc-01c-notice"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted transition-all"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
             >
               DRC-01C Notice Guide
             </Link>
             <Link
               href="/free-tools/itc-calculator"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted transition-all"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
             >
               ITC Interest Calculator
             </Link>
@@ -114,17 +114,17 @@ export default function BenchmarkReportPage() {
         <section className="max-w-4xl mx-auto px-4 sm:px-6 mb-16">
           <div className="grid sm:grid-cols-3 gap-6">
             <div className="border border-border bg-card p-6 rounded-2xl shadow-xs text-left">
-              <span className="text-2xl sm:text-3xl font-black text-amber-500 block">&gt;10% or &gt;₹1L</span>
+              <span className="text-2xl sm:text-3xl font-semibold text-amber-500 block">&gt;10% or &gt;₹1L</span>
               <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Rule 88D Trigger</span>
               <p className="text-xs text-muted-foreground mt-2 leading-relaxed">Automated intimation in Form DRC-01C Part A is triggered when GSTR-3B Table 4(A)(5) exceeds GSTR-2B by both 10% and ₹1,00,000.</p>
             </div>
             <div className="border border-border bg-card p-6 rounded-2xl shadow-xs text-left">
-              <span className="text-2xl sm:text-3xl font-black text-primary block">7 Days</span>
+              <span className="text-2xl sm:text-3xl font-semibold text-primary block">7 Days</span>
               <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Part B Reply Window</span>
               <p className="text-xs text-muted-foreground mt-2 leading-relaxed">Taxpayers must either pay the differential tax with interest via DRC-03 or submit acceptable statutory explanations in Part B.</p>
             </div>
             <div className="border border-border bg-card p-6 rounded-2xl shadow-xs text-left">
-              <span className="text-2xl sm:text-3xl font-black text-red-500 block">18% p.a.</span>
+              <span className="text-2xl sm:text-3xl font-semibold text-red-500 block">18% p.a.</span>
               <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mt-1">Section 50(3) Interest</span>
               <p className="text-xs text-muted-foreground mt-2 leading-relaxed">Mandatory interest charged on wrongfully availed and utilized ITC from date of claim until reversal via DRC-03.</p>
             </div>
@@ -216,7 +216,7 @@ export default function BenchmarkReportPage() {
             </div>
             <Link
               href="/free-tools/offline-reconciliation"
-              className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shrink-0 shadow hover:bg-primary/90 transition-all"
+              className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shrink-0 shadow hover:bg-primary/90 transition-colors"
             >
               Start Free Offline Audit
             </Link>

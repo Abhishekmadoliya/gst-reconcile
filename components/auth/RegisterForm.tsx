@@ -126,7 +126,7 @@ export default function RegisterForm() {
     <div className="w-full max-w-sm space-y-6">
       {/* Header */}
       <div className="space-y-1.5 text-left">
-        {/* <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider mb-1">
+        {/* <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold uppercase tracking-wider mb-1">
           <Sparkles className="h-3 w-3" />
           14-Day Free Trial &bull; Practitioner Plan (₹0)
         </div> */}

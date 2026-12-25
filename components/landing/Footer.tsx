@@ -9,7 +9,6 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   const pathname = usePathname();
 
-  // Hide the marketing footer on dashboard workspace and auth pages
   if (
     pathname?.startsWith("/dashboard") ||
     pathname === "/login" ||
@@ -19,90 +18,113 @@ export default function Footer() {
     return null;
   }
 
+  const columns = [
+    {
+      title: "Services",
+      links: [
+        { label: "All services", href: "/services", highlight: true },
+        { label: "GST services", href: "/services/gst" },
+        { label: "Income tax", href: "/services/income-tax" },
+        { label: "Business registration", href: "/services/business-registration" },
+        { label: "Licences", href: "/services/licences" },
+        { label: "Accounting", href: "/services/accounting" },
+      ],
+    },
+    {
+      title: "Product",
+      links: [
+        { label: "Software features", href: "/gst-reconciliation-software" },
+        { label: "Offline reconciliation", href: "/free-tools/offline-reconciliation" },
+        { label: "ITC penalty calculator", href: "/free-tools/itc-calculator" },
+        { label: "Due date calendar", href: "/gst-due-date-calendar" },
+        { label: "Late fee calculator", href: "/gst-late-fee-calculator" },
+        { label: "Invoice generator", href: "/invoice-generator" },
+        { label: "ERP integrations", href: "/integrations" },
+        { label: "Pricing", href: "/pricing" },
+      ],
+    },
+    {
+      title: "Compare",
+      links: [
+        { label: "ClearTax vs TaxSolver", href: "/compare/cleartax-vs-taxsolver" },
+        { label: "ExpressGST vs TaxSolver", href: "/compare/expressgst-vs-taxsolver" },
+        { label: "LEDGERS vs TaxSolver", href: "/compare/ledgers-vs-taxsolver" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { label: "2026 benchmark report", href: "/reports/gst-reconciliation-benchmark-2026", highlight: true },
+        { label: "GSTR-2B guide", href: "/gstr-2b-reconciliation" },
+        { label: "DRC-01C notice reply", href: "/drc-01c-notice" },
+        { label: "Tax blog", href: "/blog" },
+        { label: "All free tools", href: "/free-tools" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About us", href: "/about-us" },
+        { label: "Contact us", href: "/contact-us" },
+        { label: "Privacy policy", href: "/privacy-policy" },
+        { label: "Terms of service", href: "/terms-of-service" },
+      ],
+    },
+  ];
+
   return (
-    <footer className="bg-card border-t border-border mt-auto transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-
-          {/* Logo & Compliance Info */}
-          <div className="space-y-3 max-w-sm text-left">
-            <Link href="/" className="flex items-center gap-2 font-mono font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity">
-              <TaxSolverLogo size={28} />
+    <footer className="bg-surface-subtle border-t border-border mt-auto transition-colors duration-150">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link
+              href="/"
+              className="inline-flex items-center hover:opacity-85 transition-opacity duration-150"
+            >
+              <TaxSolverLogo size={24} />
             </Link>
-            <p className="text-[10px] text-muted-foreground leading-normal">
-              An enterprise-grade reconciliation utility for Chartered Accountants, corporate tax teams, and SMEs. Reconcile invoices, track vendor filing history, and prevent ITC tax leakage.
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
+              GSTR-2B reconciliation and statutory tax compliance workspace for Chartered Accountants, corporate finance teams, and SMEs across India.
             </p>
-            <div className="flex items-center gap-1 text-[9px] text-muted-foreground font-medium">
-              <ShieldCheck className="h-3.5 w-3.5 text-success shrink-0" />
-              <span>Partnered with Sandbox.co.in / MasterGST licensed GSPs.</span>
+            <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+              <ShieldCheck className="h-4 w-4 stroke-[1.5] text-brand shrink-0" />
+              <span>Partnered with Sandbox.co.in and MasterGST licensed GSPs</span>
             </div>
           </div>
 
-          {/* Links Grid */}
-          <div className="flex flex-wrap gap-8 md:gap-12">
-            <div className="space-y-2 text-left">
-              <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Services</h5>
-              <ul className="space-y-1.5 text-[10px]">
-                <li><Link href="/services" className="text-muted-foreground hover:text-foreground transition-colors font-semibold text-primary">All Services</Link></li>
-                <li><Link href="/services/gst" className="text-muted-foreground hover:text-foreground transition-colors">GST Services</Link></li>
-                <li><Link href="/services/income-tax" className="text-muted-foreground hover:text-foreground transition-colors">Income Tax Services</Link></li>
-                <li><Link href="/services/business-registration" className="text-muted-foreground hover:text-foreground transition-colors">Business Registration</Link></li>
-                <li><Link href="/services/licences" className="text-muted-foreground hover:text-foreground transition-colors">Licences &amp; Registrations</Link></li>
-                <li><Link href="/services/accounting" className="text-muted-foreground hover:text-foreground transition-colors">Accounting &amp; Compliance</Link></li>
-              </ul>
-            </div>
-
-            <div className="space-y-2 text-left">
-              <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Product</h5>
-              <ul className="space-y-1.5 text-[10px]">
-                <li><Link href="/gst-reconciliation-software" className="text-muted-foreground hover:text-foreground transition-colors">Software Features</Link></li>
-                <li><Link href="/free-tools/offline-reconciliation" className="text-muted-foreground hover:text-foreground transition-colors">Free Offline Recon</Link></li>
-                <li><Link href="/free-tools/itc-calculator" className="text-muted-foreground hover:text-foreground transition-colors">ITC Penalty Calculator</Link></li>
-                <li><Link href="/gst-due-date-calendar" className="text-muted-foreground hover:text-foreground transition-colors">Due Date Calendar</Link></li>
-                <li><Link href="/gst-late-fee-calculator" className="text-muted-foreground hover:text-foreground transition-colors">Late Fee Calculator</Link></li>
-                <li><Link href="/invoice-generator" className="text-muted-foreground hover:text-foreground transition-colors">Free Invoice Generator</Link></li>
-                <li><Link href="/free-tools" className="text-muted-foreground hover:text-foreground transition-colors">All Free GST Tools</Link></li>
-                <li><Link href="/integrations" className="text-muted-foreground hover:text-foreground transition-colors">ERP Integrations</Link></li>
-                <li><Link href="/pricing" className="text-muted-foreground hover:text-foreground transition-colors">Pricing</Link></li>
-              </ul>
-            </div>
-
-            <div className="space-y-2 text-left">
-              <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Compare</h5>
-              <ul className="space-y-1.5 text-[10px]">
-                <li><Link href="/compare/cleartax-vs-taxsolver" className="text-muted-foreground hover:text-foreground transition-colors">ClearTax vs TaxSolver</Link></li>
-                <li><Link href="/compare/expressgst-vs-taxsolver" className="text-muted-foreground hover:text-foreground transition-colors">ExpressGST vs TaxSolver</Link></li>
-                <li><Link href="/compare/ledgers-vs-taxsolver" className="text-muted-foreground hover:text-foreground transition-colors">LEDGERS vs TaxSolver</Link></li>
-              </ul>
-            </div>
-
-            <div className="space-y-2 text-left">
-              <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Resources</h5>
-              <ul className="space-y-1.5 text-[10px]">
-                <li><Link href="/reports/gst-reconciliation-benchmark-2026" className="text-muted-foreground hover:text-foreground transition-colors font-semibold text-primary">2026 Benchmark Report</Link></li>
-                <li><Link href="/gstr-2b-reconciliation" className="text-muted-foreground hover:text-foreground transition-colors">GSTR-2B Guide</Link></li>
-                <li><Link href="/drc-01c-notice" className="text-muted-foreground hover:text-foreground transition-colors">DRC-01C Notice Reply</Link></li>
-                <li><Link href="/blog" className="text-muted-foreground hover:text-foreground transition-colors">Tax Blog</Link></li>
-              </ul>
-            </div>
-
-            <div className="space-y-2 text-left">
-              <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Company</h5>
-              <ul className="space-y-1.5 text-[10px]">
-                <li><Link href="/about-us" className="text-muted-foreground hover:text-foreground transition-colors">About Us</Link></li>
-                <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-foreground transition-colors">Terms of Service</Link></li>
-                <li><Link href="/contact-us" className="text-muted-foreground hover:text-foreground transition-colors">Contact Us</Link></li>
-              </ul>
-            </div>
+          {/* Navigation Columns */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8">
+            {columns.map((col) => (
+              <div key={col.title} className="space-y-3">
+                <h5 className="text-xs font-medium text-foreground">
+                  {col.title}
+                </h5>
+                <ul className="space-y-2 text-[13px]">
+                  {col.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className={`transition-colors duration-150 ${
+                          link.highlight
+                            ? "text-brand hover:underline underline-offset-4 font-medium"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-
         </div>
 
-        {/* Copyright divider */}
-        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[9px] text-muted-foreground">
+        {/* Copyright Row */}
+        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
           <span>&copy; {currentYear} TaxSolver. All rights reserved.</span>
-          <span>Made for Indian tax professionals. Secure, reliable, and compliant.</span>
+          <span className="font-mono">New Delhi, IN &middot; Built for Indian tax professionals</span>
         </div>
       </div>
     </footer>

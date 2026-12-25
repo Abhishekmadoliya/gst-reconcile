@@ -58,7 +58,6 @@ export default function Header() {
     };
   }, []);
 
-  // Lock body scroll when mobile drawer is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -70,7 +69,6 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // Hide the marketing header on dashboard workspace and auth pages
   if (
     pathname?.startsWith("/dashboard") ||
     pathname === "/login" ||
@@ -83,72 +81,72 @@ export default function Header() {
   const softwareItems = [
     {
       title: "GSTR-2B Engine",
-      description: "Automated invoice matching & ITC protection",
+      description: "Automated invoice matching and ITC protection",
       href: "/gstr-2b-reconciliation",
-      icon: <Layers className="h-4 w-4 text-emerald-500" />,
+      icon: Layers,
     },
     {
       title: "Offline Reconciliation",
       description: "Stateless zero-DB GSTR-2B matcher",
       href: "/free-tools/offline-reconciliation",
-      icon: <FileSpreadsheet className="h-4 w-4 text-primary" />,
+      icon: FileSpreadsheet,
     },
     {
       title: "ITC Mismatch Calculator",
       description: "Calculate Section 50 interest exposure",
       href: "/free-tools/itc-calculator",
-      icon: <Calculator className="h-4 w-4 text-emerald-500" />,
+      icon: Calculator,
     },
     {
       title: "GST Due Date Calendar",
-      description: "FY 2026-27 compliance cutoffs & reminders",
+      description: "FY 2026-27 compliance cutoffs and reminders",
       href: "/gst-due-date-calendar",
-      icon: <Calendar className="h-4 w-4 text-indigo-500" />,
+      icon: Calendar,
     },
     {
-      title: "Late Fee & Interest Calculator",
-      description: "CGST/SGST late fees & 18% p.a. interest",
+      title: "Late Fee Calculator",
+      description: "CGST/SGST late fees and 18% p.a. interest",
       href: "/gst-late-fee-calculator",
-      icon: <Scale className="h-4 w-4 text-amber-500" />,
+      icon: Scale,
     },
     {
       title: "GST Invoice Generator",
-      description: "Generate compliant tax invoices & print PDF",
+      description: "Generate compliant tax invoices and print PDF",
       href: "/invoice-generator",
-      icon: <FileText className="h-4 w-4 text-blue-500" />,
+      icon: FileText,
     },
     {
       title: "Compare TaxSolver",
-      description: "vs ClearTax, ExpressGST & LEDGERS",
+      description: "vs ClearTax, ExpressGST and LEDGERS",
       href: "/compare/cleartax-vs-taxsolver",
-      icon: <GitCompareArrows className="h-4 w-4 text-purple-500" />,
+      icon: GitCompareArrows,
     },
   ];
 
   const resourceItems = [
     {
       title: "Tax Blog",
-      description: "Latest GST, Income Tax & compliance guides",
+      description: "GST, Income Tax and compliance guides",
       href: "/blog",
-      icon: <BookOpen className="h-4 w-4 text-emerald-500" />,
+      icon: BookOpen,
     },
     {
       title: "DRC-01C Notice Guide",
-      description: "Rule 88D 7-day reply procedure & DRC-03",
+      description: "Rule 88D 7-day reply procedure and DRC-03",
       href: "/drc-01c-notice",
-      icon: <Wrench className="h-4 w-4 text-purple-500" />,
+      icon: Wrench,
     },
     {
       title: "2026 Benchmark Report",
-      description: "GST reconciliation trends & insights",
+      description: "GST reconciliation trends and insights",
       href: "/reports/gst-reconciliation-benchmark-2026",
-      icon: <BarChart3 className="h-4 w-4 text-blue-500" />,
+      icon: BarChart3,
     },
     {
       title: "All Free GST Tools",
-      description: "Calculators, templates & offline utilities",
+      description: "Calculators, templates and offline utilities",
       href: "/free-tools",
-      icon: <FileSpreadsheet className="h-4 w-4 text-amber-500" />,
+      icon: FileSpreadsheet,
     },
   ];
 
@@ -177,29 +175,27 @@ export default function Header() {
     pathname === "/drc-01c-notice";
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/80 transition-colors duration-200">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/85 transition-colors duration-150">
       <div
         ref={navRef}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 relative"
       >
         {/* Logo + Desktop Nav */}
-        <div className="flex items-center gap-6 lg:gap-8">
+        <div className="flex items-center gap-6 lg:gap-8 min-w-0">
           <Link
             href="/"
             onClick={closeAll}
-            className="flex items-center gap-2 font-mono font-semibold tracking-tight text-lg text-foreground hover:opacity-95 transition-opacity shrink-0"
+            className="flex items-center shrink-0 hover:opacity-85 transition-opacity duration-150"
           >
-            <TaxSolverLogo size={28} />
+            <TaxSolverLogo size={24} />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
             <Link
               href="/"
               onClick={closeAll}
-              className={`text-xs font-medium transition-colors hover:text-foreground py-1 ${
-                pathname === "/"
-                  ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                  : "text-muted-foreground"
+              className={`h-9 px-3 inline-flex items-center rounded-lg text-[13px] font-medium transition-colors duration-150 hover:bg-muted/80 hover:text-foreground ${
+                pathname === "/" ? "text-foreground bg-muted/60" : "text-muted-foreground"
               }`}
             >
               Home
@@ -211,91 +207,94 @@ export default function Header() {
                 type="button"
                 onClick={() => toggleMenu("software")}
                 aria-expanded={openMenu === "software"}
-                className={`text-xs font-medium transition-colors hover:text-foreground inline-flex items-center gap-1 py-1 cursor-pointer ${
-                  isSoftwareActive
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                className={`h-9 px-3 inline-flex items-center gap-1 rounded-lg text-[13px] font-medium transition-colors duration-150 hover:bg-muted/80 hover:text-foreground cursor-pointer ${
+                  isSoftwareActive || openMenu === "software"
+                    ? "text-foreground bg-muted/60"
                     : "text-muted-foreground"
                 }`}
               >
                 <span>Software</span>
                 <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-150 ${
+                  className={`h-3.5 w-3.5 stroke-[1.5] transition-transform duration-150 ${
                     openMenu === "software" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {openMenu === "software" && (
-                <div className="absolute top-full left-0 mt-3 w-[340px] rounded-2xl border border-border bg-card p-2.5 shadow-2xl z-50 animate-in fade-in-50 zoom-in-95">
+                <div className="absolute top-full left-0 mt-2 w-[340px] rounded-xl border border-border-strong bg-popover p-2 shadow-[var(--shadow-lg)] z-50 ts-enter">
                   <div className="grid grid-cols-1 gap-0.5">
-                    {softwareItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={closeAll}
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-muted/70 transition-colors group"
-                      >
-                        <div className="h-8 w-8 rounded-lg bg-muted/80 border border-border/60 flex items-center justify-center shrink-0 mt-0.5 group-hover:border-emerald-500/30">
-                          {item.icon}
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            {item.title}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
-                            {item.description}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
+                    {softwareItems.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeAll}
+                          className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-muted transition-colors duration-150 group"
+                        >
+                          <div className="h-8 w-8 rounded-md bg-muted border border-border flex items-center justify-center shrink-0 text-muted-foreground group-hover:text-brand group-hover:border-brand-border transition-colors duration-150">
+                            <Icon className="h-4 w-4 stroke-[1.5]" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[13px] font-medium text-foreground group-hover:text-brand transition-colors duration-150">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground leading-snug mt-0.5">
+                              {item.description}
+                            </p>
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Services 5-Category Mega Menu */}
+            {/* Services Mega Menu */}
             <div>
               <button
                 type="button"
                 onClick={() => toggleMenu("services")}
                 aria-expanded={openMenu === "services"}
-                className={`text-xs font-medium transition-colors hover:text-foreground inline-flex items-center gap-1 py-1 cursor-pointer ${
-                  isServicesActive
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                className={`h-9 px-3 inline-flex items-center gap-1 rounded-lg text-[13px] font-medium transition-colors duration-150 hover:bg-muted/80 hover:text-foreground cursor-pointer ${
+                  isServicesActive || openMenu === "services"
+                    ? "text-foreground bg-muted/60"
                     : "text-muted-foreground"
                 }`}
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-150 ${
+                  className={`h-3.5 w-3.5 stroke-[1.5] transition-transform duration-150 ${
                     openMenu === "services" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {openMenu === "services" && (
-                <div className="absolute top-full left-4 right-4 mt-2 rounded-2xl border border-border bg-card shadow-2xl z-50 p-6 animate-in fade-in-50 zoom-in-95">
-                  <div className="grid grid-cols-3 gap-x-8 gap-y-7">
+                <div className="absolute top-full left-4 right-4 mt-2 rounded-2xl border border-border-strong bg-popover shadow-[var(--shadow-lg)] z-50 p-6 ts-enter">
+                  <div className="grid grid-cols-3 gap-x-8 gap-y-6">
                     {MEGA_MENU_GROUPS.map((group) => (
-                      <div key={group.category.slug} className="space-y-3">
+                      <div key={group.category.slug} className="space-y-2.5">
                         <Link
                           href={`/services/${group.category.slug}`}
                           onClick={closeAll}
-                          className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                          className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground hover:text-brand transition-colors duration-150"
                         >
                           <ServiceIcon
                             name={group.category.icon}
-                            className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+                            className="h-4 w-4 stroke-[1.5] text-brand shrink-0"
                           />
                           <span>{group.category.shortName}</span>
                         </Link>
-                        <ul className="space-y-1.5">
+                        <ul className="space-y-1">
                           {group.links.map((link) => (
                             <li key={link.href}>
                               <Link
                                 href={link.href}
                                 onClick={closeAll}
-                                className="block text-[13px] text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors py-0.5"
+                                className="block text-[13px] text-muted-foreground hover:text-foreground transition-colors duration-150 py-1"
                               >
                                 {link.label}
                               </Link>
@@ -305,26 +304,25 @@ export default function Header() {
                       </div>
                     ))}
 
-                    {/* Need assistance? card (matching desktop mega menu design) */}
-                    <div className="rounded-2xl border border-border bg-muted/60 dark:bg-zinc-900/90 p-5 flex flex-col justify-between gap-4">
-                      <div className="space-y-2.5">
-                        <div className="h-9 w-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                          <Headset className="h-5 w-5" />
+                    <div className="rounded-xl border border-border bg-surface-subtle p-5 flex flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <div className="h-9 w-9 rounded-lg bg-brand-soft border border-brand-border flex items-center justify-center text-brand">
+                          <Headset className="h-4 w-4 stroke-[1.5]" />
                         </div>
-                        <h4 className="text-base font-bold text-foreground">
+                        <h4 className="text-sm font-medium text-foreground">
                           Need assistance?
                         </h4>
                         <p className="text-xs text-muted-foreground leading-relaxed">
-                          Discuss your tax or business compliance requirements.
+                          Discuss your tax or business compliance requirements with a specialist.
                         </p>
                       </div>
                       <Link
                         href="/services#consult"
                         onClick={closeAll}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-brand hover:underline underline-offset-4"
                       >
                         <span>Contact an expert</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
                       </Link>
                     </div>
                   </div>
@@ -338,43 +336,46 @@ export default function Header() {
                 type="button"
                 onClick={() => toggleMenu("resources")}
                 aria-expanded={openMenu === "resources"}
-                className={`text-xs font-medium transition-colors hover:text-foreground inline-flex items-center gap-1 py-1 cursor-pointer ${
-                  isResourcesActive
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                className={`h-9 px-3 inline-flex items-center gap-1 rounded-lg text-[13px] font-medium transition-colors duration-150 hover:bg-muted/80 hover:text-foreground cursor-pointer ${
+                  isResourcesActive || openMenu === "resources"
+                    ? "text-foreground bg-muted/60"
                     : "text-muted-foreground"
                 }`}
               >
                 <span>Resources</span>
                 <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-150 ${
+                  className={`h-3.5 w-3.5 stroke-[1.5] transition-transform duration-150 ${
                     openMenu === "resources" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {openMenu === "resources" && (
-                <div className="absolute top-full left-0 mt-3 w-80 rounded-2xl border border-border bg-card p-2.5 shadow-2xl z-50 animate-in fade-in-50 zoom-in-95">
+                <div className="absolute top-full left-0 mt-2 w-80 rounded-xl border border-border-strong bg-popover p-2 shadow-[var(--shadow-lg)] z-50 ts-enter">
                   <div className="grid grid-cols-1 gap-0.5">
-                    {resourceItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={closeAll}
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-muted/70 transition-colors group"
-                      >
-                        <div className="h-8 w-8 rounded-lg bg-muted/80 border border-border/60 flex items-center justify-center shrink-0 mt-0.5 group-hover:border-emerald-500/30">
-                          {item.icon}
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            {item.title}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
-                            {item.description}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
+                    {resourceItems.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeAll}
+                          className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-muted transition-colors duration-150 group"
+                        >
+                          <div className="h-8 w-8 rounded-md bg-muted border border-border flex items-center justify-center shrink-0 text-muted-foreground group-hover:text-brand group-hover:border-brand-border transition-colors duration-150">
+                            <Icon className="h-4 w-4 stroke-[1.5]" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[13px] font-medium text-foreground group-hover:text-brand transition-colors duration-150">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-muted-foreground leading-snug mt-0.5">
+                              {item.description}
+                            </p>
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -383,25 +384,21 @@ export default function Header() {
             <Link
               href="/pricing"
               onClick={closeAll}
-              className={`text-xs font-medium transition-colors hover:text-foreground py-1 ${
-                pathname === "/pricing"
-                  ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                  : "text-muted-foreground"
+              className={`h-9 px-3 inline-flex items-center gap-2 rounded-lg text-[13px] font-medium transition-colors duration-150 hover:bg-muted/80 hover:text-foreground ${
+                pathname === "/pricing" ? "text-foreground bg-muted/60" : "text-muted-foreground"
               }`}
             >
-              Pricing
-              <span className="ml-1.5 inline-block text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                14d Free
+              <span>Pricing</span>
+              <span className="text-[11px] font-mono font-medium px-1.5 py-0.5 rounded bg-brand-soft text-brand border border-brand-border leading-none">
+                PayG
               </span>
             </Link>
 
             <Link
               href="/contact-us"
               onClick={closeAll}
-              className={`text-xs font-medium transition-colors hover:text-foreground py-1 ${
-                pathname === "/contact-us"
-                  ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                  : "text-muted-foreground"
+              className={`h-9 px-3 inline-flex items-center rounded-lg text-[13px] font-medium transition-colors duration-150 hover:bg-muted/80 hover:text-foreground ${
+                pathname === "/contact-us" ? "text-foreground bg-muted/60" : "text-muted-foreground"
               }`}
             >
               Contact
@@ -410,48 +407,41 @@ export default function Header() {
         </div>
 
         {/* Right Actions Panel */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <ThemeToggle />
 
           {isAuthenticated && user ? (
-            <div className="hidden sm:flex items-center gap-2.5">
-              <div className="hidden xl:flex flex-col text-right">
-                <span className="text-[10px] font-bold text-foreground truncate max-w-[130px]">
-                  {user.name}
-                </span>
-                <span className="text-[9px] text-muted-foreground truncate max-w-[130px]">
-                  {user.firmName || "CA Firm"}
-                </span>
-              </div>
+            <div className="hidden sm:flex items-center gap-2">
               <Link
                 href="/dashboard"
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors cursor-pointer"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-[13px] font-medium text-primary-foreground hover:opacity-90 transition-opacity duration-150 cursor-pointer"
               >
                 Dashboard
               </Link>
               <button
+                type="button"
                 onClick={() => logout()}
-                className="inline-flex h-9 w-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg border border-border bg-card hover:bg-muted text-foreground text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
                 title="Sign Out"
+                aria-label="Sign out"
               >
-                <LogOut className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">Sign Out</span>
+                <LogOut className="h-4 w-4 stroke-[1.5]" />
               </button>
             </div>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 href="/login"
-                className="inline-flex h-9 items-center justify-center rounded-lg border border-border bg-card px-3 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+                className="inline-flex h-9 items-center justify-center rounded-lg px-3 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors duration-150"
               >
-                Sign In
+                Sign in
               </Link>
               <Link
                 href="/services#consult"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors whitespace-nowrap"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-[13px] font-medium text-primary-foreground hover:opacity-90 transition-opacity duration-150 whitespace-nowrap"
               >
-                <span>Book Consultation</span>
-                <ArrowRight className="h-3 w-3" />
+                <span>Book consultation</span>
+                <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
               </Link>
             </div>
           )}
@@ -462,21 +452,25 @@ export default function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors duration-150 cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4 stroke-[1.5]" />
+            ) : (
+              <Menu className="h-4 w-4 stroke-[1.5]" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer with Accordion Sections */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-background/98 backdrop-blur-md border-t border-border overflow-y-auto">
+        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-background border-t border-border overflow-y-auto">
           <div className="max-w-lg mx-auto px-4 py-5 space-y-2 pb-16">
             <Link
               href="/"
               onClick={closeAll}
-              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+              className="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium text-foreground hover:bg-muted transition-colors duration-150"
             >
               Home
             </Link>
@@ -486,65 +480,64 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() =>
-                  setMobileSection((prev) =>
-                    prev === "software" ? null : "software"
-                  )
+                  setMobileSection((prev) => (prev === "software" ? null : "software"))
                 }
                 aria-expanded={mobileSection === "software"}
-                className="w-full flex items-center justify-between px-3.5 py-3 text-sm font-semibold text-foreground cursor-pointer"
+                className="w-full min-h-[44px] flex items-center justify-between px-4 text-sm font-medium text-foreground cursor-pointer"
               >
                 <span>Software</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-muted-foreground transition-transform ${
+                  className={`h-4 w-4 stroke-[1.5] text-muted-foreground transition-transform duration-150 ${
                     mobileSection === "software" ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {mobileSection === "software" && (
-                <div className="border-t border-border px-2 py-2 space-y-1 bg-muted/20">
-                  {softwareItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeAll}
-                      className="flex items-center gap-3 rounded-lg px-2.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
-                    >
-                      {item.icon}
-                      <span>{item.title}</span>
-                    </Link>
-                  ))}
+                <div className="border-t border-border p-2 space-y-1 bg-surface-subtle">
+                  {softwareItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeAll}
+                        className="flex min-h-[40px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-foreground hover:bg-muted transition-colors duration-150"
+                      >
+                        <Icon className="h-4 w-4 stroke-[1.5] text-muted-foreground shrink-0" />
+                        <span>{item.title}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
               )}
             </div>
 
-            {/* Mobile Services Nested Accordion (5 categories) */}
+            {/* Mobile Services Accordion */}
             <div className="rounded-xl border border-border bg-card overflow-hidden">
               <button
                 type="button"
                 onClick={() =>
-                  setMobileSection((prev) =>
-                    prev === "services" ? null : "services"
-                  )
+                  setMobileSection((prev) => (prev === "services" ? null : "services"))
                 }
                 aria-expanded={mobileSection === "services"}
-                className="w-full flex items-center justify-between px-3.5 py-3 text-sm font-semibold text-foreground cursor-pointer"
+                className="w-full min-h-[44px] flex items-center justify-between px-4 text-sm font-medium text-foreground cursor-pointer"
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-muted-foreground transition-transform ${
+                  className={`h-4 w-4 stroke-[1.5] text-muted-foreground transition-transform duration-150 ${
                     mobileSection === "services" ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {mobileSection === "services" && (
-                <div className="border-t border-border divide-y divide-border bg-muted/20">
+                <div className="border-t border-border divide-y divide-border bg-surface-subtle">
                   <Link
                     href="/services"
                     onClick={closeAll}
-                    className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                    className="flex min-h-[44px] items-center justify-between px-4 text-[13px] font-medium text-brand"
                   >
-                    <span>View All Services</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>View all services</span>
+                    <ArrowRight className="h-4 w-4 stroke-[1.5]" />
                   </Link>
 
                   {MEGA_MENU_GROUPS.map((group) => {
@@ -554,41 +547,39 @@ export default function Header() {
                         <button
                           type="button"
                           onClick={() =>
-                            setMobileServiceCat(
-                              isCatOpen ? null : group.category.slug
-                            )
+                            setMobileServiceCat(isCatOpen ? null : group.category.slug)
                           }
                           aria-expanded={isCatOpen}
-                          className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-foreground cursor-pointer"
+                          className="w-full min-h-[44px] flex items-center justify-between px-4 text-[13px] font-medium text-foreground cursor-pointer"
                         >
-                          <span className="inline-flex items-center gap-2">
+                          <span className="inline-flex items-center gap-2.5">
                             <ServiceIcon
                               name={group.category.icon}
-                              className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+                              className="h-4 w-4 stroke-[1.5] text-brand"
                             />
                             {group.category.shortName}
                           </span>
                           <ChevronDown
-                            className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${
+                            className={`h-4 w-4 stroke-[1.5] text-muted-foreground transition-transform duration-150 ${
                               isCatOpen ? "rotate-180" : ""
                             }`}
                           />
                         </button>
                         {isCatOpen && (
-                          <div className="pl-8 pr-3 pb-2.5 space-y-1.5">
+                          <div className="pl-10 pr-4 pb-3 space-y-1">
                             <Link
                               href={`/services/${group.category.slug}`}
                               onClick={closeAll}
-                              className="block py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+                              className="block py-1.5 text-[13px] font-medium text-brand"
                             >
-                              {group.category.name} Overview →
+                              {group.category.name} overview
                             </Link>
                             {group.links.map((link) => (
                               <Link
                                 key={link.href}
                                 href={link.href}
                                 onClick={closeAll}
-                                className="block py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                                className="block py-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors duration-150"
                               >
                                 {link.label}
                               </Link>
@@ -607,33 +598,34 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() =>
-                  setMobileSection((prev) =>
-                    prev === "resources" ? null : "resources"
-                  )
+                  setMobileSection((prev) => (prev === "resources" ? null : "resources"))
                 }
                 aria-expanded={mobileSection === "resources"}
-                className="w-full flex items-center justify-between px-3.5 py-3 text-sm font-semibold text-foreground cursor-pointer"
+                className="w-full min-h-[44px] flex items-center justify-between px-4 text-sm font-medium text-foreground cursor-pointer"
               >
                 <span>Resources</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-muted-foreground transition-transform ${
+                  className={`h-4 w-4 stroke-[1.5] text-muted-foreground transition-transform duration-150 ${
                     mobileSection === "resources" ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {mobileSection === "resources" && (
-                <div className="border-t border-border px-2 py-2 space-y-1 bg-muted/20">
-                  {resourceItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeAll}
-                      className="flex items-center gap-3 rounded-lg px-2.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
-                    >
-                      {item.icon}
-                      <span>{item.title}</span>
-                    </Link>
-                  ))}
+                <div className="border-t border-border p-2 space-y-1 bg-surface-subtle">
+                  {resourceItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeAll}
+                        className="flex min-h-[40px] items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-foreground hover:bg-muted transition-colors duration-150"
+                      >
+                        <Icon className="h-4 w-4 stroke-[1.5] text-muted-foreground shrink-0" />
+                        <span>{item.title}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -641,50 +633,50 @@ export default function Header() {
             <Link
               href="/pricing"
               onClick={closeAll}
-              className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+              className="flex min-h-[44px] items-center justify-between rounded-xl px-4 text-sm font-medium text-foreground hover:bg-muted transition-colors duration-150"
             >
               <span>Pricing</span>
-              <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                14d Free
+              <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-brand-soft text-brand border border-brand-border">
+                PayG
               </span>
             </Link>
 
             <Link
               href="/contact-us"
               onClick={closeAll}
-              className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+              className="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium text-foreground hover:bg-muted transition-colors duration-150"
             >
               Contact
             </Link>
 
-            {/* Mobile CTAs */}
-            <div className="pt-4 border-t border-border space-y-2.5">
+            <div className="pt-4 mt-2 border-t border-border space-y-2.5">
               <Link
                 href="/services#consult"
                 onClick={closeAll}
-                className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow"
+                className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground"
               >
-                <span>Book Consultation</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>Book consultation</span>
+                <ArrowRight className="h-4 w-4 stroke-[1.5]" />
               </Link>
               {isAuthenticated && user ? (
                 <div className="flex gap-2">
                   <Link
                     href="/dashboard"
                     onClick={closeAll}
-                    className="flex-1 inline-flex h-10 items-center justify-center rounded-xl border border-border bg-card text-xs font-semibold text-foreground"
+                    className="flex-1 inline-flex h-11 items-center justify-center rounded-xl border border-border bg-card text-sm font-medium text-foreground"
                   >
                     Dashboard
                   </Link>
                   <button
+                    type="button"
                     onClick={() => {
                       logout();
                       closeAll();
                     }}
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 text-xs font-semibold text-foreground cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-foreground cursor-pointer"
                   >
-                    <LogOut className="h-3.5 w-3.5" />
-                    Sign Out
+                    <LogOut className="h-4 w-4 stroke-[1.5]" />
+                    <span>Sign out</span>
                   </button>
                 </div>
               ) : (
@@ -692,16 +684,16 @@ export default function Header() {
                   <Link
                     href="/login"
                     onClick={closeAll}
-                    className="inline-flex h-10 items-center justify-center rounded-xl border border-border bg-card text-xs font-semibold text-foreground"
+                    className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-card text-sm font-medium text-foreground"
                   >
-                    Sign In
+                    Sign in
                   </Link>
                   <Link
                     href="/register"
                     onClick={closeAll}
-                    className="inline-flex h-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-xs font-semibold text-emerald-700 dark:text-emerald-300"
+                    className="inline-flex h-11 items-center justify-center rounded-xl border border-brand-border bg-brand-soft text-sm font-medium text-brand"
                   >
-                    Try 14d Free
+                    Create account
                   </Link>
                 </div>
               )}
