@@ -41,6 +41,18 @@ export default function Footer() {
           {/* Links Grid */}
           <div className="flex flex-wrap gap-8 md:gap-12">
             <div className="space-y-2 text-left">
+              <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Services</h5>
+              <ul className="space-y-1.5 text-[10px]">
+                <li><Link href="/services" className="text-muted-foreground hover:text-foreground transition-colors font-semibold text-primary">All Services</Link></li>
+                <li><Link href="/services/gst" className="text-muted-foreground hover:text-foreground transition-colors">GST Services</Link></li>
+                <li><Link href="/services/income-tax" className="text-muted-foreground hover:text-foreground transition-colors">Income Tax Services</Link></li>
+                <li><Link href="/services/business-registration" className="text-muted-foreground hover:text-foreground transition-colors">Business Registration</Link></li>
+                <li><Link href="/services/licences" className="text-muted-foreground hover:text-foreground transition-colors">Licences &amp; Registrations</Link></li>
+                <li><Link href="/services/accounting" className="text-muted-foreground hover:text-foreground transition-colors">Accounting &amp; Compliance</Link></li>
+              </ul>
+            </div>
+
+            <div className="space-y-2 text-left">
               <h5 className="text-[10px] font-bold uppercase tracking-wider text-foreground">Product</h5>
               <ul className="space-y-1.5 text-[10px]">
                 <li><Link href="/gst-reconciliation-software" className="text-muted-foreground hover:text-foreground transition-colors">Software Features</Link></li>

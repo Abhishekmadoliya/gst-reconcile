@@ -40,7 +40,7 @@ export default function ContactUsClient() {
     setError(null);
 
     try {
-      await addDoc(collection(db, "offline_leads"), {
+      const payload = {
         name: name.trim(),
         email: email.trim().toLowerCase(),
         phone: phone.trim(),
@@ -48,8 +48,17 @@ export default function ContactUsClient() {
         subject: subject,
         message: message.trim(),
         createdAt: new Date().toISOString(),
-        source: "contact_us"
-      });
+        source: "contact_us",
+      };
+
+      await addDoc(collection(db, "offline_leads"), payload);
+
+      // Fire Resend email notification (non-blocking if email service isn't configured yet)
+      fetch("/api/send-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch((err) => console.error("Email notification error:", err));
 
       setIsSuccess(true);
       // Reset form

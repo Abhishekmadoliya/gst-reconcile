@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ALL_SERVICES, SERVICE_CATEGORIES } from "@/lib/services";
 
 export const dynamic = "force-static";
 
@@ -37,6 +38,19 @@ export async function GET() {
     { path: "contact-us", lastmod: "2026-11-26", changefreq: "monthly", priority: "0.6" },
     { path: "privacy-policy", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" },
     { path: "terms-of-service", lastmod: "2026-11-26", changefreq: "yearly", priority: "0.4" },
+    { path: "services", lastmod: "2026-12-25", changefreq: "weekly", priority: "0.95" },
+    ...SERVICE_CATEGORIES.map((category) => ({
+      path: `services/${category.slug}`,
+      lastmod: "2026-12-25",
+      changefreq: "weekly",
+      priority: "0.9",
+    })),
+    ...ALL_SERVICES.map((service) => ({
+      path: `services/${service.category}/${service.slug}`,
+      lastmod: "2026-12-25",
+      changefreq: "monthly",
+      priority: service.priority <= 8 ? "0.85" : "0.8",
+    })),
   ];
 
   const urlsXml = staticPages
