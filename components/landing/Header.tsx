@@ -175,7 +175,8 @@ export default function Header() {
     pathname === "/drc-01c-notice";
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/85 transition-colors duration-150">
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/85 transition-colors duration-150">
       <div
         ref={navRef}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 relative"
@@ -462,8 +463,9 @@ export default function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (rendered outside <header> so backdrop-filter doesn't trap position: fixed) */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-background border-t border-border overflow-y-auto">
           <div className="max-w-lg mx-auto px-4 py-5 space-y-2 pb-16">
@@ -701,6 +703,6 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
