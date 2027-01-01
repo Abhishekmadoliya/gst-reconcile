@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   description:
     "Interactive GST due date calendar for FY 2026-27 covering GSTR-1, GSTR-3B, CMP-08, GSTR-4, GSTR-7, GSTR-9, GSTR-9C and PMT-06 with CBIC extension overrides.",
   alternates: {
-    canonical: "https://taxsolver.in/gst-due-date-calendar",
+    canonical: "https://www.taxsolver.in/gst-due-date-calendar",
   },
   openGraph: {
     title: "GST Due Date Calendar FY 2026-27 | Free Tool | TaxSolver",
     description:
       "Track all GST return filing deadlines in India by return type, taxpayer category, turnover bracket, and QRMP state group.",
     type: "website",
-    url: "https://taxsolver.in/gst-due-date-calendar",
+    url: "https://www.taxsolver.in/gst-due-date-calendar",
     images: ["/og-image.jpg"],
   },
 };
@@ -65,7 +65,7 @@ export default function GstDueDateCalendarPage() {
       "Interactive GST due date calendar covering GSTR-1, GSTR-3B, CMP-08, GSTR-4, GSTR-7, GSTR-9, GSTR-9C and PMT-06.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
-    "url": "https://taxsolver.in/gst-due-date-calendar",
+    "url": "https://www.taxsolver.in/gst-due-date-calendar",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -90,9 +90,9 @@ export default function GstDueDateCalendarPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
-          { name: "GST Due Date Calendar", url: "https://taxsolver.in/gst-due-date-calendar" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Free Tools", url: "https://www.taxsolver.in/free-tools" },
+          { name: "GST Due Date Calendar", url: "https://www.taxsolver.in/gst-due-date-calendar" },
         ]}
       />
       <script

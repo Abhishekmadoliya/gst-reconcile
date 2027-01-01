@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   description:
     "Learn what GSTR-2B is, why reconciliation with purchase registers matters, and how to fix ITC mismatches. The complete guide for CA firms in India.",
   alternates: {
-    canonical: "https://taxsolver.in/gstr-2b-reconciliation",
+    canonical: "https://www.taxsolver.in/gstr-2b-reconciliation",
   },
   openGraph: {
     title: "What is GSTR-2B Reconciliation? Guide (2026-27) | TaxSolver",
     description:
       "Learn what GSTR-2B is, why reconciliation with purchase registers matters, and how to fix ITC mismatches. The ultimate guide for CA firms in India.",
     type: "article",
-    url: "https://taxsolver.in/gstr-2b-reconciliation",
+    url: "https://www.taxsolver.in/gstr-2b-reconciliation",
     images: ["/og-image.jpg"],
   },
 };
@@ -53,7 +53,7 @@ export default function GSTR2BGuidePage() {
       "name": "TaxSolver",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://taxsolver.in/logo.png",
+        "url": "https://www.taxsolver.in/logo.png",
       },
     },
     "datePublished": "2025-01-10",
@@ -77,8 +77,8 @@ export default function GSTR2BGuidePage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "GSTR-2B Reconciliation Guide", url: "https://taxsolver.in/gstr-2b-reconciliation" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "GSTR-2B Reconciliation Guide", url: "https://www.taxsolver.in/gstr-2b-reconciliation" },
         ]}
       />
       <script

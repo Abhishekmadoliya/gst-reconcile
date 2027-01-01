@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://taxsolver.in"),
+  metadataBase: new URL("https://www.taxsolver.in"),
   title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
   description:
     "Automated GSTR-2B reconciliation software for Indian CA firms and finance teams. Match purchase registers against GSTR-2B, detect ITC mismatches, and prepare GSTR-3B schedules.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description:
       "Automated GSTR-2B reconciliation software for Indian CA firms and finance teams. Match purchase registers against GSTR-2B, detect ITC mismatches, and prepare GSTR-3B schedules.",
     type: "website",
-    url: "https://taxsolver.in",
+    url: "https://www.taxsolver.in",
     siteName: "TaxSolver",
     locale: "en_IN",
     images: [

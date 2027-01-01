@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     "GSTR-2B vs GSTR-3B mismatch"
   ],
   alternates: {
-    canonical: "https://taxsolver.in/drc-01c-notice",
+    canonical: "https://www.taxsolver.in/drc-01c-notice",
   },
   openGraph: {
     title: "DRC-01C Notice: Meaning, 7-Day Reply Process & Sec 50 Penalty | TaxSolver",
     description: "Received a DRC-01C notice for ITC mismatch? Complete legal guide on Rule 88D, Part B reply options, and Section 50 interest calculation.",
     type: "article",
-    url: "https://taxsolver.in/drc-01c-notice",
+    url: "https://www.taxsolver.in/drc-01c-notice",
     images: ["/og-image.jpg"],
   }
 };
@@ -61,17 +61,17 @@ export default function DRC01CNoticePage() {
     "author": {
       "@type": "Organization",
       "name": "TaxSolver",
-      "url": "https://taxsolver.in"
+      "url": "https://www.taxsolver.in"
     },
     "publisher": {
       "@type": "Organization",
       "name": "TaxSolver",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://taxsolver.in/logo.png"
+        "url": "https://www.taxsolver.in/logo.png"
       }
     },
-    "url": "https://taxsolver.in/drc-01c-notice",
+    "url": "https://www.taxsolver.in/drc-01c-notice",
     "datePublished": "2025-01-15",
     "dateModified": "2026-08-15"
   };
@@ -123,8 +123,8 @@ export default function DRC01CNoticePage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "DRC-01C Notice Guide", url: "https://taxsolver.in/drc-01c-notice" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "DRC-01C Notice Guide", url: "https://www.taxsolver.in/drc-01c-notice" },
         ]}
       />
       <script

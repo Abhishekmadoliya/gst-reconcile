@@ -26,7 +26,7 @@ export async function generateMetadata({
   const service = getServiceBySlug(categorySlug, serviceSlug);
   if (!service) return {};
 
-  const url = `https://taxsolver.in/services/${service.category}/${service.slug}`;
+  const url = `https://www.taxsolver.in/services/${service.category}/${service.slug}`;
   return {
     title: service.metaTitle,
     description: service.metaDescription,
@@ -64,7 +64,7 @@ export default async function ServiceDetailPage({
   }
 
   const relatedServices = getRelatedServices(service.related);
-  const pageUrl = `https://taxsolver.in/services/${category.slug}/${service.slug}`;
+  const pageUrl = `https://www.taxsolver.in/services/${category.slug}/${service.slug}`;
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -86,8 +86,8 @@ export default async function ServiceDetailPage({
     provider: {
       "@type": "Organization",
       name: "TaxSolver",
-      url: "https://taxsolver.in",
-      logo: "https://taxsolver.in/logo.png",
+      url: "https://www.taxsolver.in",
+      logo: "https://www.taxsolver.in/logo.png",
       telephone: "+91-9310069214",
       email: "contact@taxsolver.in",
       address: {
@@ -102,7 +102,7 @@ export default async function ServiceDetailPage({
         "https://www.linkedin.com/company/taxsolver",
       ],
     },
-    termsOfService: "https://taxsolver.in/terms-of-service",
+    termsOfService: "https://www.taxsolver.in/terms-of-service",
     url: pageUrl,
   };
 
@@ -123,11 +123,11 @@ export default async function ServiceDetailPage({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Services", url: "https://taxsolver.in/services" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Services", url: "https://www.taxsolver.in/services" },
           {
             name: category.name,
-            url: `https://taxsolver.in/services/${category.slug}`,
+            url: `https://www.taxsolver.in/services/${category.slug}`,
           },
           { name: service.shortTitle, url: pageUrl },
         ]}

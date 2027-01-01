@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   description:
     "Free GST late fee calculator for GSTR-3B, GSTR-1, GSTR-4, GSTR-7 and GSTR-9. Estimate Section 47 late fee and Section 50 18% interest with turnover-based caps.",
   alternates: {
-    canonical: "https://taxsolver.in/gst-late-fee-calculator",
+    canonical: "https://www.taxsolver.in/gst-late-fee-calculator",
   },
   openGraph: {
     title: "GST Late Fee & Interest Calculator FY 2026-27 | TaxSolver",
     description:
       "Estimate GST late fee and interest in seconds. Live results, challan split, and CBIC turnover-based caps.",
     type: "website",
-    url: "https://taxsolver.in/gst-late-fee-calculator",
+    url: "https://www.taxsolver.in/gst-late-fee-calculator",
     images: ["/og-image.jpg"],
   },
 };
@@ -53,7 +53,7 @@ export default function GstLateFeeCalculatorPage() {
       "Instant estimate of late fee and interest for GSTR-3B, GSTR-1, GSTR-4, GSTR-7 and GSTR-9.",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
-    "url": "https://taxsolver.in/gst-late-fee-calculator",
+    "url": "https://www.taxsolver.in/gst-late-fee-calculator",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -78,9 +78,9 @@ export default function GstLateFeeCalculatorPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
-          { name: "GST Late Fee Calculator", url: "https://taxsolver.in/gst-late-fee-calculator" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Free Tools", url: "https://www.taxsolver.in/free-tools" },
+          { name: "GST Late Fee Calculator", url: "https://www.taxsolver.in/gst-late-fee-calculator" },
         ]}
       />
       <script

@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   description:
     "Terms and conditions for using TaxSolver's GST reconciliation software, free tools, and DPDP Act data processing responsibilities.",
   alternates: {
-    canonical: "https://taxsolver.in/terms-of-service",
+    canonical: "https://www.taxsolver.in/terms-of-service",
   },
   openGraph: {
     title: "Terms of Service | TaxSolver",
     description:
       "Terms and conditions for using TaxSolver's GST reconciliation software and free tools.",
     type: "website",
-    url: "https://taxsolver.in/terms-of-service",
+    url: "https://www.taxsolver.in/terms-of-service",
     images: ["/og-image.jpg"],
   },
 };

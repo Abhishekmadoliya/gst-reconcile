@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   description:
     "Privacy Policy and Section 5 Notice under India's Digital Personal Data Protection Act, 2023 (DPDP Act) for TaxSolver GST Reconciliation Software.",
   alternates: {
-    canonical: "https://taxsolver.in/privacy-policy",
+    canonical: "https://www.taxsolver.in/privacy-policy",
   },
   openGraph: {
     title: "Privacy Policy & DPDP Act Notice | TaxSolver",
     description:
       "How TaxSolver collects, processes, protects, and deletes personal data in alignment with India's DPDP Act, 2023.",
     type: "website",
-    url: "https://taxsolver.in/privacy-policy",
+    url: "https://www.taxsolver.in/privacy-policy",
     images: ["/og-image.jpg"],
   },
 };

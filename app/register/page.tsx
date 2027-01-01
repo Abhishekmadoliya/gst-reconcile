@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Register your GST portfolio firm profile to auto-ingest GSTR-2B datasets. Certified GSP API endpoints.",
   alternates: {
-    canonical: "https://taxsolver.in/register",
+    canonical: "https://www.taxsolver.in/register",
   },
   robots: {
     index: false,

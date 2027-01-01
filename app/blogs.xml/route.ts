@@ -28,7 +28,7 @@ export async function GET() {
       .filter((post) => Boolean(post.slug))
       .map((post) => {
         const lastmod = toIsoDate(post.publishDate);
-        const loc = escapeXml(`https://taxsolver.in/blog/${post.slug}`);
+        const loc = escapeXml(`https://www.taxsolver.in/blog/${post.slug}`);
         return `
   <url>
     <loc>${loc}</loc>
@@ -42,7 +42,7 @@ export async function GET() {
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://taxsolver.in/blog</loc>
+    <loc>https://www.taxsolver.in/blog</loc>
     <lastmod>${latestPostDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>

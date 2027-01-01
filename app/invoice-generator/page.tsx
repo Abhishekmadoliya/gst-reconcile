@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   description:
     "Create GST-compliant tax invoices online for free. Auto-calculates CGST, SGST, IGST, and cess. Download and print PDF invoices instantly with custom branding.",
   alternates: {
-    canonical: "https://taxsolver.in/invoice-generator",
+    canonical: "https://www.taxsolver.in/invoice-generator",
   },
   openGraph: {
     title: "Free GST Invoice Generator Online (PDF) | TaxSolver",
     description:
       "Generate compliant GST tax invoices with auto CGST, SGST & IGST calculation. Free online tool by TaxSolver.",
     type: "website",
-    url: "https://taxsolver.in/invoice-generator",
+    url: "https://www.taxsolver.in/invoice-generator",
     images: ["/og-image.jpg"],
   },
 };
@@ -49,7 +49,7 @@ export default function InvoiceGeneratorPage() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "TaxSolver Free GST Invoice Generator",
-    "url": "https://taxsolver.in/invoice-generator",
+    "url": "https://www.taxsolver.in/invoice-generator",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "offers": {
@@ -85,9 +85,9 @@ export default function InvoiceGeneratorPage() {
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
-          { name: "GST Invoice Generator", url: "https://taxsolver.in/invoice-generator" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Free Tools", url: "https://www.taxsolver.in/free-tools" },
+          { name: "GST Invoice Generator", url: "https://www.taxsolver.in/invoice-generator" },
         ]}
       />
       <script

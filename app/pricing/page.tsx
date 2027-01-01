@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   description:
     "Transparent GST reconciliation software pricing starting with a 14-day free trial on Practitioner tier. Includes automated supplier chasing, GSP sync, and GSTR-3B draft.",
   alternates: {
-    canonical: "https://taxsolver.in/pricing",
+    canonical: "https://www.taxsolver.in/pricing",
   },
   openGraph: {
     title: "Pricing Plans for CA Firms | TaxSolver",
     description:
       "Transparent GST reconciliation pricing with 14-day free trial on Practitioner tier. Compare Practitioner, Growth Desk, Corporate Shield, and Enterprise GSP.",
     type: "website",
-    url: "https://taxsolver.in/pricing",
+    url: "https://www.taxsolver.in/pricing",
     images: ["/og-image.jpg"],
   },
 };
@@ -44,7 +44,7 @@ export default function PricingPage() {
           "price": "9999",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "url": "https://taxsolver.in/pricing",
+          "url": "https://www.taxsolver.in/pricing",
         },
         {
           "@type": "Offer",
@@ -52,7 +52,7 @@ export default function PricingPage() {
           "price": "24999",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "url": "https://taxsolver.in/pricing",
+          "url": "https://www.taxsolver.in/pricing",
         },
         {
           "@type": "Offer",
@@ -60,7 +60,7 @@ export default function PricingPage() {
           "price": "59999",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "url": "https://taxsolver.in/pricing",
+          "url": "https://www.taxsolver.in/pricing",
         },
         {
           "@type": "Offer",
@@ -68,7 +68,7 @@ export default function PricingPage() {
           "price": "129999",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
-          "url": "https://taxsolver.in/pricing",
+          "url": "https://www.taxsolver.in/pricing",
         },
       ],
     },
@@ -91,8 +91,8 @@ export default function PricingPage() {
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Pricing", url: "https://taxsolver.in/pricing" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Pricing", url: "https://www.taxsolver.in/pricing" },
         ]}
       />
       <script

@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     "CA Busy GST audit software",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/integrations/busy-accounting",
+    canonical: "https://www.taxsolver.in/integrations/busy-accounting",
   },
   openGraph: {
     title: "Busy Accounting GSTR-2B Reconciliation | TaxSolver",
     description:
       "Match Busy Accounting GST Purchase Reports against GSTR-2B JSON and Excel statements.",
     type: "website",
-    url: "https://taxsolver.in/integrations/busy-accounting",
+    url: "https://www.taxsolver.in/integrations/busy-accounting",
     images: ["/og-image.jpg"],
   },
 };

@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     "reconcile Zoho vendor bills GST",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/integrations/zoho-books",
+    canonical: "https://www.taxsolver.in/integrations/zoho-books",
   },
   openGraph: {
     title: "Zoho Books GSTR-2B Reconciliation Software | TaxSolver",
     description:
       "Automated GSTR-2B reconciliation workflow for Zoho Books Bill Details exports.",
     type: "website",
-    url: "https://taxsolver.in/integrations/zoho-books",
+    url: "https://www.taxsolver.in/integrations/zoho-books",
     images: ["/og-image.jpg"],
   },
 };

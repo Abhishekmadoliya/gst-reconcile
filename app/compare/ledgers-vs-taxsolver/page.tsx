@@ -4,18 +4,18 @@ import { CheckCircle2, XCircle, ArrowRight, Scale, Zap, ShieldCheck, MessageSqua
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "LEDGERS Alternative: LEDGERS vs TaxSolver (2026) | TaxSolver",
+  title: "LEDGERS Alternative: LEDGERS vs TaxSolver (2027) | TaxSolver",
   description:
     "Comparing LEDGERS (IndiaFilings) vs TaxSolver for GSTR-2B reconciliation? See why CA firms choose TaxSolver for faster matching, fuzzy typo engines, and automated chasing.",
   alternates: {
-    canonical: "https://taxsolver.in/compare/ledgers-vs-taxsolver",
+    canonical: "https://www.taxsolver.in/compare/ledgers-vs-taxsolver",
   },
   openGraph: {
-    title: "LEDGERS Alternative: LEDGERS vs TaxSolver (2026)",
+    title: "LEDGERS Alternative: LEDGERS vs TaxSolver (2027)",
     description:
       "Compare LEDGERS and TaxSolver on GSTR-2B matching speed, vendor follow-ups, and multi-client CA workflow.",
     type: "article",
-    url: "https://taxsolver.in/compare/ledgers-vs-taxsolver",
+    url: "https://www.taxsolver.in/compare/ledgers-vs-taxsolver",
     images: ["/og-image.jpg"],
   },
 };
@@ -54,7 +54,7 @@ export default function LedgersComparePage() {
       "price": "9999",
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": "https://taxsolver.in/compare/ledgers-vs-taxsolver",
+      "url": "https://www.taxsolver.in/compare/ledgers-vs-taxsolver",
     },
   };
 
@@ -75,9 +75,9 @@ export default function LedgersComparePage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Compare", url: "https://taxsolver.in/compare" },
-          { name: "LEDGERS vs TaxSolver", url: "https://taxsolver.in/compare/ledgers-vs-taxsolver" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Compare", url: "https://www.taxsolver.in/compare" },
+          { name: "LEDGERS vs TaxSolver", url: "https://www.taxsolver.in/compare/ledgers-vs-taxsolver" },
         ]}
       />
       <script

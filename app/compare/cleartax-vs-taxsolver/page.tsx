@@ -4,7 +4,7 @@ import { CheckCircle2, XCircle, ArrowRight, Zap, ShieldCheck, Lock, HelpCircle, 
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "ClearTax Alternative: ClearTax vs TaxSolver (2026) | TaxSolver",
+  title: "ClearTax Alternative: ClearTax vs TaxSolver (2027) | TaxSolver",
   description: "Looking for a fast, affordable ClearTax alternative for GST reconciliation? Compare TaxSolver vs ClearTax on speed, pricing, offline privacy, and CA firm features.",
   keywords: [
     "ClearTax alternative",
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     "offline GSTR-2B reconciliation software"
   ],
   alternates: {
-    canonical: "https://taxsolver.in/compare/cleartax-vs-taxsolver",
+    canonical: "https://www.taxsolver.in/compare/cleartax-vs-taxsolver",
   },
   openGraph: {
-    title: "ClearTax Alternative: ClearTax vs TaxSolver Comparison (2026)",
+    title: "ClearTax Alternative: ClearTax vs TaxSolver Comparison (2027)",
     description: "Compare TaxSolver vs ClearTax on speed, pricing, in-memory offline security, and automated WhatsApp follow-ups.",
     type: "article",
-    url: "https://taxsolver.in/compare/cleartax-vs-taxsolver",
+    url: "https://www.taxsolver.in/compare/cleartax-vs-taxsolver",
     images: ["/og-image.jpg"],
   }
 };
@@ -60,7 +60,7 @@ export default function ClearTaxComparePage() {
       "price": "9999",
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": "https://taxsolver.in/compare/cleartax-vs-taxsolver"
+      "url": "https://www.taxsolver.in/compare/cleartax-vs-taxsolver"
     }
   };
 
@@ -81,9 +81,9 @@ export default function ClearTaxComparePage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Compare", url: "https://taxsolver.in/compare" },
-          { name: "ClearTax vs TaxSolver", url: "https://taxsolver.in/compare/cleartax-vs-taxsolver" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Compare", url: "https://www.taxsolver.in/compare" },
+          { name: "ClearTax vs TaxSolver", url: "https://www.taxsolver.in/compare/cleartax-vs-taxsolver" },
         ]}
       />
       <script

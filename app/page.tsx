@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   description:
     "Automated GSTR-2B reconciliation software for Indian CA firms. Match purchase registers against GSTR-2B, detect ITC mismatches, follow up with suppliers, and prepare GSTR-3B schedules.",
   alternates: {
-    canonical: "https://taxsolver.in",
+    canonical: "https://www.taxsolver.in",
   },
   openGraph: {
     title: "GSTR-2B Reconciliation Software for CA Firms | TaxSolver",
     description:
       "Automated GSTR-2B reconciliation software for CA firms. Match purchase registers against GSTR-2B, spot ITC mismatches, and prepare GSTR-3B schedules.",
     type: "website",
-    url: "https://taxsolver.in",
+    url: "https://www.taxsolver.in",
     siteName: "TaxSolver",
     locale: "en_IN",
     images: [buildOgImage("GSTR-2B Reconciliation Software for CA Firms | TaxSolver")],
@@ -47,7 +47,7 @@ export default function Home() {
     "@type": "WebSite",
     name: "TaxSolver",
     alternateName: "TaxSolver.in",
-    url: "https://taxsolver.in",
+    url: "https://www.taxsolver.in",
   };
 
   const softwareSchema = {
@@ -58,14 +58,14 @@ export default function Home() {
     applicationCategory: "BusinessApplication",
     description:
       "GSTR-2B reconciliation software for CA firms in India to match purchase registers, audit ITC discrepancies, and reduce DRC-01C notice exposure.",
-    url: "https://taxsolver.in",
+    url: "https://www.taxsolver.in",
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
       lowPrice: "1199",
       highPrice: "129999",
       offerCount: "4",
-      url: "https://taxsolver.in/pricing",
+      url: "https://www.taxsolver.in/pricing",
     },
     featureList: [
       "Deterministic and fuzzy GSTR-2B vs Purchase Register matching",
@@ -80,8 +80,8 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "TaxSolver",
-    url: "https://taxsolver.in",
-    logo: "https://taxsolver.in/logo.png",
+    url: "https://www.taxsolver.in",
+    logo: "https://www.taxsolver.in/logo.png",
     description:
       "India's GST reconciliation and tax compliance platform for Chartered Accountants, corporate finance teams, and SMEs.",
     telephone: "+91-9310069214",

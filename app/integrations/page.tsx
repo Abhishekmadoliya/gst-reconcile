@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   description:
     "Connect Tally Prime, Zoho Books, Busy Accounting, Marg ERP, and SAP purchase registers with TaxSolver for automated GSTR-2B reconciliation.",
   alternates: {
-    canonical: "https://taxsolver.in/integrations",
+    canonical: "https://www.taxsolver.in/integrations",
   },
   openGraph: {
     title: "Accounting ERP Integrations for GSTR-2B | TaxSolver",
     description:
       "Auto-map raw purchase register exports from Tally Prime, Zoho Books, and Busy Accounting with GSTR-2B.",
     type: "website",
-    url: "https://taxsolver.in/integrations",
+    url: "https://www.taxsolver.in/integrations",
     images: ["/og-image.jpg"],
   },
 };
@@ -63,8 +63,8 @@ export default function IntegrationsHubPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Integrations", url: "https://taxsolver.in/integrations" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Integrations", url: "https://www.taxsolver.in/integrations" },
         ]}
       />
 

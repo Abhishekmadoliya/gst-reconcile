@@ -4,18 +4,18 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { ArrowRight, Scale } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Compare GST Reconciliation Software (2026) | TaxSolver",
+  title: "Compare GST Reconciliation Software (2027) | TaxSolver",
   description:
     "Compare TaxSolver against ClearTax, ExpressGST, and LEDGERS on GSTR-2B reconciliation speed, fuzzy matching, supplier follow-ups, and CA firm pricing.",
   alternates: {
-    canonical: "https://taxsolver.in/compare",
+    canonical: "https://www.taxsolver.in/compare",
   },
   openGraph: {
-    title: "Compare GST Reconciliation Software (2026) | TaxSolver",
+    title: "Compare GST Reconciliation Software (2027) | TaxSolver",
     description:
       "Side-by-side benchmarks of TaxSolver vs ClearTax, ExpressGST, and LEDGERS.",
     type: "website",
-    url: "https://taxsolver.in/compare",
+    url: "https://www.taxsolver.in/compare",
     images: ["/og-image.jpg"],
   },
 };
@@ -49,8 +49,8 @@ export default function CompareHubPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Compare", url: "https://taxsolver.in/compare" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Compare", url: "https://www.taxsolver.in/compare" },
         ]}
       />
 

@@ -26,15 +26,15 @@ describe("blog normalization helpers", () => {
     expect(normalizeBlogAuthor("Jane Doe")).toBe("Jane Doe");
   });
 
-  it("forces apex https canonicals for taxsolver.in URLs", () => {
+  it("forces www https canonicals for taxsolver.in URLs", () => {
     expect(
       normalizeBlogCanonical("my-post", "http://taxsolver.in/blog/my-post")
-    ).toBe("https://taxsolver.in/blog/my-post");
+    ).toBe("https://www.taxsolver.in/blog/my-post");
     expect(
-      normalizeBlogCanonical("my-post", "https://www.taxsolver.in/blog/my-post/")
-    ).toBe("https://taxsolver.in/blog/my-post");
+      normalizeBlogCanonical("my-post", "https://taxsolver.in/blog/my-post/")
+    ).toBe("https://www.taxsolver.in/blog/my-post");
     expect(normalizeBlogCanonical("my-post", undefined)).toBe(
-      "https://taxsolver.in/blog/my-post"
+      "https://www.taxsolver.in/blog/my-post"
     );
 
     const normalized = normalizeBlogPost({
@@ -51,7 +51,7 @@ describe("blog normalization helpers", () => {
       ctaButtonLink: "https://www.taxsolver.in/free-tools/offline-reconciliation",
     });
     expect(normalized.author).toBe("Abhishek Madoliya");
-    expect(normalized.canonicalUrl).toBe("https://taxsolver.in/blog/my-post");
+    expect(normalized.canonicalUrl).toBe("https://www.taxsolver.in/blog/my-post");
     expect(normalized.ctaButtonLink).toBe("/free-tools/offline-reconciliation");
   });
 
@@ -66,7 +66,7 @@ describe("blog normalization helpers", () => {
     `;
     const sanitized = sanitizeBlogHtml(rawHtml, "Duplicate Blog Title");
     expect(sanitized).not.toContain("<h1");
-    expect(sanitized).toContain('href="https://taxsolver.in/"');
+    expect(sanitized).toContain('href="https://www.taxsolver.in/"');
     expect(sanitized).toContain('href="https://gst.gov.in"');
     expect(sanitized).toContain("<h2>Sub Section</h2>");
 

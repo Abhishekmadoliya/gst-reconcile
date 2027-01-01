@@ -4,18 +4,18 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { ArrowRight, FileSpreadsheet, Calculator, Calendar, Scale, FileText, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Free GST Tools for CAs & Tax Teams (2026) | TaxSolver",
+  title: "Free GST Tools for CAs & Tax Teams (2027) | TaxSolver",
   description:
     "Access free Indian GST compliance utilities: GSTR-2B reconciliation matcher, Section 50 ITC interest calculator, GST invoice generator, due date calendar, and late fee estimator.",
   alternates: {
-    canonical: "https://taxsolver.in/free-tools",
+    canonical: "https://www.taxsolver.in/free-tools",
   },
   openGraph: {
-    title: "Free GST Tools for CAs & Tax Teams (2026) | TaxSolver",
+    title: "Free GST Tools for CAs & Tax Teams (2027) | TaxSolver",
     description:
       "Free GSTR-2B matching, ITC penalty diagnostics, GST invoice PDF generator, and FY 2026-27 filing calendar.",
     type: "website",
-    url: "https://taxsolver.in/free-tools",
+    url: "https://www.taxsolver.in/free-tools",
     images: ["/og-image.jpg"],
   },
 };
@@ -76,7 +76,7 @@ export default function FreeToolsHubPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "TaxSolver Free GST Compliance Tools",
-    "url": "https://taxsolver.in/free-tools",
+    "url": "https://www.taxsolver.in/free-tools",
     "description":
       "Free GST tools for Indian Chartered Accountants and businesses including GSTR-2B reconciliation, late fee calculator, due date calendar, and invoice generator.",
   };
@@ -85,8 +85,8 @@ export default function FreeToolsHubPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Free Tools", url: "https://www.taxsolver.in/free-tools" },
         ]}
       />
       <script

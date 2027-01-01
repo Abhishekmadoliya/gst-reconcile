@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   description:
     "Reconcile GSTR-2B JSON or Excel downloaded from the GST portal against your purchase register spreadsheet. Free, stateless encrypted matching with fuzzy invoice detection.",
   alternates: {
-    canonical: "https://taxsolver.in/free-tools/offline-reconciliation",
+    canonical: "https://www.taxsolver.in/free-tools/offline-reconciliation",
   },
   openGraph: {
     title: "Free GSTR-2B Reconciliation Tool & Purchase Matcher | TaxSolver",
     description:
       "Reconcile GSTR-2B JSON or Excel downloaded from the GST portal against your purchase register spreadsheet. Free, fast, and zero ledger database storage.",
     type: "website",
-    url: "https://taxsolver.in/free-tools/offline-reconciliation",
+    url: "https://www.taxsolver.in/free-tools/offline-reconciliation",
     images: ["/og-image.jpg"],
   },
 };
@@ -44,7 +44,7 @@ export default function OfflineReconciliationPage() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "TaxSolver Free GSTR-2B Reconciliation Tool",
-    "url": "https://taxsolver.in/free-tools/offline-reconciliation",
+    "url": "https://www.taxsolver.in/free-tools/offline-reconciliation",
     "operatingSystem": "Web Browser",
     "applicationCategory": "BusinessApplication",
     "offers": {
@@ -78,9 +78,9 @@ export default function OfflineReconciliationPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
-          { name: "Offline GSTR-2B Reconciliation", url: "https://taxsolver.in/free-tools/offline-reconciliation" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Free Tools", url: "https://www.taxsolver.in/free-tools" },
+          { name: "Offline GSTR-2B Reconciliation", url: "https://www.taxsolver.in/free-tools/offline-reconciliation" },
         ]}
       />
       <script

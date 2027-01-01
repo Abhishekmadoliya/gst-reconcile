@@ -23,6 +23,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: DISALLOWED_PATHS,
       },
     ],
-    sitemap: "https://taxsolver.in/sitemap.xml",
+    sitemap: "https://www.taxsolver.in/sitemap.xml",
   };
 }

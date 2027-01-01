@@ -1,4 +1,4 @@
-export const SITE_URL = "https://taxsolver.in";
+export const SITE_URL = "https://www.taxsolver.in";
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
 export const DEFAULT_OG_IMAGE = {
   url: DEFAULT_OG_IMAGE_URL,

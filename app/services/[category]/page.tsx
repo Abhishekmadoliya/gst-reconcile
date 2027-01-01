@@ -24,7 +24,7 @@ export async function generateMetadata({
   const category = getCategoryBySlug(categorySlug);
   if (!category) return {};
 
-  const url = `https://taxsolver.in/services/${category.slug}`;
+  const url = `https://www.taxsolver.in/services/${category.slug}`;
   return {
     title: category.metaTitle,
     description: category.metaDescription,
@@ -69,13 +69,13 @@ export default async function ServiceCategoryPage({
     "@type": "ItemList",
     name: category.name,
     description: category.metaDescription,
-    url: `https://taxsolver.in/services/${category.slug}`,
+    url: `https://www.taxsolver.in/services/${category.slug}`,
     numberOfItems: services.length,
     itemListElement: services.map((svc, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: svc.title,
-      url: `https://taxsolver.in/services/${category.slug}/${svc.slug}`,
+      url: `https://www.taxsolver.in/services/${category.slug}/${svc.slug}`,
     })),
   };
 
@@ -83,11 +83,11 @@ export default async function ServiceCategoryPage({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Services", url: "https://taxsolver.in/services" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Services", url: "https://www.taxsolver.in/services" },
           {
             name: category.name,
-            url: `https://taxsolver.in/services/${category.slug}`,
+            url: `https://www.taxsolver.in/services/${category.slug}`,
           },
         ]}
       />

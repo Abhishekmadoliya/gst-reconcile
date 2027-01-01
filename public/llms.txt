@@ -6,54 +6,54 @@
 TaxSolver matches Purchase Registers (from Tally Prime, Zoho Books, Busy Accounting, Marg ERP, SAP, or Excel/CSV) against government GSTR-2B statements via licensed GSP infrastructure (Sandbox.co.in & MasterGST) and provides fuzzy invoice-number matching, Section 16(2)(aa) vendor follow-ups, Rule 88D DRC-01C risk diagnostics, and GSTR-3B Table 4 preparation.
 
 ## Core Product & Commercial Pages
-- [Home & Audit Workpaper Overview](https://taxsolver.in/)
-- [GST Reconciliation Software Overview](https://taxsolver.in/gst-reconciliation-software)
-- [Pricing Plans](https://taxsolver.in/pricing):
+- [Home & Audit Workpaper Overview](https://www.taxsolver.in/)
+- [GST Reconciliation Software Overview](https://www.taxsolver.in/gst-reconciliation-software)
+- [Pricing Plans](https://www.taxsolver.in/pricing):
   - Pay-As-You-Use Credits: 1 Credit = INR 1 (prepaid wallet, no monthly lock-in; pay per GSTR-2B fetch and 3-tier reconciliation run)
   - Annual Practice & Enterprise tiers available soon
 
 ## Professional Tax, Registration & Compliance Services
-- [All Services Hub](https://taxsolver.in/services)
-- [GST Services](https://taxsolver.in/services/gst): GST registration (Form REG-01), monthly/quarterly GSTR-1 & GSTR-3B filing, GST refund claims, and DRC-01C/ASMT-10 notice reply drafting.
-- [Income Tax Services](https://taxsolver.in/services/income-tax): ITR e-filing (ITR-1 to ITR-6, FY 2026-27), Form 26AS/AIS/TIS reconciliation, income tax refunds, notice replies, and quarterly TDS (24Q/26Q/27Q) & TCS (27EQ) returns.
-- [Business Registration](https://taxsolver.in/services/business-registration): Private Limited Company (SPICe+), LLP (FiLLiP), Partnership Firm, Proprietorship, Society, and MSME Udyam registration.
-- [Licences & Registrations](https://taxsolver.in/services/licences): Trademark registration, FSSAI food licence (Basic/State/Central), PAN, TAN, Import Export Code (IEC), and Class 3 DSC.
-- [Accounting & Compliance](https://taxsolver.in/services/accounting): Monthly bookkeeping, bank reconciliation, EPFO PF registration & ECR returns, and ESIC registration & returns.
+- [All Services Hub](https://www.taxsolver.in/services)
+- [GST Services](https://www.taxsolver.in/services/gst): GST registration (Form REG-01), monthly/quarterly GSTR-1 & GSTR-3B filing, GST refund claims, and DRC-01C/ASMT-10 notice reply drafting.
+- [Income Tax Services](https://www.taxsolver.in/services/income-tax): ITR e-filing (ITR-1 to ITR-6, FY 2026-27), Form 26AS/AIS/TIS reconciliation, income tax refunds, notice replies, and quarterly TDS (24Q/26Q/27Q) & TCS (27EQ) returns.
+- [Business Registration](https://www.taxsolver.in/services/business-registration): Private Limited Company (SPICe+), LLP (FiLLiP), Partnership Firm, Proprietorship, Society, and MSME Udyam registration.
+- [Licences & Registrations](https://www.taxsolver.in/services/licences): Trademark registration, FSSAI food licence (Basic/State/Central), PAN, TAN, Import Export Code (IEC), and Class 3 DSC.
+- [Accounting & Compliance](https://www.taxsolver.in/services/accounting): Monthly bookkeeping, bank reconciliation, EPFO PF registration & ECR returns, and ESIC registration & returns.
 
 ## Free GST Compliance Tools
-- [All Free GST Tools](https://taxsolver.in/free-tools)
-- [Free GSTR-2B Reconciliation Tool](https://taxsolver.in/free-tools/offline-reconciliation): Match Purchase Register Excel/CSV against portal GSTR-2B JSON or Excel with zero database retention.
-- [Free GST ITC Mismatch & Section 50 Interest Calculator](https://taxsolver.in/free-tools/itc-calculator): Evaluate Rule 88D DRC-01C triggers and 18% p.a. Section 50(3) interest exposure.
-- [Free GST Invoice Generator](https://taxsolver.in/invoice-generator): Create and print GST-compliant CGST/SGST/IGST/Cess PDF tax invoices online.
-- [GST Due Date Calendar FY 2026-27](https://taxsolver.in/gst-due-date-calendar): Track GSTR-1, GSTR-3B, QRMP Group A/B, CMP-08, PMT-06, GSTR-4, GSTR-7, and GSTR-9/9C deadlines with CBIC overrides.
-- [GST Late Fee & Interest Calculator](https://taxsolver.in/gst-late-fee-calculator): Estimate Section 47 late fees with turnover-based caps and Section 50 interest.
+- [All Free GST Tools](https://www.taxsolver.in/free-tools)
+- [Free GSTR-2B Reconciliation Tool](https://www.taxsolver.in/free-tools/offline-reconciliation): Match Purchase Register Excel/CSV against portal GSTR-2B JSON or Excel with zero database retention.
+- [Free GST ITC Mismatch & Section 50 Interest Calculator](https://www.taxsolver.in/free-tools/itc-calculator): Evaluate Rule 88D DRC-01C triggers and 18% p.a. Section 50(3) interest exposure.
+- [Free GST Invoice Generator](https://www.taxsolver.in/invoice-generator): Create and print GST-compliant CGST/SGST/IGST/Cess PDF tax invoices online.
+- [GST Due Date Calendar FY 2026-27](https://www.taxsolver.in/gst-due-date-calendar): Track GSTR-1, GSTR-3B, QRMP Group A/B, CMP-08, PMT-06, GSTR-4, GSTR-7, and GSTR-9/9C deadlines with CBIC overrides.
+- [GST Late Fee & Interest Calculator](https://www.taxsolver.in/gst-late-fee-calculator): Estimate Section 47 late fees with turnover-based caps and Section 50 interest.
 
 ## Statutory Guides & Compliance Resources
-- [What is GSTR-2B Reconciliation? Complete Guide](https://taxsolver.in/gstr-2b-reconciliation)
-- [DRC-01C Notice Guide: Rule 88D & 7-Day Reply Process](https://taxsolver.in/drc-01c-notice)
-- [GST Reconciliation & ITC Mismatch Audit Framework (2026)](https://taxsolver.in/reports/gst-reconciliation-benchmark-2026)
-- [TaxSolver Compliance Blog](https://taxsolver.in/blog)
+- [What is GSTR-2B Reconciliation? Complete Guide](https://www.taxsolver.in/gstr-2b-reconciliation)
+- [DRC-01C Notice Guide: Rule 88D & 7-Day Reply Process](https://www.taxsolver.in/drc-01c-notice)
+- [GST Reconciliation & ITC Mismatch Audit Framework (2026)](https://www.taxsolver.in/reports/gst-reconciliation-benchmark-2026)
+- [TaxSolver Compliance Blog](https://www.taxsolver.in/blog)
 
 ## ERP Integrations & Comparisons
-- [All ERP Integrations](https://taxsolver.in/integrations)
-- [Tally Prime GST Reconciliation](https://taxsolver.in/integrations/tally)
-- [Zoho Books GST Reconciliation](https://taxsolver.in/integrations/zoho-books)
-- [Busy Accounting GST Reconciliation](https://taxsolver.in/integrations/busy-accounting)
-- [Marg ERP GST Reconciliation](https://taxsolver.in/integrations/marg-erp)
-- [SAP GST Reconciliation](https://taxsolver.in/integrations/sap)
-- [All Software Comparisons](https://taxsolver.in/compare)
-- [ClearTax vs TaxSolver](https://taxsolver.in/compare/cleartax-vs-taxsolver)
-- [ExpressGST vs TaxSolver](https://taxsolver.in/compare/expressgst-vs-taxsolver)
-- [LEDGERS vs TaxSolver](https://taxsolver.in/compare/ledgers-vs-taxsolver)
+- [All ERP Integrations](https://www.taxsolver.in/integrations)
+- [Tally Prime GST Reconciliation](https://www.taxsolver.in/integrations/tally)
+- [Zoho Books GST Reconciliation](https://www.taxsolver.in/integrations/zoho-books)
+- [Busy Accounting GST Reconciliation](https://www.taxsolver.in/integrations/busy-accounting)
+- [Marg ERP GST Reconciliation](https://www.taxsolver.in/integrations/marg-erp)
+- [SAP GST Reconciliation](https://www.taxsolver.in/integrations/sap)
+- [All Software Comparisons](https://www.taxsolver.in/compare)
+- [ClearTax vs TaxSolver](https://www.taxsolver.in/compare/cleartax-vs-taxsolver)
+- [ExpressGST vs TaxSolver](https://www.taxsolver.in/compare/expressgst-vs-taxsolver)
+- [LEDGERS vs TaxSolver](https://www.taxsolver.in/compare/ledgers-vs-taxsolver)
 
 ## Company, Support & Legal (DPDP Act, 2023 Aligned)
-- [About TaxSolver](https://taxsolver.in/about-us)
-- [Contact Support & Sales](https://taxsolver.in/contact-us)
-- [Privacy Policy & DPDP Act Notice](https://taxsolver.in/privacy-policy)
-- [Terms of Service](https://taxsolver.in/terms-of-service)
+- [About TaxSolver](https://www.taxsolver.in/about-us)
+- [Contact Support & Sales](https://www.taxsolver.in/contact-us)
+- [Privacy Policy & DPDP Act Notice](https://www.taxsolver.in/privacy-policy)
+- [Terms of Service](https://www.taxsolver.in/terms-of-service)
 
 ## Contact
-- Website: https://taxsolver.in
+- Website: https://www.taxsolver.in
 - Support: contact@taxsolver.in
 - Privacy / DPDP Grievance Officer: privacy@taxsolver.in
 - Legal: legal@taxsolver.in

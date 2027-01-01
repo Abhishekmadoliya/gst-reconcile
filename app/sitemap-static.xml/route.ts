@@ -55,7 +55,7 @@ export async function GET() {
 
   const urlsXml = staticPages
     .map((page) => {
-      const url = `https://taxsolver.in/${page.path}`.replace(/\/$/, "");
+      const url = `https://www.taxsolver.in/${page.path}`.replace(/\/$/, "");
       return `
   <url>
     <loc>${url}</loc>

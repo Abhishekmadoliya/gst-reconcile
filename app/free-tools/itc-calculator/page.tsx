@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "TaxSolver free tools"
   ],
   alternates: {
-    canonical: "https://taxsolver.in/free-tools/itc-calculator",
+    canonical: "https://www.taxsolver.in/free-tools/itc-calculator",
   },
   openGraph: {
     title: "Free GST ITC Mismatch & Section 50 Interest Calculator | TaxSolver",
     description: "Instant estimate of DRC-01C notice risk and Section 50 interest penalty under CGST Rule 88D.",
     type: "website",
-    url: "https://taxsolver.in/free-tools/itc-calculator",
+    url: "https://www.taxsolver.in/free-tools/itc-calculator",
     images: ["/og-image.jpg"],
   }
 };
@@ -50,7 +50,7 @@ export default function ITCCalculatorPage() {
     "description": "Interactive compliance calculator to evaluate GSTR-2B vs 3B variance, DRC-01C notice trigger risks, and 18% Section 50 interest penalty exposures.",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
-    "url": "https://taxsolver.in/free-tools/itc-calculator",
+    "url": "https://www.taxsolver.in/free-tools/itc-calculator",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -75,9 +75,9 @@ export default function ITCCalculatorPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Free Tools", url: "https://taxsolver.in/free-tools" },
-          { name: "ITC Mismatch & Interest Calculator", url: "https://taxsolver.in/free-tools/itc-calculator" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Free Tools", url: "https://www.taxsolver.in/free-tools" },
+          { name: "ITC Mismatch & Interest Calculator", url: "https://www.taxsolver.in/free-tools/itc-calculator" },
         ]}
       />
       <script

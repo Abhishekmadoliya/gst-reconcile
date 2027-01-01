@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     "GST audit best practices for CAs"
   ],
   alternates: {
-    canonical: "https://taxsolver.in/reports/gst-reconciliation-benchmark-2026",
+    canonical: "https://www.taxsolver.in/reports/gst-reconciliation-benchmark-2026",
   },
   openGraph: {
     title: "GST Reconciliation & ITC Mismatch Audit Guide (2026 Statutory Framework)",
     description: "Statutory guide on Input Tax Credit leakage, automated GSTN compliance notices, and reconciliation best practices for CA firms.",
     type: "article",
-    url: "https://taxsolver.in/reports/gst-reconciliation-benchmark-2026",
+    url: "https://www.taxsolver.in/reports/gst-reconciliation-benchmark-2026",
     images: ["/og-image.jpg"],
   }
 };
@@ -35,27 +35,27 @@ export default function BenchmarkReportPage() {
     "author": {
       "@type": "Organization",
       "name": "TaxSolver Advisory Group",
-      "url": "https://taxsolver.in"
+      "url": "https://www.taxsolver.in"
     },
     "publisher": {
       "@type": "Organization",
       "name": "TaxSolver",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://taxsolver.in/logo.png"
+        "url": "https://www.taxsolver.in/logo.png"
       }
     },
     "datePublished": "2026-01-15",
     "dateModified": "2026-10-30",
-    "url": "https://taxsolver.in/reports/gst-reconciliation-benchmark-2026"
+    "url": "https://www.taxsolver.in/reports/gst-reconciliation-benchmark-2026"
   };
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "GST Audit Framework 2026", url: "https://taxsolver.in/reports/gst-reconciliation-benchmark-2026" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "GST Audit Framework 2026", url: "https://www.taxsolver.in/reports/gst-reconciliation-benchmark-2026" },
         ]}
       />
       <script

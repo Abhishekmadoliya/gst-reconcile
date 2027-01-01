@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "bookkeeping services India",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/services",
+    canonical: "https://www.taxsolver.in/services",
   },
   openGraph: {
     title:
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     description:
       "Professional consultation services for GST, Income Tax, Business Registration, Licences (Trademark, FSSAI, IEC, DSC), and Accounting & PF/ESI across India.",
     type: "website",
-    url: "https://taxsolver.in/services",
+    url: "https://www.taxsolver.in/services",
     siteName: "TaxSolver",
     locale: "en_IN",
     images: [buildOgImage("TaxSolver — Tax, GST, Registration & Compliance Services")],
@@ -72,13 +72,13 @@ export default function ServicesHubPage() {
     name: "TaxSolver Tax, Registration & Compliance Services",
     description:
       "Five dedicated practice areas covering GST, Income Tax, Business Registration, Licences, and Accounting & Compliance in India.",
-    url: "https://taxsolver.in/services",
+    url: "https://www.taxsolver.in/services",
     numberOfItems: SERVICE_CATEGORIES.length,
     itemListElement: SERVICE_CATEGORIES.map((cat, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: cat.name,
-      url: `https://taxsolver.in/services/${cat.slug}`,
+      url: `https://www.taxsolver.in/services/${cat.slug}`,
     })),
   };
 
@@ -86,8 +86,8 @@ export default function ServicesHubPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Services", url: "https://taxsolver.in/services" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Services", url: "https://www.taxsolver.in/services" },
         ]}
       />
       <script

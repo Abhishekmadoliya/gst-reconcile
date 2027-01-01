@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     "Abhishek Madoliya",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/about-us",
+    canonical: "https://www.taxsolver.in/about-us",
   },
   openGraph: {
     title: "About TaxSolver — GST Reconciliation Platform",
     description:
       "Privacy-by-design GSTR-2B reconciliation platform for Indian Chartered Accountants and finance teams.",
     type: "website",
-    url: "https://taxsolver.in/about-us",
+    url: "https://www.taxsolver.in/about-us",
     images: ["/og-image.jpg"],
   },
 };
@@ -45,12 +45,12 @@ export default function AboutUsPage() {
     name: "About TaxSolver",
     description:
       "Learn about TaxSolver's mission, engineering architecture, DPDP Act alignment, and leadership team.",
-    url: "https://taxsolver.in/about-us",
+    url: "https://www.taxsolver.in/about-us",
     mainEntity: {
       "@type": "Organization",
       name: "TaxSolver",
-      url: "https://taxsolver.in",
-      logo: "https://taxsolver.in/logo.png",
+      url: "https://www.taxsolver.in",
+      logo: "https://www.taxsolver.in/logo.png",
       founder: {
         "@type": "Person",
         name: "Abhishek Madoliya",
@@ -140,8 +140,8 @@ export default function AboutUsPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-150">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "About Us", url: "https://taxsolver.in/about-us" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "About Us", url: "https://www.taxsolver.in/about-us" },
         ]}
       />
       <script

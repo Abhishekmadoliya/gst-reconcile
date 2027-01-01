@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     "TaxSolver Delhi support",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/contact-us",
+    canonical: "https://www.taxsolver.in/contact-us",
   },
   openGraph: {
     title: "Contact Us - Support & Sales | TaxSolver",
     description:
       "Get in touch with the TaxSolver team for integration support, GSP onboarding, CA firm licensing, or assistance with GSTR-2B reconciliation.",
     type: "website",
-    url: "https://taxsolver.in/contact-us",
+    url: "https://www.taxsolver.in/contact-us",
     images: ["/og-image.jpg"],
   },
 };
@@ -34,11 +34,11 @@ export default function ContactUsPage() {
     name: "Contact TaxSolver Support & Sales",
     description:
       "Official contact page for TaxSolver GST reconciliation software support, sales, and enterprise licensing.",
-    url: "https://taxsolver.in/contact-us",
+    url: "https://www.taxsolver.in/contact-us",
     mainEntity: {
       "@type": "Organization",
       name: "TaxSolver",
-      url: "https://taxsolver.in",
+      url: "https://www.taxsolver.in",
       telephone: "+91-9310069214",
       email: "contact@taxsolver.in",
       address: {
@@ -63,8 +63,8 @@ export default function ContactUsPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Contact Us", url: "https://taxsolver.in/contact-us" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Contact Us", url: "https://www.taxsolver.in/contact-us" },
         ]}
       />
       <script

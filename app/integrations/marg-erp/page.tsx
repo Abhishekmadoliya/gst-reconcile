@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     "Marg purchase register Excel GSTR-2B",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/integrations/marg-erp",
+    canonical: "https://www.taxsolver.in/integrations/marg-erp",
   },
   openGraph: {
     title: "Marg ERP GSTR-2B Reconciliation Software | TaxSolver",
     description:
       "Fast GSTR-2B reconciliation for Marg ERP pharma, FMCG distributor, and retail purchase registers.",
     type: "website",
-    url: "https://taxsolver.in/integrations/marg-erp",
+    url: "https://www.taxsolver.in/integrations/marg-erp",
     images: ["/og-image.jpg"],
   },
 };

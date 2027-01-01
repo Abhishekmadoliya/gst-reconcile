@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     "enterprise GST ITC audit software",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/integrations/sap",
+    canonical: "https://www.taxsolver.in/integrations/sap",
   },
   openGraph: {
     title: "SAP GSTR-2B Reconciliation Software | TaxSolver",
     description:
       "Enterprise-grade GSTR-2B matching for SAP ECC, S/4HANA, and Business One purchase register exports.",
     type: "website",
-    url: "https://taxsolver.in/integrations/sap",
+    url: "https://www.taxsolver.in/integrations/sap",
     images: ["/og-image.jpg"],
   },
 };

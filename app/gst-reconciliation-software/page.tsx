@@ -7,18 +7,18 @@ import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "Best GST Reconciliation Software for CA Firms (2026) | TaxSolver",
+  title: "Best GST Reconciliation Software for CA Firms (2027) | TaxSolver",
   description:
     "Compare the best GSTR-2B reconciliation software in India. Match 100,000+ invoices, fix fuzzy typos, and eliminate DRC-01C notices faster than legacy tools.",
   alternates: {
-    canonical: "https://taxsolver.in/gst-reconciliation-software",
+    canonical: "https://www.taxsolver.in/gst-reconciliation-software",
   },
   openGraph: {
-    title: "Best GST Reconciliation Software for CA Firms (2026) | TaxSolver",
+    title: "Best GST Reconciliation Software for CA Firms (2027) | TaxSolver",
     description:
       "Compare the best GSTR-2B reconciliation software. See why modern CA firms choose TaxSolver over ClearTax, LEDGERS, and Excel VLOOKUPs.",
     type: "website",
-    url: "https://taxsolver.in/gst-reconciliation-software",
+    url: "https://www.taxsolver.in/gst-reconciliation-software",
     images: ["/og-image.jpg"],
   },
 };
@@ -55,14 +55,14 @@ export default function SoftwareLandingPage() {
       "High-performance GSTR-2B reconciliation software designed for CA Firms in India.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
-    "url": "https://taxsolver.in/gst-reconciliation-software",
+    "url": "https://www.taxsolver.in/gst-reconciliation-software",
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "INR",
       "lowPrice": "1199",
       "highPrice": "129999",
       "offerCount": "4",
-      "url": "https://taxsolver.in/pricing",
+      "url": "https://www.taxsolver.in/pricing",
     },
   };
 
@@ -83,8 +83,8 @@ export default function SoftwareLandingPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "GST Reconciliation Software", url: "https://taxsolver.in/gst-reconciliation-software" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "GST Reconciliation Software", url: "https://www.taxsolver.in/gst-reconciliation-software" },
         ]}
       />
       <script

@@ -4,18 +4,18 @@ import { CheckCircle2, XCircle, ArrowRight, HelpCircle, Scale } from "lucide-rea
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "ExpressGST Alternative: ExpressGST vs TaxSolver (2026) | TaxSolver",
+  title: "ExpressGST Alternative: ExpressGST vs TaxSolver (2027) | TaxSolver",
   description:
     "Compare ExpressGST vs TaxSolver on deployment model, browser accessibility, GSTR-2B fuzzy matching, open free GST calculators, and multi-client CA workflow.",
   alternates: {
-    canonical: "https://taxsolver.in/compare/expressgst-vs-taxsolver",
+    canonical: "https://www.taxsolver.in/compare/expressgst-vs-taxsolver",
   },
   openGraph: {
-    title: "ExpressGST Alternative: ExpressGST vs TaxSolver (2026)",
+    title: "ExpressGST Alternative: ExpressGST vs TaxSolver (2027)",
     description:
       "Compare ExpressGST and TaxSolver on GSTR-2B reconciliation, fuzzy invoice matching, and cloud workflows.",
     type: "article",
-    url: "https://taxsolver.in/compare/expressgst-vs-taxsolver",
+    url: "https://www.taxsolver.in/compare/expressgst-vs-taxsolver",
     images: ["/og-image.jpg"],
   },
 };
@@ -54,7 +54,7 @@ export default function ExpressGSTComparePage() {
       "price": "9999",
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": "https://taxsolver.in/compare/expressgst-vs-taxsolver",
+      "url": "https://www.taxsolver.in/compare/expressgst-vs-taxsolver",
     },
   };
 
@@ -75,9 +75,9 @@ export default function ExpressGSTComparePage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Compare", url: "https://taxsolver.in/compare" },
-          { name: "ExpressGST vs TaxSolver", url: "https://taxsolver.in/compare/expressgst-vs-taxsolver" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Compare", url: "https://www.taxsolver.in/compare" },
+          { name: "ExpressGST vs TaxSolver", url: "https://www.taxsolver.in/compare/expressgst-vs-taxsolver" },
         ]}
       />
       <script

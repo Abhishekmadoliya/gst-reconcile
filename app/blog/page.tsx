@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   description:
     "Read expert guides, tax compliance insights, and industry updates on GSTR-2B reconciliation, input tax credit optimization, and CGST rules. Stay compliant with TaxSolver.",
   alternates: {
-    canonical: "https://taxsolver.in/blog",
+    canonical: "https://www.taxsolver.in/blog",
   },
   openGraph: {
     title: "GST Reconciliation & Tax Compliance Blog | TaxSolver",
     description:
       "Read expert guides, tax compliance insights, and industry updates on GSTR-2B reconciliation, input tax credit optimization, and CGST rules.",
     type: "website",
-    url: "https://taxsolver.in/blog",
+    url: "https://www.taxsolver.in/blog",
     siteName: "TaxSolver",
     locale: "en_IN",
     images: [buildOgImage("GST Reconciliation & Tax Compliance Blog | TaxSolver")],
@@ -41,16 +41,16 @@ export default async function BlogListingPage() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "TaxSolver Compliance Blog",
-    "url": "https://taxsolver.in/blog",
+    "url": "https://www.taxsolver.in/blog",
     "description":
       "Expert guides, tax compliance insights, and industry updates on GSTR-2B reconciliation and GST rules.",
     "publisher": {
       "@type": "Organization",
       "name": "TaxSolver",
-      "url": "https://taxsolver.in",
+      "url": "https://www.taxsolver.in",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://taxsolver.in/logo.png",
+        "url": "https://www.taxsolver.in/logo.png",
       },
     },
     "blogPost": posts.map((post) => {
@@ -63,10 +63,10 @@ export default async function BlogListingPage() {
           "name": "TaxSolver",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://taxsolver.in/logo.png",
+            "url": "https://www.taxsolver.in/logo.png",
           },
         },
-        "url": `https://taxsolver.in/blog/${post.slug}`,
+        "url": `https://www.taxsolver.in/blog/${post.slug}`,
         "datePublished": post.publishDate,
         "author": {
           "@type": "Person",
@@ -86,8 +86,8 @@ export default async function BlogListingPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Blog", url: "https://taxsolver.in/blog" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Blog", url: "https://www.taxsolver.in/blog" },
         ]}
       />
 

@@ -57,7 +57,7 @@ export interface ErpGuideConfig {
 }
 
 export default function ErpGuideTemplate({ config }: { config: ErpGuideConfig }) {
-  const canonicalUrl = `https://taxsolver.in/integrations/${config.slug}`;
+  const canonicalUrl = `https://www.taxsolver.in/integrations/${config.slug}`;
 
   const howToSchema = {
     "@context": "https://schema.org",
@@ -104,8 +104,8 @@ export default function ErpGuideTemplate({ config }: { config: ErpGuideConfig })
     <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://taxsolver.in" },
-          { name: "Integrations", url: "https://taxsolver.in/integrations" },
+          { name: "Home", url: "https://www.taxsolver.in" },
+          { name: "Integrations", url: "https://www.taxsolver.in/integrations" },
           { name: config.erpName, url: canonicalUrl },
         ]}
       />

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Access Your Firm Portal — GST Reconciliation Autopilot",
   description: "Log in to your GSTR-2B vs Books auditing portfolio. Partnered with government-certified GSPs. AES-256 secure credentials.",
   alternates: {
-    canonical: "https://taxsolver.in/login",
+    canonical: "https://www.taxsolver.in/login",
   },
   robots: {
     index: false,

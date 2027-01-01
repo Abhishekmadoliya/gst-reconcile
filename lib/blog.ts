@@ -72,10 +72,10 @@ export function normalizeBlogAuthor(author?: string): string {
 }
 
 /**
- * Enforce HTTPS apex canonical URLs on taxsolver.in regardless of legacy www/http values stored in CMS.
+ * Enforce HTTPS www canonical URLs on www.taxsolver.in regardless of legacy apex/http values stored in CMS.
  */
 export function normalizeBlogCanonical(slug: string, canonicalUrl?: string): string {
-  const defaultCanonical = `https://taxsolver.in/blog/${slug}`;
+  const defaultCanonical = `https://www.taxsolver.in/blog/${slug}`;
   const raw = (canonicalUrl || "").trim();
   if (!raw) return defaultCanonical;
 
@@ -83,7 +83,7 @@ export function normalizeBlogCanonical(slug: string, canonicalUrl?: string): str
     const parsed = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
     if (/^(?:www\.)?taxsolver\.in$/i.test(parsed.hostname)) {
       const cleanPath = parsed.pathname.replace(/\/+$/, "") || `/blog/${slug}`;
-      return `https://taxsolver.in${cleanPath}`;
+      return `https://www.taxsolver.in${cleanPath}`;
     }
     parsed.protocol = "https:";
     return parsed.toString();
@@ -105,7 +105,7 @@ export function sanitizeBlogHtml(html: string, postTitle: string): string {
 
   let cleaned = html;
 
-  // Normalize internal links from http/www.taxsolver.in -> https://taxsolver.in and remove rel="nofollow"/target on internal links
+  // Normalize internal links from http/apex taxsolver.in -> https://www.taxsolver.in and remove rel="nofollow"/target on internal links
   cleaned = cleaned.replace(
     /<a\b([^>]*?)href=["']https?:\/\/(?:www\.)?taxsolver\.in([^"']*)["']([^>]*)>/gi,
     (_match, before: string, pathPart: string, after: string) => {
@@ -115,7 +115,7 @@ export function sanitizeBlogHtml(html: string, postTitle: string): string {
         .replace(/\brel=["'][^"']*["']/gi, "")
         .replace(/\s+/g, " ")
         .trim();
-      return `<a ${attrs ? `${attrs} ` : ""}href="https://taxsolver.in${normalizedPath}">`;
+      return `<a ${attrs ? `${attrs} ` : ""}href="https://www.taxsolver.in${normalizedPath}">`;
     }
   );
 

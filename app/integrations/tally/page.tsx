@@ -15,14 +15,14 @@ export const metadata: Metadata = {
     "automate Tally GST reconciliation",
   ],
   alternates: {
-    canonical: "https://taxsolver.in/integrations/tally",
+    canonical: "https://www.taxsolver.in/integrations/tally",
   },
   openGraph: {
     title: "Tally Prime GSTR-2B Reconciliation Software | TaxSolver",
     description:
       "Step-by-step Tally Prime GSTR-2B reconciliation, columnar header mapping, and ITC mismatch detection.",
     type: "website",
-    url: "https://taxsolver.in/integrations/tally",
+    url: "https://www.taxsolver.in/integrations/tally",
     images: ["/og-image.jpg"],
   },
 };
