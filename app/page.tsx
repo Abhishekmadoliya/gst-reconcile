@@ -10,6 +10,7 @@ import CompetitorComparisonSection from "@/components/landing/CompetitorComparis
 import SupplierMatrix from "@/components/landing/SupplierMatrix";
 import PricingSection from "@/components/landing/PricingSection";
 import LatestBlogsSection from "@/components/landing/LatestBlogsSection";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import FAQSection from "@/components/landing/FAQSection";
 import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 
@@ -158,6 +159,22 @@ export default function Home() {
 
         {/* Pricing Plans and CA Firm ROI Calculations */}
         <PricingSection />
+
+        {/* CA-Assisted Compliance & Registration Services */}
+        <RelatedServicesSection
+          title="CA-Assisted GST, Tax & Business Registration Services"
+          subtitle="Beyond automated GSTR-2B reconciliation, get expert support for GST registration, return filing, DRC-01C notice replies, ITR/TDS filings, company incorporation, and monthly bookkeeping."
+          serviceKeys={[
+            "gst/registration",
+            "gst/return-filing",
+            "gst/notice-reply",
+            "gst/refund",
+            "income-tax/itr-filing",
+            "income-tax/tds-return",
+            "business-registration/private-limited",
+            "accounting/bookkeeping",
+          ]}
+        />
 
         {/* Latest Blog Posts */}
         <LatestBlogsSection />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import {
   ShieldCheck,
   Cpu,
@@ -398,6 +399,18 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
+
+      {/* Compliance & Registration Services */}
+      <RelatedServicesSection
+        title="Full-Stack Tax, Registration & Compliance Services"
+        subtitle="Alongside our reconciliation software, TaxSolver supports Indian businesses with GST registration, return filing, income tax, incorporation, and accounting."
+        serviceKeys={[
+          "gst/registration",
+          "gst/return-filing",
+          "income-tax/itr-filing",
+          "business-registration/private-limited",
+        ]}
+      />
 
       {/* Bottom CTA */}
       <section className="py-16 lg:py-20 max-w-5xl mx-auto px-4 sm:px-6 w-full">

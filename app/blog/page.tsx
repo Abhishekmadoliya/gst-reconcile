@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getPublishedBlogs, BlogPost } from "@/lib/blog";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 import { Calendar, User, Clock, ChevronRight, FileText } from "lucide-react";
 
@@ -258,6 +259,19 @@ export default async function BlogListingPage() {
                 </Link>
               </div>
             </div>
+          </div>
+          <div className="mt-10">
+            <RelatedServicesSection
+              compact
+              title="Explore TaxSolver Compliance & Registration Services"
+              subtitle="Work with tax specialists on GST registration, monthly returns, notice replies, ITR filing, and business registrations."
+              serviceKeys={[
+                "gst/registration",
+                "gst/return-filing",
+                "gst/notice-reply",
+                "income-tax/itr-filing",
+              ]}
+            />
           </div>
         </div>
       </section>

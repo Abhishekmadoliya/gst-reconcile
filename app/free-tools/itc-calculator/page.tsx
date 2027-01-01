@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RiskCalculator from "@/components/landing/RiskCalculator";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import Link from "next/link";
 import { Calculator, ShieldAlert, Scale, ArrowRight, HelpCircle } from "lucide-react";
 
@@ -184,6 +185,23 @@ export default function ITCCalculatorPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Related GST Services */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+          <RelatedServicesSection
+            compact
+            title="Need Expert Help With ITC Mismatches or Notices?"
+            subtitle="Get guided support for DRC-01C notice replies, GST refund claims, monthly filings, and bookkeeping."
+            serviceKeys={[
+              "gst/notice-reply",
+              "gst/refund",
+              "gst/return-filing",
+              "accounting/bookkeeping",
+            ]}
+            viewAllHref="/services/gst"
+            viewAllLabel="All GST services"
+          />
         </section>
 
         {/* Bottom CTA */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import OfflineReconciliationClient from "./OfflineReconciliationClient";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import { ShieldCheck, HelpCircle, ShieldAlert, Zap, Lock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -243,6 +244,23 @@ export default function OfflineReconciliationPage() {
                     </p>
                   </div>
                 ))}
+              </div>
+
+              {/* Related Compliance Services */}
+              <div className="mt-8 not-prose">
+                <RelatedServicesSection
+                  compact
+                  title="Prefer Expert GST Filing & Notice Support?"
+                  subtitle="Let TaxSolver handle GSTR-1/3B filings, DRC-01C replies, GST refunds, and monthly bookkeeping."
+                  serviceKeys={[
+                    "gst/return-filing",
+                    "gst/notice-reply",
+                    "gst/refund",
+                    "accounting/bookkeeping",
+                  ]}
+                  viewAllHref="/services/gst"
+                  viewAllLabel="All GST services"
+                />
               </div>
 
               {/* Related Tools & Statutory Guides */}

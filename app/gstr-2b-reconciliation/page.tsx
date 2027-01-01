@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import { ArrowRight, CheckCircle2, BookOpen, AlertTriangle, Scale, Clock, Sparkles, HelpCircle, FileSpreadsheet } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -260,6 +261,21 @@ export default function GSTR2BGuidePage() {
               <li><strong>Audit-Ready Export:</strong> Formats final reconciled figures directly into GSTR-3B Table 4 compliant worksheets.</li>
             </ul>
           </section>
+
+          {/* Related CA Services */}
+          <RelatedServicesSection
+            compact
+            title="Need Managed GST Filing or Reconciliation Support?"
+            subtitle="Combine TaxSolver software with CA-assisted GST return filing, notice replies, refund claims, and monthly bookkeeping."
+            serviceKeys={[
+              "gst/return-filing",
+              "gst/notice-reply",
+              "gst/refund",
+              "accounting/bookkeeping",
+            ]}
+            viewAllHref="/services/gst"
+            viewAllLabel="Explore GST services"
+          />
 
           {/* Section 6: FAQs */}
           <section className="space-y-4 pt-6 border-t border-border">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
+import { MEGA_MENU_GROUPS } from "@/lib/services";
 import TaxSolverLogo from "../logos/v1";
 
 export default function Footer() {
@@ -121,8 +122,35 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Complete Services Directory for Discovery */}
+        <div className="mt-10 pt-6 border-t border-border/70">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-muted-foreground">
+            <Link
+              href="/services"
+              className="font-medium text-foreground hover:text-brand transition-colors mr-1"
+            >
+              Popular services:
+            </Link>
+            {MEGA_MENU_GROUPS.flatMap((group) => group.links).map((link, idx, arr) => (
+              <span key={link.href} className="inline-flex items-center gap-3">
+                <Link
+                  href={link.href}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {link.label}
+                </Link>
+                {idx < arr.length - 1 && (
+                  <span aria-hidden="true" className="text-border">
+                    &middot;
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* Copyright Row */}
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
+        <div className="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
           <span>&copy; {currentYear} TaxSolver. All rights reserved.</span>
           <span className="font-mono">New Delhi, IN &middot; Built for Indian tax professionals</span>
         </div>

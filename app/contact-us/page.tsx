@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactUsClient from "./ContactUsClient";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 
 export const metadata: Metadata = {
   title: "Contact Us - Support & Sales | TaxSolver",
@@ -129,6 +130,18 @@ export default function ContactUsPage() {
                 </p>
               </Link>
             </div>
+
+            <RelatedServicesSection
+              compact
+              title="Popular Services You Can Enquire About"
+              subtitle="Reach out directly for pricing and document checklists on any GST, income tax, registration, or accounting service."
+              serviceKeys={[
+                "gst/registration",
+                "gst/notice-reply",
+                "income-tax/itr-filing",
+                "business-registration/llp",
+              ]}
+            />
           </div>
         </section>
       </main>

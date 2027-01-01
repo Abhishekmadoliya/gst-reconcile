@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Calculator, HelpCircle, ArrowRight } from "lucide-react";
 import LateFeeCalculator from "@/components/gstLateFee/LateFeeCalculator";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 
 export const metadata: Metadata = {
   title: "GST Late Fee & Interest Calculator FY 2026-27 | TaxSolver",
@@ -182,6 +183,21 @@ export default function GstLateFeeCalculatorPage() {
               </Link>
             </div>
           </div>
+        </section>
+
+        {/* Related Compliance Services */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+          <RelatedServicesSection
+            compact
+            title="Avoid Late Fees With Managed Return Filing"
+            subtitle="Stay ahead of monthly GST, TDS, PF, and ESI deadlines with guided compliance support."
+            serviceKeys={[
+              "gst/return-filing",
+              "gst/notice-reply",
+              "income-tax/tds-return",
+              "accounting/esi-returns",
+            ]}
+          />
         </section>
 
         {/* FAQs */}

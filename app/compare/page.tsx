@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import { ArrowRight, Scale } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -129,6 +130,19 @@ export default function CompareHubPage() {
                 </Link>.
               </p>
             </div>
+          </div>
+          <div className="pt-4">
+            <RelatedServicesSection
+              compact
+              title="Pair Reconciliation Software With Managed Tax Services"
+              subtitle="Get guided GST return filing, notice reply drafting, refund claims, and monthly bookkeeping alongside TaxSolver."
+              serviceKeys={[
+                "gst/return-filing",
+                "gst/notice-reply",
+                "gst/refund",
+                "accounting/bookkeeping",
+              ]}
+            />
           </div>
         </section>
       </main>

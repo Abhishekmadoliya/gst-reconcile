@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RiskCalculator from "@/components/landing/RiskCalculator";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import Link from "next/link";
 import { AlertTriangle, Clock, CheckCircle2, Scale, HelpCircle, ArrowRight } from "lucide-react";
 
@@ -343,6 +344,23 @@ export default function DRC01CNoticePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Related Services */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+          <RelatedServicesSection
+            compact
+            title="Need Help Drafting a DRC-01C Reply?"
+            subtitle="Let TaxSolver's tax professionals reconcile mismatches, prepare Part B responses, and handle GST notices or refund claims."
+            serviceKeys={[
+              "gst/notice-reply",
+              "gst/return-filing",
+              "gst/refund",
+              "accounting/bookkeeping",
+            ]}
+            viewAllHref="/services/gst"
+            viewAllLabel="All GST services"
+          />
         </section>
 
         {/* Final CTA */}

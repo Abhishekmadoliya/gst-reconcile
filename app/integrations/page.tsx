@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import { ArrowRight, LineChart, BookOpen, Briefcase, Layers, Building } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -140,6 +141,17 @@ export default function IntegrationsHubPage() {
               Open Free 2B Matcher <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+          <RelatedServicesSection
+            compact
+            title="Need Managed Bookkeeping & Return Filing for Your ERP?"
+            subtitle="Let TaxSolver handle monthly GST returns, bookkeeping, PF/ESI filings, and notice replies."
+            serviceKeys={[
+              "gst/return-filing",
+              "accounting/bookkeeping",
+              "gst/notice-reply",
+              "accounting/pf-returns",
+            ]}
+          />
         </section>
       </main>
     </div>

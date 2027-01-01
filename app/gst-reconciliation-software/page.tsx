@@ -5,6 +5,7 @@ import CompetitorComparisonSection from "@/components/landing/CompetitorComparis
 import PricingSection from "@/components/landing/PricingSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 
 export const metadata: Metadata = {
   title: "Best GST Reconciliation Software for CA Firms (2027) | TaxSolver",
@@ -230,6 +231,20 @@ export default function SoftwareLandingPage() {
 
         {/* Pricing */}
         <PricingSection />
+
+        {/* Related CA Services */}
+        <RelatedServicesSection
+          title="Software + CA-Assisted Compliance Services"
+          subtitle="Pair TaxSolver's GSTR-2B automation with expert GST registration, monthly filing, notice replies, and bookkeeping."
+          serviceKeys={[
+            "gst/return-filing",
+            "gst/notice-reply",
+            "gst/registration",
+            "accounting/bookkeeping",
+          ]}
+          viewAllHref="/services"
+          viewAllLabel="Explore all services"
+        />
 
         {/* Software FAQs */}
         <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 text-left">

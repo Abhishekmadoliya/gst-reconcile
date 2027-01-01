@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HelpCircle, CheckCircle2, ArrowRight } from "lucide-react";
 import InvoiceGeneratorClient from "./InvoiceGeneratorClient";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 
 export const metadata: Metadata = {
   title: "Free GST Invoice Generator Online (PDF) | TaxSolver",
@@ -161,6 +162,17 @@ export default function InvoiceGeneratorPage() {
               Reconcile GSTR-2B <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+          <RelatedServicesSection
+            compact
+            title="Setting Up Billing & GST Compliance for Your Business?"
+            subtitle="Register your GSTIN, protect your brand name, formalize your business entity, or outsource monthly bookkeeping."
+            serviceKeys={[
+              "gst/registration",
+              "business-registration/proprietorship",
+              "licences/trademark",
+              "accounting/bookkeeping",
+            ]}
+          />
         </div>
       </section>
     </>

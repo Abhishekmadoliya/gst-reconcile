@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getBlogBySlug, getPublishedBlogs, processBlogContentWithToc } from "@/lib/blog";
 import BlogViewTracker from "@/components/blog/BlogViewTracker";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection, { getServiceKeysForBlog } from "@/components/seo/RelatedServicesSection";
 import { buildOgImage, DEFAULT_OG_IMAGE_URL } from "@/lib/seo";
 import {
   Calendar,
@@ -425,6 +426,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
               </div>
             )}
+
+            {/* Contextual CA-Assisted Services */}
+            <RelatedServicesSection
+              compact
+              className="mt-12"
+              title="Need CA-Assisted Help With This?"
+              subtitle="Our tax specialists handle filings, registrations, refunds, and notice replies alongside TaxSolver software."
+              serviceKeys={getServiceKeysForBlog({
+                slug: post.slug,
+                category: post.category,
+                title: post.title,
+              })}
+            />
 
             {/* Related Articles for Internal Linking */}
             {relatedPosts.length > 0 && (

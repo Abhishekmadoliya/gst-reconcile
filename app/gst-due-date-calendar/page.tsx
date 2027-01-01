@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Calendar, HelpCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import CalenderClient from "@/components/dueDateCalender/calenderClient";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 
 export const metadata: Metadata = {
   title: "GST Due Date Calendar FY 2026-27 | Free Tool | TaxSolver",
@@ -192,6 +193,21 @@ export default function GstDueDateCalendarPage() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Related Compliance Services */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+          <RelatedServicesSection
+            compact
+            title="Never Miss a Statutory Filing Deadline"
+            subtitle="Outsource recurring GST, TDS, ITR, and PF/ESI return filings to TaxSolver's compliance team."
+            serviceKeys={[
+              "gst/return-filing",
+              "income-tax/tds-return",
+              "income-tax/itr-filing",
+              "accounting/pf-returns",
+            ]}
+          />
         </section>
 
         {/* FAQs */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import RelatedServicesSection from "@/components/seo/RelatedServicesSection";
 import { ArrowRight, FileSpreadsheet, Calculator, Calendar, Scale, FileText, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -168,6 +169,23 @@ export default function FreeToolsHubPage() {
             </Link>{" "}
             for any delayed return estimates.
           </p>
+          <div className="pt-4">
+            <RelatedServicesSection
+              compact
+              title="Need Expert Filing or Registration Services?"
+              subtitle="Go beyond free calculators—get CA-assisted GST registration, return filing, notice replies, ITR filing, company incorporation, and bookkeeping."
+              serviceKeys={[
+                "gst/registration",
+                "gst/return-filing",
+                "gst/notice-reply",
+                "gst/refund",
+                "income-tax/itr-filing",
+                "income-tax/tds-return",
+                "business-registration/private-limited",
+                "accounting/bookkeeping",
+              ]}
+            />
+          </div>
         </section>
       </main>
     </div>
